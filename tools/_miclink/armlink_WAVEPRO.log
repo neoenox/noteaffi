@@ -1,0 +1,40 @@
+2026-11-28T21:20:37+09:00 START name=WAVEPRO me=1269553 item=15581551 expected=https://item.rakuten.co.jp/biccamera/0840006690764/
+2026-11-28T21:20:37+09:00 OPEN url=
+2026-11-28T21:20:37+09:00 RESULT OPEN_FAIL raw={
+  "code": "cdp_failed",
+  "message": "Previous operation is still settling; this action was not dispatched",
+  "hint": "nothing was sent; wait about a second and run the same command again (`bsk cooperate sync --settle` retries this automatically). Reload cannot help: it waits for the same command",
+  "exit_code": 3,
+  "data": {
+    "dispatched": false,
+    "reason": "operation_settling",
+    "retry_after_ms": 1000,
+    "retryable": true,
+    "settling_method": "tool.navigate"
+  }
+}
+2026-11-28T21:34:06+09:00 START name=WAVEPRO me=1269553 item=15581551 expected=https://item.rakuten.co.jp/biccamera/0840006690764/
+2026-11-28T21:34:07+09:00 OPEN url=
+2026-11-28T21:34:07+09:00 RESULT OPEN_FAIL raw={
+  "code": "cdp_failed",
+  "message": "Previous operation is still settling; this action was not dispatched",
+  "hint": "nothing was sent; wait about a second and run the same command again (`bsk cooperate sync --settle` retries this automatically). Reload cannot help: it waits for the same command",
+  "exit_code": 3,
+  "data": {
+    "dispatched": false,
+    "reason": "operation_settling",
+    "retry_after_ms": 1000,
+    "retryable": true,
+    "settling_method": "tool.navigate"
+  }
+}
+2026-11-28T21:56:38+09:00 START name=WAVEPRO me=1269553 item=15581551 expected=https://item.rakuten.co.jp/biccamera/0840006690764/
+2026-11-28T21:57:13+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=15581551
+2026-11-28T21:57:14+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=15581551","labels":0,"ta":0,"match":false}
+2026-11-28T21:57:21+09:00 CLICK text {
+  "tab_id": 942760189,
+  "used_ref": "e92",
+  "used_selector": "label[for=\"view_type_text\"]",
+  "x": 1135.5,
+  "y": 681.109375
+2026-11-28T21:57:22+09:00 RESULT OK bytes=938

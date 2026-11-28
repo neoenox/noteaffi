@@ -1,0 +1,9 @@
+2026-11-28T17:21:04+09:00 START name=MCPRO me=1400647 item=10000696 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1400647&item_id=10000696 expected=https://item.rakuten.co.jp/vitopal/apu-mcpro/
+2026-11-28T17:21:08+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1400647&item_id=10000696
+2026-11-28T17:21:09+09:00 POLL 1 no-evaluation {
+  "code": "permission_denied",
+  "message": "The strict observation changed before this action",
+  "hint": "For data, use read/extract (fixed passive DOM queries) without another sync. For a script, read observed_changes and decide whether it touches what the script relies on. If those facts can b
+2026-11-28T17:21:15+09:00 POLL 2 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1400647&item_id=10000696","labels":19,"ta":3275,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nAputure MC PRO RGBWW ポケットライト フルカラー CRI96+ TLCI96+ 2000K-10000K色温度 "}
+2026-11-28T17:21:15+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T17:21:16+09:00 RESULT OK bytes=3366

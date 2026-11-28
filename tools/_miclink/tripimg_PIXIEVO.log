@@ -1,0 +1,14 @@
+2026-11-28T19:01:26+09:00 START name=PIXIEVO me=1269553 item=11077912 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=11077912 expected=https://item.rakuten.co.jp/biccamera/8024221643640/
+2026-11-28T19:01:29+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=11077912
+2026-11-28T19:01:29+09:00 POLL 1 no-evaluation {
+  "code": "permission_denied",
+  "message": "The strict observation changed before this action",
+  "hint": "For data, use read/extract (fixed passive DOM queries) without another sync. For a script, read observed_changes and decide whether it touches what the script relies on. If those facts can b
+2026-11-28T19:01:36+09:00 POLL 2 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=11077912","labels":19,"ta":3243,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nManfrotto｜マンフロット 【ミニ三脚】 PIXI EVO ブラック MTPIXIEVO-BK [2段][Manfrotto "}
+2026-11-28T19:01:36+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T19:01:37+09:00 RESULT OK bytes=3295
+2026-11-28T19:02:16+09:00 START name=PIXIEVO me=1269553 item=11077912 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=11077912 expected=https://item.rakuten.co.jp/biccamera/8024221643640/
+2026-11-28T19:02:19+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=11077912
+2026-11-28T19:02:19+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=11077912","labels":19,"ta":3243,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nManfrotto｜マンフロット 【ミニ三脚】 PIXI EVO ブラック MTPIXIEVO-BK [2段][Manfrotto "}
+2026-11-28T19:02:20+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T19:02:20+09:00 RESULT OK bytes=3295

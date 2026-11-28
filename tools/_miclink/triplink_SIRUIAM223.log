@@ -1,0 +1,5 @@
+2026-11-28T19:00:56+09:00 START name=SIRUIAM223 me=1434393 item=10000000 expected=https://item.rakuten.co.jp/sirui/am223-b00k/
+2026-11-28T19:01:00+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000
+2026-11-28T19:01:00+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000","labels":19,"ta":3217,"match":true}
+2026-11-28T19:01:01+09:00 CLICK text {"ok":null,"used_selector":"label[for=\"view_type_text\"]","error":null}
+2026-11-28T19:01:01+09:00 RESULT OK bytes=1029 url=https://hb.afl.rakuten.co.jp/ichiba/5a13a9fb.47e3c389.5a13a9fc.c581f278/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsirui%2Fam223-b00k%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9

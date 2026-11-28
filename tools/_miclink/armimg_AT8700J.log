@@ -1,0 +1,41 @@
+2026-11-28T21:21:19+09:00 START name=AT8700J me=1410120 item=10000171 expected=https://item.rakuten.co.jp/audio-technica/140500600/
+2026-11-28T21:21:19+09:00 OPEN url=
+2026-11-28T21:21:19+09:00 RESULT OPEN_FAIL raw={
+  "code": "cdp_failed",
+  "message": "Previous operation is still settling; this action was not dispatched",
+  "hint": "nothing was sent; wait about a second and run the same command again (`bsk cooperate sync --settle` retries this automatically). Reload cannot help: it waits for the same command",
+  "exit_code": 3,
+  "data": {
+    "dispatched": false,
+    "reason": "operation_settling",
+    "retry_after_ms": 1000,
+    "retryable": true,
+    "settling_method": "tool.navigate"
+  }
+}
+2026-11-28T21:34:55+09:00 START name=AT8700J me=1410120 item=10000171 expected=https://item.rakuten.co.jp/audio-technica/140500600/
+2026-11-28T21:34:56+09:00 OPEN url=
+2026-11-28T21:34:56+09:00 RESULT OPEN_FAIL raw={
+  "code": "cdp_failed",
+  "message": "Previous operation is still settling; this action was not dispatched",
+  "hint": "nothing was sent; wait about a second and run the same command again (`bsk cooperate sync --settle` retries this automatically). Reload cannot help: it waits for the same command",
+  "exit_code": 3,
+  "data": {
+    "dispatched": false,
+    "reason": "operation_settling",
+    "retry_after_ms": 1000,
+    "retryable": true,
+    "settling_method": "tool.navigate"
+  }
+}
+2026-11-28T22:02:37+09:00 START name=AT8700J me=1410120 item=10000171 expected=https://item.rakuten.co.jp/audio-technica/140500600/
+2026-11-28T22:03:12+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1410120&item_id=10000171
+2026-11-28T22:03:13+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1410120&item_id=10000171","labels":0,"ta":0,"match":false}
+2026-11-28T22:05:17+09:00 START name=AT8700J me=1410120 item=10000171 expected=https://item.rakuten.co.jp/audio-technica/140500600/
+2026-11-28T22:05:53+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1410120&item_id=10000171
+2026-11-28T22:05:53+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1410120&item_id=10000171","labels":0,"ta":0,"match":false}
+2026-11-28T22:06:54+09:00 POLL 11 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1410120&item_id=10000171","labels":0,"ta":0,"match":false}
+2026-11-28T22:07:25+09:00 POLL 16 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1410120&item_id=10000171","labels":0,"ta":0,"match":false}
+2026-11-28T22:07:56+09:00 POLL 21 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1410120&item_id=10000171","labels":19,"ta":3288,"match":true}
+2026-11-28T22:07:57+09:00 CLICK picttext {"ok":null,"used_selector":"label[for=\"view_type_picttext\"]","error":null}
+2026-11-28T22:07:57+09:00 RESULT OK bytes=3448

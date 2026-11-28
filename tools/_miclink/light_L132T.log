@@ -1,0 +1,17 @@
+2026-11-27T23:42:26+09:00 START name=L132T me=1430034 item=10600699 expected=https://item.rakuten.co.jp/emuland-store/h4nwdwvdfzrkdq34oss22dumbu/
+2026-11-27T23:42:26+09:00 OPEN url=
+2026-11-27T23:42:26+09:00 RESULT OPEN_FAIL raw={
+  "code": "permission_denied",
+  "message": "This action requires an unused strict observation from cooperate sync",
+  "hint": "Synchronize, inspect the result and pass the sync reply's top-level observation_id, not observation.observation_id, explicitly with --observation (plugin: observationId).",
+  "exit_code": 1,
+  "data": {
+    "effect_state": "none",
+    "phase": "observation",
+    "reason": "observation_required",
+    "recovery": "Synchronize, inspect the result and pass the sync reply's top-level observation_id, not observation.observation_id, explicitly with --observation (plugin: o
+2026-11-28T17:20:27+09:00 START name=L132T me=1430034 item=10600699 expected=https://item.rakuten.co.jp/emuland-store/h4nwdwvdfzrkdq34oss22dumbu/
+2026-11-28T17:20:30+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1430034&item_id=10600699
+2026-11-28T17:20:30+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1430034&item_id=10600699","labels":19,"ta":3267,"match":true}
+2026-11-28T17:20:30+09:00 CLICK text {"ok":null,"used_selector":"label[for=\"view_type_text\"]","error":null}
+2026-11-28T17:20:31+09:00 RESULT OK bytes=984 url=https://hb.afl.rakuten.co.jp/ichiba/5a0a2842.c9af4b88.5a0a2843.4edd180a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Femuland-store%2Fh4nwdwvdfzrkdq34oss22dumbu%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9

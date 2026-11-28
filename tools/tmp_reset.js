@@ -1,0 +1,1 @@
+(function(){var i=document.querySelector("input[type=file]");if(i){i.style.display="";i.style.position="";i.style.left="";i.style.top="";i.style.width="";i.style.height="";i.style.zIndex="";}return "reset";})()

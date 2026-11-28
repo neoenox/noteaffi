@@ -1,0 +1,1 @@
+(function(){var ed=document.querySelector("[contenteditable=true]");var hs=ed.querySelectorAll("h2");for(var i=0;i<hs.length;i++){if(hs[i].textContent.trim()==="ASUS ProArt Display PA169CDV特徴"){hs[i].innerHTML="ASUS ProArt Display PA169CDV";hs[i].setAttribute("data-fixed","1");return "fixed-h2";}}return "not-found";})()

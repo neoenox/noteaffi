@@ -1,0 +1,1 @@
+(function(){var want=window.__dshWant==="h3"?"小見出し":"大見出し";var bs=document.querySelectorAll("button");for(var i=0;i<bs.length;i++){if(bs[i].textContent.trim()===want){bs[i].click();return "picked:"+want;}}return "no-option";})()

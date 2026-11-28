@@ -1,0 +1,1 @@
+(function(){var imgs=document.querySelectorAll("article img, figure img, .ProseMirror img");var out=[];for(var i=0;i<imgs.length;i++)out.push(imgs[i].getAttribute("src"));return JSON.stringify(out);})()

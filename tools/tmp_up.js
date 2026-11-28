@@ -1,0 +1,1 @@
+(function(){var imgs=document.querySelectorAll("img");var out=[];for(var i=0;i<imgs.length;i++){var src=imgs[i].getAttribute("src")||"";if(src.indexOf("note.com")>0||src.indexOf("st-note")>0)out.push(src.slice(0,100));}return JSON.stringify({imgs:out.slice(0,8), bodyLen:document.body.innerText.length});})()

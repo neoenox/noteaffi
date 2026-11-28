@@ -1,0 +1,5 @@
+2026-11-28T19:00:49+09:00 START name=EX230II me=1235524 item=10029722 expected=https://item.rakuten.co.jp/hkb-store/1150072/
+2026-11-28T19:00:54+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1235524&item_id=10029722
+2026-11-28T19:00:55+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1235524&item_id=10029722","labels":12,"ta":3134,"match":true}
+2026-11-28T19:00:55+09:00 CLICK text {"ok":null,"used_selector":"label[for=\"view_type_text\"]","error":null}
+2026-11-28T19:00:55+09:00 RESULT OK bytes=1082 url=https://hb.afl.rakuten.co.jp/ichiba/5a13a9c3.219a0342.5a13a9c4.424691ca/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhkb-store%2F1150072%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjEwMHgxMDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9

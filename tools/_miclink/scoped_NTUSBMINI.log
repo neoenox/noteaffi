@@ -1,0 +1,106 @@
+2026-11-27T21:42:16+09:00 START name=NTUSBMINI me=1220240 item=10009037 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1220240&item_id=10009037
+2026-11-27T21:42:16+09:00 OPEN {"url":null,"title":null,"session_id":null,"tab_id":null,"error":null}
+2026-11-27T21:42:16+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1396221&item_id=10000312","labels":19,"ta":3268,"body":"メニュー\nレポート\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\n楽器・音響機器\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nSHURE公式ストア新モデル SHURE ポッドキャストダイナミックマイク MV7+ : MOTIVシリーズ MV7+ K-J ブラック ホワイト 配信 ゲーミング テレワーク プロ仕様 シュア【国内正規品/メーカー保証2年】\n\n楽天で購入\n\n\n\nリンクタイプを選択する\n画像とテキスト\n画像のみ\nテ"}
+2026-11-27T21:42:16+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-27T21:42:17+09:00 RESULT OK bytes=3418
+2026-11-27T21:44:19+09:00 START name=NTUSBMINI me=1220240 item=10009037 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1220240&item_id=10009037 expected=https://item.rakuten.co.jp/sunmuse/rode-nt-usbm/
+2026-11-27T21:44:24+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1220240&item_id=10009037
+2026-11-27T21:44:25+09:00 POLL 1 no-evaluation {
+  "code": "permission_denied",
+  "message": "The strict observation changed before this action",
+  "hint": "For data, use read/extract (fixed passive DOM queries) without another sync. For a script, read observed_changes and decide whether it touches what the script relies on. If those facts can b
+2026-11-27T21:44:31+09:00 POLL 2 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1220240&item_id=10009037","labels":19,"ta":3178,"body":"メニュー\nレポート\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\n楽器・音響機器\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nRODE MICROPHONES NT-USB MINI NT-USB ミニ 安心の日本正規品！\n\n楽天で購入\n\n\n\nリンクタイプを選択する\n画像とテキスト\n画像のみ\nテキストのみ\n短縮URL\nリンクのみ\n商品価格（価格比較）ナビリンクを設定する\n商品価格ナビリンクとは\n商品価格（価格比較）ナビリン"}
+2026-11-27T21:44:31+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-27T21:44:32+09:00 GET 1 no-evaluation 
+2026-11-27T21:44:36+09:00 GET 2 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:44:39+09:00 GET 3 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:44:42+09:00 GET 4 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:44:45+09:00 GET 5 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:44:48+09:00 GET 6 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:44:52+09:00 GET 7 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:44:55+09:00 GET 8 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:44:58+09:00 GET 9 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:45:01+09:00 GET 10 no-evaluation {
+  "ok": false,
+  "tab_id": 942758364,
+  "error": {
+    "text": "URIError: URI malformed\n    at decodeURIComponent (<anonymous>)\n    at <anonymous>:1:210\n    at <anonymous>:1:500",
+    "line": 1,
+    "column": 209
+  }
+}
+2026-11-27T21:45:04+09:00 RESULT HTML_FAIL attempts=10
+2026-11-27T21:45:56+09:00 START name=NTUSBMINI me=1220240 item=10009037 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1220240&item_id=10009037 expected=https://item.rakuten.co.jp/sunmuse/rode-nt-usbm/
+2026-11-27T21:45:59+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1220240&item_id=10009037
+2026-11-27T21:45:59+09:00 POLL 1 no-evaluation {
+  "code": "permission_denied",
+  "message": "The strict observation changed before this action",
+  "hint": "For data, use read/extract (fixed passive DOM queries) without another sync. For a script, read observed_changes and decide whether it touches what the script relies on. If those facts can b
+2026-11-27T21:46:05+09:00 POLL 2 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1220240&item_id=10009037","labels":19,"ta":3178,"body":"メニュー\nレポート\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\n楽器・音響機器\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nRODE MICROPHONES NT-USB MINI NT-USB ミニ 安心の日本正規品！\n\n楽天で購入\n\n\n\nリンクタイプを選択する\n画像とテキスト\n画像のみ\nテキストのみ\n短縮URL\nリンクのみ\n商品価格（価格比較）ナビリンクを設定する\n商品価格ナビリンクとは\n商品価格（価格比較）ナビリン"}
+2026-11-27T21:46:06+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-27T21:46:07+09:00 GET 1 no-evaluation 
+2026-11-27T21:46:10+09:00 RESULT OK bytes=3210

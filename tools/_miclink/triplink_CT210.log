@@ -1,0 +1,5 @@
+2026-11-28T19:01:02+09:00 START name=CT210 me=1387118 item=10000468 expected=https://item.rakuten.co.jp/ydsproshop/6941590015194/
+2026-11-28T19:01:05+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468
+2026-11-28T19:01:05+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468","labels":19,"ta":3181,"match":true}
+2026-11-28T19:01:06+09:00 CLICK text {"ok":null,"used_selector":"label[for=\"view_type_text\"]","error":null}
+2026-11-28T19:01:07+09:00 RESULT OK bytes=929 url=https://hb.afl.rakuten.co.jp/ichiba/5a13aa2f.4997b4bf.5a13aa30.b3357872/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fydsproshop%2F6941590015194%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9

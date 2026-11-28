@@ -1,0 +1,46 @@
+2026-11-28T21:20:32+09:00 START name=MCST001 me=1195715 item=10105323 expected=https://item.rakuten.co.jp/sanwadirect/100-mcst001/
+2026-11-28T21:20:32+09:00 OPEN url=
+2026-11-28T21:20:32+09:00 RESULT OPEN_FAIL raw={
+  "code": "cdp_failed",
+  "message": "Previous operation is still settling; this action was not dispatched",
+  "hint": "nothing was sent; wait about a second and run the same command again (`bsk cooperate sync --settle` retries this automatically). Reload cannot help: it waits for the same command",
+  "exit_code": 3,
+  "data": {
+    "dispatched": false,
+    "reason": "operation_settling",
+    "retry_after_ms": 1000,
+    "retryable": true,
+    "settling_method": "tool.navigate"
+  }
+}
+2026-11-28T21:33:20+09:00 START name=MCST001 me=1195715 item=10105323 expected=https://item.rakuten.co.jp/sanwadirect/100-mcst001/
+2026-11-28T21:33:54+09:00 OPEN url=
+2026-11-28T21:33:54+09:00 RESULT OPEN_FAIL raw={
+  "code": "timeout",
+  "message": "page operation timed out and extension cleanup could not be confirmed; page effects may have occurred",
+  "hint": "the operation may already have taken effect; observe the page before deciding whether to retry",
+  "exit_code": 4,
+  "data": {
+    "effect_state": "unknown",
+    "operation": "tool.navigate",
+    "phase": "cleanup",
+    "reason": "cancel_cleanup_timeout"
+  }
+}
+2026-11-28T21:51:24+09:00 START name=MCST001 me=1195715 item=10105323 expected=https://item.rakuten.co.jp/sanwadirect/100-mcst001/
+2026-11-28T21:52:00+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323
+2026-11-28T21:52:00+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:52:30+09:00 POLL 6 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:53:01+09:00 POLL 11 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:53:32+09:00 POLL 16 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:54:03+09:00 POLL 21 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:54:34+09:00 POLL 26 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:55:05+09:00 POLL 31 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:55:36+09:00 POLL 36 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:56:07+09:00 POLL 41 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":0,"ta":0,"match":false}
+2026-11-28T21:56:38+09:00 RESULT RENDER_FAIL attempts=45
+2026-11-28T22:04:37+09:00 START name=MCST001 me=1195715 item=10105323 expected=https://item.rakuten.co.jp/sanwadirect/100-mcst001/
+2026-11-28T22:05:12+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323
+2026-11-28T22:05:13+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1195715&item_id=10105323","labels":19,"ta":3212,"match":true}
+2026-11-28T22:05:13+09:00 CLICK text {"ok":null,"used_selector":"label[for=\"view_type_text\"]","error":null}
+2026-11-28T22:05:17+09:00 RESULT OK bytes=1053

@@ -1,0 +1,10 @@
+2026-11-28T19:01:43+09:00 START name=SIRUIAM223 me=1434393 item=10000000 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000 expected=https://item.rakuten.co.jp/sirui/am223-b00k/
+2026-11-28T19:01:46+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000
+2026-11-28T19:01:47+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000","labels":19,"ta":3217,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nSIRUI I(シルイ) AM-223+B-00K｜カーボン三脚｜730g軽量｜耐荷重15kg｜超低アングル撮影｜360°雲台｜最高"}
+2026-11-28T19:01:48+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T19:01:48+09:00 RESULT OK bytes=3320
+2026-11-28T19:02:25+09:00 START name=SIRUIAM223 me=1434393 item=10000000 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000 expected=https://item.rakuten.co.jp/sirui/am223-b00k/
+2026-11-28T19:02:29+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000
+2026-11-28T19:02:29+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1434393&item_id=10000000","labels":19,"ta":3217,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nSIRUI I(シルイ) AM-223+B-00K｜カーボン三脚｜730g軽量｜耐荷重15kg｜超低アングル撮影｜360°雲台｜最高"}
+2026-11-28T19:02:30+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T19:02:30+09:00 RESULT OK bytes=3320

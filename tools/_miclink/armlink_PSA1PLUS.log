@@ -1,0 +1,10 @@
+2026-11-28T21:06:00+09:00 START name=PSA1PLUS me=1269553 item=13657725 expected=https://item.rakuten.co.jp/biccamera/0698813006991/
+2026-11-28T21:06:31+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=13657725
+2026-11-28T21:06:31+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=13657725","labels":0,"ta":0,"match":false}
+2026-11-28T21:07:02+09:00 POLL 6 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=13657725","labels":0,"ta":0,"match":false}
+2026-11-28T21:11:11+09:00 RESULT RENDER_FAIL attempts=45
+2026-11-28T21:18:31+09:00 START name=PSA1PLUS me=1269553 item=13657725 expected=https://item.rakuten.co.jp/biccamera/0698813006991/
+2026-11-28T21:19:04+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=13657725
+2026-11-28T21:19:04+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1269553&item_id=13657725","labels":19,"ta":3189,"match":true}
+2026-11-28T21:19:04+09:00 CLICK text {"ok":null,"used_selector":"label[for=\"view_type_text\"]","error":null}
+2026-11-28T21:19:09+09:00 RESULT OK bytes=914

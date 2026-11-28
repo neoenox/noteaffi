@@ -1,0 +1,5 @@
+2026-11-28T19:00:05+09:00 START name=MT44B me=1430315 item=10000017 expected=https://item.rakuten.co.jp/ulanzidirect/2502-lt1/
+2026-11-28T19:00:12+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1430315&item_id=10000017
+2026-11-28T19:00:12+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1430315&item_id=10000017","labels":19,"ta":3265,"match":true}
+2026-11-28T19:00:13+09:00 CLICK text {"ok":null,"used_selector":"label[for=\"view_type_text\"]","error":null}
+2026-11-28T19:00:14+09:00 RESULT OK bytes=1091 url=https://hb.afl.rakuten.co.jp/ichiba/5a13a762.db927dc2.5a13a766.ab6a8bde/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fulanzidirect%2F2502-lt1%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9

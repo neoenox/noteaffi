@@ -1,0 +1,5 @@
+2026-11-28T17:20:36+09:00 START name=PAVO6CP me=1394127 item=10001776 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1394127&item_id=10001776 expected=https://item.rakuten.co.jp/vanlinks-shop/pavotube-ii-6cp/
+2026-11-28T17:20:40+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1394127&item_id=10001776
+2026-11-28T17:20:40+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1394127&item_id=10001776","labels":19,"ta":3276,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nNANLITE PavoTube II 6CP スティックライト チューブライト ビデオライト 撮影用ライト フルカラー 色温度24"}
+2026-11-28T17:20:40+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T17:20:41+09:00 RESULT OK bytes=3382

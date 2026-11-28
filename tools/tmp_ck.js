@@ -1,0 +1,1 @@
+(function(){var ed=document.querySelector("[contenteditable=true]");var t=ed.querySelector("table");return JSON.stringify({tables:ed.querySelectorAll("table").length, rows:t?t.querySelectorAll("tr").length:0, firstRow:t?t.querySelector("tr").innerText.replace(/\n/g," | "):""});})()

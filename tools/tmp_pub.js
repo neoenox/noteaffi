@@ -1,0 +1,1 @@
+(function(){var a=document.querySelector("article")||document.body;var hs=a.querySelectorAll("h2");var h3=a.querySelectorAll("h3");var out=[];for(var i=0;i<hs.length;i++)out.push(hs[i].textContent.trim().slice(0,28));return JSON.stringify({h2count:hs.length,h3count:h3.length,h2:out});})()

@@ -1,0 +1,1 @@
+(function(){var inp=document.querySelector("input[type=file]");if(!inp)return "no-input";var b=inp.getBoundingClientRect();return JSON.stringify({w:b.width,h:b.height,x:b.x,y:b.y,display:getComputedStyle(inp).display,opacity:getComputedStyle(inp).opacity,parent:inp.parentElement.tagName+"."+(inp.parentElement.className||"").slice(0,40)});})()

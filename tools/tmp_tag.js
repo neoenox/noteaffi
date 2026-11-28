@@ -1,0 +1,1 @@
+(function(){var cs=document.querySelectorAll("[role=combobox]");var out=[];for(var i=0;i<cs.length;i++){out.push({i:i,ph:cs[i].getAttribute("placeholder"),txt:cs[i].textContent.slice(0,80)});}return JSON.stringify(out);})()

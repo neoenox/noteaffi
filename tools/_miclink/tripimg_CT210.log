@@ -1,0 +1,14 @@
+2026-11-28T19:01:48+09:00 START name=CT210 me=1387118 item=10000468 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468 expected=https://item.rakuten.co.jp/ydsproshop/6941590015194/
+2026-11-28T19:01:53+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468
+2026-11-28T19:01:53+09:00 POLL 1 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468","labels":19,"ta":3181,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nSmallRig4475 スモールリグ ビデオ三脚キット CT210 SR4475\n\n楽天で購入\n\n\n\nリンクタイプを選択する\n画像"}
+2026-11-28T19:01:54+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T19:01:54+09:00 RESULT OK bytes=3219
+2026-11-28T19:02:31+09:00 START name=CT210 me=1387118 item=10000468 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468 expected=https://item.rakuten.co.jp/ydsproshop/6941590015194/
+2026-11-28T19:02:34+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468
+2026-11-28T19:02:34+09:00 POLL 1 no-evaluation {
+  "code": "permission_denied",
+  "message": "The strict observation changed before this action",
+  "hint": "For data, use read/extract (fixed passive DOM queries) without another sync. For a script, read observed_changes and decide whether it touches what the script relies on. If those facts can b
+2026-11-28T19:02:40+09:00 POLL 2 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1387118&item_id=10000468","labels":19,"ta":3181,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\nTV・オーディオ・カメラ\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nSmallRig4475 スモールリグ ビデオ三脚キット CT210 SR4475\n\n楽天で購入\n\n\n\nリンクタイプを選択する\n画像"}
+2026-11-28T19:02:41+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T19:02:41+09:00 RESULT OK bytes=3219

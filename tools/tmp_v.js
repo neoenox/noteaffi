@@ -1,0 +1,1 @@
+(function(){var ed=document.querySelector("[contenteditable=true]");var hs=ed.querySelectorAll("h2");var out=[];for(var i=0;i<hs.length;i++){out.push(hs[i].textContent.trim());}var h3s=ed.querySelectorAll("h3");return JSON.stringify({h2:out,h3count:h3s.length,all:ed.innerText.length});})()

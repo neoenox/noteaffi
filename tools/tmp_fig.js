@@ -1,0 +1,1 @@
+(function(){var out=[];document.querySelectorAll("figure").forEach(function(f){var i=f.querySelector("img");if(i)out.push((i.getAttribute("src")||"").slice(0,90));});return JSON.stringify({figures:out.length,srcs:out});})()

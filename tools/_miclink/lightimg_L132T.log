@@ -1,0 +1,9 @@
+2026-11-28T17:20:41+09:00 START name=L132T me=1430034 item=10600699 url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1430034&item_id=10600699 expected=https://item.rakuten.co.jp/emuland-store/h4nwdwvdfzrkdq34oss22dumbu/
+2026-11-28T17:20:44+09:00 OPEN url=https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1430034&item_id=10600699
+2026-11-28T17:20:44+09:00 POLL 1 no-evaluation {
+  "code": "permission_denied",
+  "message": "The strict observation changed before this action",
+  "hint": "For data, use read/extract (fixed passive DOM queries) without another sync. For a script, read observed_changes and decide whether it touches what the script relies on. If those facts can b
+2026-11-28T17:20:50+09:00 POLL 2 {"url":"https://affiliate.rakuten.co.jp/link/pc/item?type=item&me_id=1430034&item_id=10600699","labels":19,"ta":3267,"body":"ヘルプ\n規約・ガイドライン\nマイページ\nはじめての方へ\n報酬アップのコツ\n商品・サービスを探す\nツールを使う\nプレミアムパートナー\n 榎園 和仁 さん\n会員情報 \n ログアウト\nトップページ\n商品リンクを作成\n商品リンクを作成ご利用方法はこちら\n\nSNSリンクを取得\n\n料率・報酬\n\n2.0%\n\nジャンル\n\n家電\n\nSNSに投稿する場合は「リンクタイプを選択する」から短縮URLまたはリンクのみを選択してコピーしてください。\n\nプレビュー\n\n\t\n\nVILTROX ledビデオライト 撮影用ライト L116T L132T VT-300T 照明 撮影 ライト\n\n楽天で購入\n\n\n\nリンクタイプを選択する"}
+2026-11-28T17:20:51+09:00 CLICK picttext {"ok":null,"error":null,"action":null}
+2026-11-28T17:20:51+09:00 RESULT OK bytes=3315
