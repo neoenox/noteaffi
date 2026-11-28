@@ -14,7 +14,7 @@ python -m pip install -e E:\yt-shorts-kit
 uv pip install "yt-shorts-kit @ git+https://github.com/neoenox/yt-shorts-kit@master"
 ```
 
-レビュー用 Chrome で ChatGPT と Google AI にログイン済みであること。接続先は `REVIEW_CDP_PORT`（既定 9222）、`REVIEW_PROFILE`、`CHROME_PATH` で設定する。
+レビュー用 Chrome で ChatGPT と Google AI にログイン済みであること。接続先は `REVIEW_CDP_PORT`（未指定時は OS が空きポートを選択）、`REVIEW_PROFILE`、`CHROME_PATH` で設定する。
 
 ## AI レビュー
 
@@ -38,6 +38,6 @@ python -m ytkit.review studio --question-file question.md --slug growth --out-di
 python -m ytkit.review studio "チャンネルの調子を教えて" --slug growth --dry-run
 ```
 
-返答は `review/ask_studio_<slug>.md` に保存される。接続先は `STUDIO_CDP_PORT`、`STUDIO_PROFILE`、`STUDIO_PROFILE_DIR` で設定する。
+返答は `review/ask_studio_<slug>.md` に保存される。接続先は `STUDIO_CDP_PORT`（未指定時は OS が空きポートを選択）、`STUDIO_PROFILE`、`STUDIO_PROFILE_DIR` で設定する。
 
 > `tools/ai_review_common.py`、`tools/ask_studio_common.py`、`tools/ai_review.ps1` はこのリポジトリには存在しないため、以前のラッパー呼び出しは使用しない。上記の共通CLIを使う。
