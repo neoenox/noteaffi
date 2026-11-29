@@ -78,3 +78,10 @@ me_id 未確認の4製品では shopId から me_id を推測しないこと。
 - 再構成版の note 本文は `draft/popfilter_note_final.html` に生成済み（`figure=5` / `img=10` / `assets=10` / 生Markdown0 / `（PR）=16`）。
 - CDP での再投入・再公開は、エディタの `net::ERR_TIMED_OUT` と CDP 端点の不安定さにより未完了。公開ページは旧レイアウトのまま。
 - 次回、CDP が安定した時点で `draft/popfilter_note_final.html` を `editorView.pasteHTML()` で再投入し、「一時保存」→「公開に進む」→「更新する」で反映する。
+
+## 読みやすさ改善の反映完了（2026-11-29）
+
+- `draft/popfilter_note_final.html` を `POST /api/v1/text_notes/draft_save?id=194051472&is_temp_saved=true` へ送信し、201 / `result:true`（`updated_at` 22:39:14 JST）。
+- CDP の公開設定ページから「更新する」を実行。
+- 公開ページを再取得し、新レイアウト（`価格：5,022円（…・税込）`）が2件、旧レイアウト0件、公式URLあり、`figure=11` を確認。
+- ChatGPT レビューは `review/review_chatgpt_popfilter.md`、トリアージは `review/popfilter_triage.md` に保存。採用項目は出典URL追加のみ。まとめリンク誤りの指摘は `pc=` 照合で誤検知と判断。
