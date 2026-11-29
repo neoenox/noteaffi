@@ -14,7 +14,7 @@ python tools/ai_review_common.py draft/article.md --slug article --dry-run
 
 記事とプロンプトを差し替える場合は `--prompt` で指定する。返答は `review/review_<target>_<slug>.md` に保存される。レビュー完了後、ChatGPT と Google AI のタブは閉じる。
 
-共通部品は `E:\yt-shorts-kit` の `ytkit.review` にある。レビュー用 Chrome で両サイトにログイン済みであること。接続先は `REVIEW_CDP_PORT`（既定 9222）で変えられる。
+共通部品は `E:\yt-shorts-kit` の `ytkit.review` にある。レビュー用 Chrome で両サイトにログイン済みであること。接続先は `REVIEW_CDP_PORT` で明示指定できます。未指定時は OS が空きポートを選択します。
 
 既存の `tools/ai_review.ps1`（bsk 経由）も残してある。
 
