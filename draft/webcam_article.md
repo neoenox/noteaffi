@@ -44,6 +44,7 @@
 
 **こんな人向け**：まず定番の1080p/30fpsモデルを1万円未満で導入したい人に向いています。
 
+（PR）[Logicool C920n を楽天市場で見る](https://hb.afl.rakuten.co.jp/ichiba/56ec17c0.0a9efc51.56ec17c1.98a500d4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fc920n%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)
 
 ## Anker PowerConf C200（8,990円）
 
@@ -60,6 +61,7 @@
 
 **こんな人向け**：1万円未満で2K解像度と物理プライバシーカバーの両方を確保したい人に向いています。
 
+（PR）[Anker PowerConf C200 を楽天市場で見る](https://hb.afl.rakuten.co.jp/ichiba/57a4962c.d331655a.57a4962d.2b976f04/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa3369%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)
 
 ## Logicool Brio 500（C940GR）（17,800円）
 
@@ -75,6 +77,7 @@
 
 **こんな人向け**：光補正や自動フレーミング、手元の資料共有などWeb会議向けの補助機能を重視する人に向いています。
 
+（PR）[Logicool Brio 500 を楽天市場で見る](https://hb.afl.rakuten.co.jp/ichiba/56ec17c0.0a9efc51.56ec17c1.98a500d4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fc940gr%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)
 
 ## Elgato Facecam MK.2（18,670円）
 
@@ -90,6 +93,7 @@ USB 3.0接続時に非圧縮で1080p/60fpsや720p/120fpsの出力に対応した
 
 **こんな人向け**：1080p/60fpsの滑らかな映像でゲーム配信や動画収録を行いたい人に向いています。
 
+（PR）[Elgato Facecam MK.2 を楽天市場で見る](https://hb.afl.rakuten.co.jp/ichiba/56f113aa.5b6cf53b.56f113ab.04bde605/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F0840006669227%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)
 
 ## サンワサプライ CMS-V52S（25,054円）
 
@@ -106,6 +110,7 @@ USB 3.0接続時に非圧縮で1080p/60fpsや720p/120fpsの出力に対応した
 
 **こんな人向け**：4K解像度と水平90°の広角レンズで広い範囲を映したい人に向いています。
 
+（PR）[サンワサプライ CMS-V52S を楽天市場で見る](https://hb.afl.rakuten.co.jp/ichiba/56f113aa.5b6cf53b.56f113ab.04bde605/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4969887781388%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)
 
 ---
 
@@ -118,3 +123,13 @@ USB 3.0接続時に非圧縮で1080p/60fpsや720p/120fpsの出力に対応した
 ## まとめ
 
 Web会議の定番として手頃に始めるなら **Logicool C920n**、2K解像度と物理プライバシーカバーを重視するなら **Anker PowerConf C200**、自動光補正やShowモードを活用するなら **Logicool Brio 500**、1080p/60fpsの配信向けなら **Elgato Facecam MK.2**、4K解像度と広角レンズを求めるなら **サンワサプライ CMS-V52S** が候補になります。
+
+（PR）[C920n](https://hb.afl.rakuten.co.jp/ichiba/56ec17c0.0a9efc51.56ec17c1.98a500d4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fc920n%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)（PR）[PowerConf C200](https://hb.afl.rakuten.co.jp/ichiba/57a4962c.d331655a.57a4962d.2b976f04/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fanker%2Fa3369%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)（PR）[Brio 500](https://hb.afl.rakuten.co.jp/ichiba/56ec17c0.0a9efc51.56ec17c1.98a500d4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flogicool%2Fc940gr%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)（PR）[Facecam MK.2](https://hb.afl.rakuten.co.jp/ichiba/56f113aa.5b6cf53b.56f113ab.04bde605/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F0840006669227%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)（PR）[CMS-V52S](https://hb.afl.rakuten.co.jp/ichiba/56f113aa.5b6cf53b.56f113ab.04bde605/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4969887781388%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)
+
+## 情報源（確認日：2026年11月28日）
+
+- Logicool C920n：楽天市場の商品ページ https://item.rakuten.co.jp/logicool/c920n/
+- Anker PowerConf C200：楽天市場の商品ページ https://item.rakuten.co.jp/anker/a3369/
+- Logicool Brio 500：楽天市場の商品ページ https://item.rakuten.co.jp/logicool/c940gr/
+- Elgato Facecam MK.2：楽天市場の商品ページ https://item.rakuten.co.jp/r-kojima/0840006669227/
+- サンワサプライ CMS-V52S：楽天市場の商品ページ https://item.rakuten.co.jp/r-kojima/4969887781388/

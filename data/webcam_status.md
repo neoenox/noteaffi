@@ -19,3 +19,30 @@
 - me_id：5製品すべて未確認。shopIdからの推測はしない。
 - 体験談・使用感・主観評価、楽天アフィリエイトURLは原稿に含まない。
 - 各製品セクション末尾にはリンク挿入用の空行を1行残し、URL・プレースホルダー文字列は書いていない。
+
+## 画像準備完了・リンク取得は保留（2026-11-29）
+
+- 製品画像5枚を楽天商品ページの `og:image` から取得し、目視で製品一致を確認済み。
+  - `images/WEBCAM_C920N.jpg`（650×650）
+  - `images/WEBCAM_C200.jpg`（1250×1250）
+  - `images/WEBCAM_BRIO500.jpg`（650×650）
+  - `images/WEBCAM_FACECAMMK2.jpg`（800×800）
+  - `images/WEBCAM_CMSV52S.jpg`（800×800）
+- 楽天アフィリエイトは CDP `9224` で未ログイン（SSO 画面へリダイレクト）。テキストリンク5件＋画像つきリンク5件は未取得。
+- ログイン後に CDP で公式 UI からリンクを取得し、`pc=` を `data/products_webcam.md` の商品URLと照合してから原稿へ反映する。
+- 原稿・note 下書き・公開は未実施。
+
+## 公開完了（2026-11-29）
+
+- 楽天アフィリエイトへログイン後、CDP からテキストリンク5件（`data/webcam_link_*.json`）と画像つきリンク5件（`data/webcam_imagelink_*.html`）を取得。`pc=` を全件デコードし、`data/products_webcam.md` の商品URLと一致することを確認。
+- 原稿に（PR）付きテキストリンク10件（製品5＋まとめ5）と画像5行を反映。note アセット画像5件を取得し、`draft/webcam_note_final.html` を生成（`figure=10` / `assets=10` / 生Markdown0 / `（PR）=15`）。
+- note 下書き（draft ID `194040801`）に `editorView.pasteHTML()` で本文を投入し、文字数カウンタ356・`a=20` / `fig=10` / `assets=10` / `（PR）=15` を確認後、保存・公開。
+- 公開 key `ned69433ec6c4`。URL: https://note.com/moral_toucan8133/n/ned69433ec6c4
+- 公開ページを HTTP 検証：HTTP 200、タイトル「配信・Web会議向けのWebカメラ5選｜価格と仕様で比べてみた｜モラリスト」、`figure=11`、`hb.afl=30`、`（PR）=30`。
+
+## AIレビューと修正（2026-11-29）
+
+- ChatGPT レビューを CDP で実行し、`review/review_chatgpt_webcam.md`（7,019 bytes）に保存。判定「大幅修正」。
+- `review/webcam_triage.md` を作成。採用したのは「出典URLの明示」のみ。まとめリンク誤りの指摘は、`pc=` デコードで5件すべて商品URL一致を確認し誤検知と判断。
+- 原稿・note 本文・公開済み記事へ情報源セクション（5製品の楽天商品URL）を追加し、「更新する」で再公開。
+- 再検証：公開ページに情報源あり、`figure=11`、`hb.afl=30`、`（PR）=30`。
