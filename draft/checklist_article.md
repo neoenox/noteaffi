@@ -1,6 +1,6 @@
 # 動画撮影の機材を買う前に確認する7つのこと｜マイク・ライト・三脚・アームの失敗回避
 
-（PR）この記事には楽天アフィリエイトのリンクが入っています。リンクから購入された場合に運営へ報酬が入る仕組みで、読者の方の購入価格や手続きが変わることはありません。製品は使っていないので使い心地の感想は書かず、メーカー公式ページと楽天商品ページの記載に基づく比較です。価格は各記事で確認した日付時点の楽天市場の価格（税込）です。
+（PR）この記事には楽天アフィリエイトのリンクが入っています。リンクから購入された場合に運営へ報酬が入る仕組みで、読者の方の購入価格や手続きが変わることはありません。製品は使っていないので使い心地の感想は書かず、メーカー公式ページと楽天商品ページの記載に基づく比較です。各製品の価格と確認日は、リンク先の比較記事に記載しています。
 
 動画撮影の機材は、単体のスペックだけでは選びにくいものです。ここでは、これまでに確認した製品データから、購入前に確認したい点を7つに整理します。各製品の詳細は比較記事にリンクしています。
 
@@ -40,7 +40,7 @@ VL49は内蔵2,000mAhで稼働120〜300分。FL15Biは内蔵バッテリーで�
 
 ## 7. 価格の日付と在庫
 
-価格は変わります。記事に記載した価格は確認した日付時点の楽天市場の表示です。AT8700Jはメーカー公式ページに「生産完了」の記載があるため、在庫は販売店で確認してください。
+価格は変わります。この記事では価格を再掲していないため、各製品の価格と確認日はリンク先の比較記事で確認してください。AT8700Jはメーカー公式ページに「生産完了」の記載があるため、在庫は販売店で確認してください。
 
 （PR）[audio-technica AT8700J を楽天市場で見る](https://hb.afl.rakuten.co.jp/ichiba/5a073533.32a73bf3.5a073534.17094939/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faudio-technica%2F140500600%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9)
 
@@ -64,4 +64,4 @@ VL49は内蔵2,000mAhで稼働120〜300分。FL15Biは内蔵バッテリーで�
 - Aputure MC Pro：https://aputure.com/products/mc-pro ／ https://item.rakuten.co.jp/vitopal/apu-mcpro/
 - Viltrox L132T：https://viltrox.com/products/viltrox-l132t-0-78-2cm-ultra-thin-cri95-5600k-3300k-led-video-light-dimmable-flat-panel-on-camera-light-pad-for-canon-nikon-pentax-olympus-samsung-panasonic-dslr-camcorders ／ https://item.rakuten.co.jp/emuland-store/h4nwdwvdfzrkdq34oss22dumbu/
 
-価格は各製品の確認日（2026年11月27日／28日）時点の楽天市場の表示です。数値は上記の情報源に対応しています。メーカー公式ページが確認できなかった製品は、楽天商品ページの記載のみを根拠としています。
+各製品の数値と価格の確認日は、対応する比較記事に記載しています。メーカー公式ページが確認できなかった製品は、楽天商品ページの記載のみを根拠としています。
