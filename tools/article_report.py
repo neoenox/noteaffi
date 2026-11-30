@@ -231,6 +231,10 @@ def render_type_report(arts: list[Article]) -> str:
              f'「（確認日：…）」まで書いているのは {total["確認日"]}/{n} 本。')
     L.append(f'- **記事間リンクはほぼ全域にある。** 「関連：」の一文があるのは {total["関連リンク"]}/{n} 本。')
     L.append(f'- 長さは {lengths[0]:,}〜{lengths[-1]:,} 文字（中央値 {lengths[len(lengths) // 2]:,} 文字）。')
+    low = [a for a in arts if sum(chks[a.key].values()) < 6]
+    L.append('- **型の充足が6/8未満の記事**: ' + (
+                 '、'.join(f'{cell(short(a.title, 20))}（{sum(chks[a.key].values())}/8・{len(a.text):,}文字）' for a in low)
+                 if low else 'なし') + '。見直しの候補（再公開は人の判断）。')
     L.append('')
     L.append('## 3. 記事一覧')
     L.append('')

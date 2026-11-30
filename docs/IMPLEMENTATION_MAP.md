@@ -23,6 +23,11 @@
 | リンク抽出のJS（`rakuten_link.sh` が内部で使う） | `tools/getlink.js` | 直接実行しない。抽出条件を変えるときだけ触る |
 | 記事キー・API ID・公開URLを調べる | **`data/articles.md`**（13記事の台帳） | キーと数値IDは別物。取り違えると別記事を上書きする |
 | 公開ページの本文が控え（`data/bodies`）と一致しているか確認 | `python3 tools/check_live_bodies.py` | 台帳のURLを取得し、本文テキストと楽天アフィリエイトURLの並びを控えと比較する。ネットワーク必須なので `tools/check.sh` には入れない（回帰テストだけを常時実行） |
+| 価格の確認日が古くなっていないか検査 | `tools/check_price_freshness.py`（`python3 tools/check_price_freshness.py`） | `data/bodies` の「YYYY年M月D日時点」を拾い、既定14日より古い確認日を FAIL にする。閾値は `--days` で変える。楽天のイベント前後は `--days 3` で絞る |
+| 記事間のリンクと商品の共用（カニバリ候補）を見る | `tools/link_graph.py`（`python3 tools/link_graph.py`） | 孤立記事・関連リンクの無い記事・同じ商品を2記事以上で使っている組を出す。`--json` で機械読み取り |
+| リンク先の商品ページが生きているか確認 | `tools/check_link_targets.py`（`python3 tools/check_link_targets.py`） | アフィリエイトURLの `pc=` を取得して 404 等を検出する。**ネットワーク必須**なので `check.sh` には入れない。`--list` は取得せず対象だけ出す |
+| 楽天の注文明細 CSV を計測ID・系統別に集計 | `tools/rakuten_sales.py`（`python3 tools/rakuten_sales.py sales.csv`） | 列名は画面で違うので `--id-col` 等で指定する。割り当て表に無いIDを報告する |
+| 新規記事の作業ファイルを作る | `tools/new_article.py`（`python3 tools/new_article.py <topic> --system <系統>`） | `data/products_<topic>.md`・`draft/<topic>_article.md`・`data/<topic>_status.md` の雛形を作る。既存は上書きしない（`--force`） |
 | 台帳を読むコードを書きたい | `tools/article_registry.py`（`import article_registry`） | 台帳の書式を知っているのはこのファイルだけ。直接正規表現を書かない |
 | 記事の型（結論・比較表・情報源など）と価格確認日を一覧したい | `python3 tools/article_report.py` | 台帳と `data/bodies` から `data/article_type_report.md` を生成する。**生成物は手で編集しない**。記事本文は書き換えない |
 | 楽天リンクと記事の対応表がほしい | 同コマンドが `data/affiliate_links.md` を生成 | 記事別に成果を見るには計測IDが必要で、既存リンクには付いていない、という前提もここに書いてある |
@@ -50,7 +55,8 @@
 
 ## 標準の形（新規記事1本ぶんの流れ）
 
-1. `data/products_<topic>.md` に確定データを書く（価格＋確認日、shopId、itemId、me_id。**推測で埋めない**）。
+1. `python3 tools/new_article.py <topic> --system <系統>` で雛形を作る（products・draft・status の3つ）。
+   `data/products_<topic>.md` に確定データを書く（価格＋確認日、shopId、itemId、me_id。**推測で埋めない**）。
 2. `data/measurement_ids.md` で記事の系統を確認し、計測IDを1つ決める。新しい系統なら `data/measurement_ids.md` に系統行を足してから進む。リンク作成時にそのIDを必ず選ぶ（短縮URLでは選べない）。
 3. 商品ごとに `tools/rakuten_link.sh` でテキストリンク（必要なら画像リンクも）を取得する。取得したURLにその計測IDが入っているか確認する。
 4. `draft/<topic>_article.md` を書き、`{{LINK_XXX}}` を取得したURLに置換する。
@@ -67,6 +73,25 @@
 
 note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全記事「一致」を確認してから作業を終える。
 ずれていたら、公開側を直すか控えを更新する。どちらも人が判断する（勝手に再公開しない）。
+
+## 検査の回帰テスト（`tools/tests/`）
+
+`tools/check.sh` が次の順に実行する。どれもフィクスチャだけで動く（ネットワーク不要）。
+
+- `tools/tests/check_price_freshness_test.sh` — 古い確認日・確認日なしで FAIL する
+- `tools/tests/check_map_measure_test.sh` — 計測ID表の書式・重複・台帳との対応漏れで FAIL する
+- `tools/tests/rakuten_sales_test.sh` — 注文明細CSVを系統別に集計し、表に無いIDを報告する
+- `tools/tests/new_article_test.sh` — 雛形の3ファイルを作り、既存を上書きしない
+
+## 価格を再確認する時期
+
+`python3 tools/check_price_freshness.py` は、本文の「YYYY年M月D日時点」が既定14日より古ければ FAIL にする。
+ただし**`check.sh` には入れていない**。価格の更新は再公開を伴う人の判断なので、他人の無関係な作業まで赤くしないため。
+公開前と、週に1回を目安に単体で流す。
+
+- 楽天の大型イベント（スーパーセール・お買い物マラソン等）の前後は `--days 3` で絞る。
+  日程は年ごとに変わるので、この文書に日付を書かず、対象記事の系統（`data/measurement_ids.md`）ごとに確認する。
+- 古いと出た記事は、`python3 tools/link_graph.py` の商品共用と合わせて「どの記事から直すか」を決める。
 
 ## 触ってはいけないもの
 

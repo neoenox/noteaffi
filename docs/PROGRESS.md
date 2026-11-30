@@ -239,6 +239,29 @@
   1節足した（手順2、3）。`data/measurement_ids.md` に無い系統なら、そこから足すようにした。
 - 未pushだった5コミットを `entropy/governance` に push 済み（`ec305c5` → `31ab5aa`）。
 
+### バッチ16: 価格の鮮度・リンク切れ・成果集計・雛形を足す
+
+計測IDを「置いただけ」で終わらせないための道具を足した。ネットワークが要るものは `check.sh` に入れない。
+
+- `tools/check_price_freshness.py`（回帰テスト `tools/tests/check_price_freshness_test.sh`）:
+  本文の「YYYY年M月D日時点」が既定14日より古ければ FAIL。`check.sh` には入れず、公開前と週1回の単独実行にする
+  （価格の更新は再公開を伴う人の判断なので、無関係な作業まで赤くしない）。イベント前後は `--days 3`。
+- `tools/check_link_targets.py`: アフィリエイトURLの `pc=` を取得して 404 等を出す。実測 `--list` で
+  ユニーク80本を確認（取得はネットワーク必須なので未実行）。
+- `tools/rakuten_sales.py`（回帰テスト `tools/tests/rakuten_sales_test.sh`）: 注文明細CSVを計測ID別・系統別に
+  集計し、割り当て表に無いIDを報告する。CSVの列名は画面で違うので引数で指定する。
+- `tools/link_graph.py`: 孤立記事・関連リンクの無い記事・同じ商品を共有する記事群を出す。
+  実測: 内部リンク30本、孤立1本（`nb5a972d0a92c`）、行き止まり0、商品の共用6本（最大3記事）。
+- `tools/new_article.py`（回帰テスト `tools/tests/new_article_test.sh`）: products・draft・status の3ファイルを
+  計測ID入りで作る。既存は上書きしない。標準手順の1番目をこれに差し替えた。
+- `tools/tests/check_map_measure_test.sh`: 計測ID表の読み取りを、書式違い・重複・台帳に無いキー・
+  2行載せ・紐づけ忘れの5種で固定した（件数ではなくメッセージを見る）。
+- `validate_content.py` に6番目の検査を追加: アフィリエイトリンクに文字も alt も無い場合（空リンク）。
+  既存13本は0件。
+- `article_report.py` に「型の充足が6/8未満の記事」を追加（実測3本）。
+- `.github/workflows/check.yml`: push と PR で `bash tools/check.sh` を回す。
+  公開ページとの突き合わせ（`check_live_bodies.py`）は note のログインが要るのでCIには入れない。
+
 ## 未解決・確認待ち
 
 - `tmp_` 始まりの .js 53本の扱い（削除は人の判断）。

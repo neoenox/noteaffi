@@ -7,6 +7,7 @@
   3. アフィリエイトリンクを含むセクション（見出し〜次の見出し）に（PR）が1つ以上ある
   4. （PR）（PR）のような連続表記がない（二重表記）
   5. 本文に見出しレベルの飛びがない（本文は h2 始まり。h1 は note のタイトル欄）
+  6. アフィリエイトリンクに、読めるアンカー文字か alt がある（画像だけの空リンクを作らない）
 
 --strict を付けると、新規記事の標準である「（PR）をリンクの外（直前に独立テキスト）に置く」も検査する。
 既存の公開記事7本はラベル内に（PR）を入れているため、--strict は新規記事にだけ使う（docs/ADR/0002-body-guard.md）。
@@ -77,6 +78,14 @@ def check(text: str, strict: bool = False) -> tuple[list[str], dict]:
             errors.append(f'見出しレベルの飛び: h{prev} -> h{lv}')
             break
         prev = lv
+
+    # 6. リンクのラベル（画像リンクは alt でよい）が空でない
+    for attr, label in AFFIL_LABEL_RE.findall(text):
+        if strip_tags(label).strip():
+            continue
+        am = ALT_RE.search(label)
+        if not am or not am.group(1).strip():
+            errors.append(f'アフィリエイトリンクに文字も alt も無い: {attr[:80]}')
 
     # strict: （PR）はリンクの外に置く（ラベル内表記を禁止）
     if strict:

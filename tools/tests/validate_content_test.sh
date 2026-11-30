@@ -31,6 +31,8 @@ printf '<h2>見出し</h2><h4>飛んだ見出し</h4><p>（PR）<a href="%s">商
 printf '<h1>タイトル</h1><h2>見出し</h2><p>（PR）<a href="%s">商品A</a></p>\n' "$AFF" > "$WORK/h1.html"
 # strict だけが止める（ラベル内（PR））
 printf '<h2>見出し</h2><p><a href="%s">商品A を楽天市場で見る（PR）</a></p>\n' "$AFF" > "$WORK/label_pr.html"
+# リンクの中身が空（文字も alt も無い）
+printf '<h2>見出し</h2><p>（PR）<a href="%s"></a></p>\n' "$AFF" > "$WORK/empty_label.html"
 
 expect() { # expect <期待終了コード> <説明> <引数...>
   local want="$1" desc="$2"; shift 2
@@ -51,6 +53,7 @@ expect 1 "（PR）なし"        "$WORK/no_pr.html"
 expect 1 "（PR）（PR）"      "$WORK/dup_pr.html"
 expect 1 "見出しレベルの飛び" "$WORK/heading_skip.html"
 expect 1 "本文の h1"         "$WORK/h1.html"
+expect 1 "空のリンク"        "$WORK/empty_label.html"
 
 echo "3) 既存記事は strict で止まり、default では通る（表記統一の残件を可視化）"
 expect 0 "label_pr.html default" "$WORK/label_pr.html"

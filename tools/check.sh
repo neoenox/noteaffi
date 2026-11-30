@@ -50,6 +50,18 @@ run "article_report_fresh_test" bash tools/tests/article_report_fresh_test.sh
 note "実装マップと記事台帳のズレ"
 run "check_map" python3 tools/check_map.py
 
+note "価格の鮮度チェックの回帰テスト"
+run "check_price_freshness_test" bash tools/tests/check_price_freshness_test.sh
+
+note "計測IDの割り当て表の読み取りの回帰テスト"
+run "check_map_measure_test" bash tools/tests/check_map_measure_test.sh
+
+note "売上CSVの計測ID別集計の回帰テスト"
+run "rakuten_sales_test" bash tools/tests/rakuten_sales_test.sh
+
+note "新規記事の雛形作成の回帰テスト"
+run "new_article_test" bash tools/tests/new_article_test.sh
+
 note "公開ページと控えの突き合わせツールの回帰テスト（ネットワーク不要）"
 run "check_live_bodies_test" bash tools/tests/check_live_bodies_test.sh
 
