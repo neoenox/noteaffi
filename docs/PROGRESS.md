@@ -323,6 +323,22 @@
 - [ADR 0003](ADR/0003-measurement-ids.md) に追記し、高単価4本だけ記事単位IDにすることを記録した。
 - 検証: `bash tools/check.sh` → ALL PASS（台帳の全記事が計測ID表に1回ずつ載っている検査を含む）。
 
+### バッチ23: 週次記録が止まったら月曜のCIが気づく
+
+- 穴: `data/funnel.md` に「最後の行が2週間以上前なら記録が止まっている」と書いたが、それを見るのは人だけだった。
+  記録を止めるのは忙しい週で、まさにその週に気づけない。
+- `tools/check_funnel_staleness.py` を追加。`data/funnel.md` の「3. 週次サマリ」の**最新行**を読み、
+  日本時間の今日との差が既定14日以上なら FAIL（終了コード1）。週次サマリが空なら 2（入力なしを合格にしない）。
+  「4. 判断ログ」の日付は数えない（記事を触った日と記録日は別）。
+- `check.sh` には入れず、`.github/workflows/price-freshness.yml` の月曜ジョブに2つ目のステップとして足した。
+  人の記録が前提なので、関係ない作業の push で赤くしない（価格の鮮度と同じ理由）。
+- 回帰テスト `tools/tests/check_funnel_staleness_test.sh`（5ケース: 7日前は合格・14日前はFAIL・
+  `--days` で変わる・判断ログだけなら2・複数行は最新で判定）を `check.sh` から実行。
+- 実測: `python3 tools/check_funnel_staleness.py` → `ok 週次記録: 最後の行 2026-11-30（0日前、閾値 14日）`。
+  `--today 2026-12-20` にすると `FAIL 週次記録が止まっている` で終了コード1。`bash tools/check.sh` は ALL PASS。
+- ついでに未検証だったワークフロー3本の YAML を、一時 venv の PyYAML で読み取り検証した（ジョブ名・ステップ名が
+  期待どおり。`check.yml` / `link-targets.yml` / `price-freshness.yml`）。構文の検証であって、実行結果ではない。
+
 ## 未解決・確認待ち
 
 - 高単価4本の再公開（2026-12-28 以降）、予算記事 `n98a234cad1f3` のハブ化、孤立記事 `nb5a972d0a92c`

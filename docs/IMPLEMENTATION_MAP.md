@@ -38,6 +38,7 @@
 | 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
 | 作業の進捗・決定・残件 | `docs/PROGRESS.md` / `docs/ADR/` / `docs/TASK_POOL.md` | この3つが運用の正本 |
 | 媒体として何を優先するか（方針） | `docs/STRATEGY.md` | 数値は持たない。方針を変えたら更新日も直す |
+| 週次記録が止まっていないか確認 | `tools/check_funnel_staleness.py`（`python3 tools/check_funnel_staleness.py`） | 「3. 週次サマリ」の最新行が既定14日以上前なら FAIL（終了コード1）。週次サマリが空なら 2。日本時間の日付で判定し、`--days`・`--today` で変えられる。人の記録が前提なので `check.sh` には入れず、`.github/workflows/price-freshness.yml` が毎週月曜に実行する |
 | 週次のPV・クリック・成約の記録 | `data/funnel.md` | 毎週月曜に追記する。取れない値は「—」（0と区別する）。記事を台帳に足したら記事別表にも1行足す（`tools/check_map.py` が漏れを検査する） |
 
 ## 旧コマンドからの移行（`get_*_scoped.sh` は削除済み）
@@ -85,6 +86,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 - `tools/tests/check_price_consistency_test.sh` — 同じ価格なら通り、記事間で食い違えば FAIL する。あいまいな箇所は比較しない
 - `tools/tests/check_map_measure_test.sh` — 計測ID表の書式・重複・台帳との対応漏れで FAIL する
 - `tools/tests/new_article_test.sh` — 雛形の3ファイルを作り、既存を上書きしない
+- `tools/tests/check_funnel_staleness_test.sh` — 日付を固定し、14日前なら FAIL、判断ログの日付は数えない、週次サマリが空なら終了コード2
 
 ## 価格を再確認する時期
 

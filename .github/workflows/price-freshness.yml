@@ -17,3 +17,5 @@ jobs:
           python-version: '3.11'
       - name: 価格の確認日（14日より古いもの）
         run: python3 tools/check_price_freshness.py
+      - name: 週次ファネル記録が止まっていないか
+        run: python3 tools/check_funnel_staleness.py

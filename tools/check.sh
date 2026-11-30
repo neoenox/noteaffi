@@ -53,6 +53,9 @@ run "check_map" python3 tools/check_map.py
 note "価格の鮮度チェックの回帰テスト"
 run "check_price_freshness_test" bash tools/tests/check_price_freshness_test.sh
 
+note "週次記録の停滞検査の回帰テスト（日付固定・ネットワーク不要）"
+run "check_funnel_staleness_test" bash tools/tests/check_funnel_staleness_test.sh
+
 note "リンク切れ判定の分類の回帰テスト（ネットワーク不要）"
 run "check_link_targets_test" bash tools/tests/check_link_targets_test.sh
 
