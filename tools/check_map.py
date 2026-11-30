@@ -32,6 +32,42 @@ def doc_texts() -> dict[Path, str]:
     return out
 
 
+REGISTRY = ROOT / 'data' / 'articles.md'
+KEY_RE = re.compile(r'^n[0-9a-f]{12}$')
+ROW_RE = re.compile(r'^\| (.+?) \| `(n[0-9a-f]{12})` \| (\d+) \|', re.M)
+
+
+def check_registry() -> list[str]:
+    """data/articles.md の重複・形式・公開本文との網羅を検査する。"""
+    errs: list[str] = []
+    if not REGISTRY.exists():
+        return [f'記事台帳がない: {REGISTRY.relative_to(ROOT)}']
+    rows = ROW_RE.findall(REGISTRY.read_text(encoding='utf-8'))
+    if not rows:
+        return ['data/articles.md に記事の行が1つもない']
+
+    seen_keys: dict[str, str] = {}
+    seen_ids: dict[str, str] = {}
+    for title, key, aid in rows:
+        if not KEY_RE.match(key):
+            errs.append(f'記事キーの形式が違う: {key}')
+        if not (len(aid) == 9 and aid.isdigit()):
+            errs.append(f'API ID が9桁の数値でない: {key} / {aid}')
+        if key in seen_keys:
+            errs.append(f'記事キーの重複: {key}（{seen_keys[key]} と {title}）')
+        if aid in seen_ids:
+            errs.append(f'API ID の重複: {aid}（{seen_ids[aid]} と {title}）')
+        seen_keys[key] = title
+        seen_ids[aid] = title
+
+    bodies = ROOT / 'tmp' / 'bodies_after'
+    if bodies.is_dir():
+        for html in sorted(bodies.glob('*.html')):
+            if html.stem not in seen_keys:
+                errs.append(f'公開本文があるのに台帳に無い: {html.stem}（data/articles.md に1行足す）')
+    return errs
+
+
 def main() -> int:
     errors: list[str] = []
     docs = doc_texts()
@@ -71,6 +107,9 @@ def main() -> int:
     agents = docs.get(AGENTS, '')
     if 'docs/IMPLEMENTATION_MAP.md' not in agents:
         errors.append('AGENTS.md から docs/IMPLEMENTATION_MAP.md へリンクしていない')
+
+    # 4. 記事台帳（キーと API ID の取り違え防止）
+    errors.extend(check_registry())
 
     for e in errors:
         print(f'FAIL {e}')

@@ -1,5 +1,7 @@
 # 公開記事の本文画像 代替テキスト（alt）棚卸しと設定（2026-11-30）
 
+> 記事キー・API ID・公開URLの正本は [articles.md](articles.md)。この表は alt 作業時点の記録。
+
 対象: 公開中の全13記事（`GET /api/v2/creators/moral_toucan8133/contents?kind=note` をページ送りして列挙）。
 判定: `GET /api/v3/notes/{key}?draft=false` の本文 HTML から `<img>` を抽出し、`alt` 属性が空または未設定のものを「未設定」とした。
 

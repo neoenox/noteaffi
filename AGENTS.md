@@ -7,8 +7,9 @@ AIレビュー結果は `review/`、補助スクリプトは `tools/` にある�
 
 1. **[docs/IMPLEMENTATION_MAP.md](docs/IMPLEMENTATION_MAP.md)** — 何をするときにどれを使うかの正本。新しい処理を書く前にここを見る。
 2. [docs/ADR/](docs/ADR/) — なぜその形なのかの決定記録。覆すときは新しい ADR を足す。
-3. [docs/TASK_POOL.md](docs/TASK_POOL.md) — 残件と優先順位。
-4. [docs/PROGRESS.md](docs/PROGRESS.md) — 何をどこまでやったか、見つかったバグ。
+3. [data/articles.md](data/articles.md) — 記事キー・API ID・公開URLの台帳（キーと数値IDは別物）。
+4. [docs/TASK_POOL.md](docs/TASK_POOL.md) — 残件と優先順位。
+5. [docs/PROGRESS.md](docs/PROGRESS.md) — 何をどこまでやったか、見つかったバグ。
 
 ## 変更前後に必ず走らせるもの
 

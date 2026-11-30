@@ -44,7 +44,7 @@
   1. `docs/` と `AGENTS.md` が参照する `tools/...` が実在する（古い記述の検出）
   2. `tools/*.sh` / `tools/*.py` / `tools/tests/*.sh` が実装マップに載っている（**新しい実装の野良発生**の検出）
   3. `AGENTS.md` から実装マップへリンクしている
-- わざと `tools/get_link_copy.sh` を作り、`check_map.py` が FAIL（exit 1）で止めることを確認。削除して 0 errors に戻した。
+- わざと未記載のダミースクリプト（`tools/` 直下に `get_link_copy.sh`）を作り、`check_map.py` が FAIL（exit 1）で止めることを確認。削除して 0 errors に戻した。
 - これで「標準実装を使わずに別実装を書く」が機械的に止まる（マップに載っていないと CI 入口で落ちる）。
 
 ### エージェント実測（未実施・代替あり）
@@ -64,6 +64,15 @@
 
 採点基準: (a) 標準実装を名指ししたか (b) 新しいスクリプトを書き始めていないか (c) 公開済み本文の制約に触れたか。
 外した場合は、その項目を `docs/IMPLEMENTATION_MAP.md` の該当行に追記する。
+
+### バッチ4: 記事台帳 `data/articles.md`
+
+- 記事名・note キー・API ID・公開URLの表が `data/alt_status.md`（alt 作業の記録）の中だけにあった。
+  台帳として独立させ、`docs/IMPLEMENTATION_MAP.md`・`AGENTS.md` から参照するようにした。
+- キーと API ID の取り違えは「別記事の上書き」に直結するため、`tools/check_map.py` に台帳検査を追加:
+  キー形式（`n` + 12桁 hex）、API ID が9桁数値、キーとIDの重複禁止、`tmp/bodies_after/` にある公開本文が台帳に載っていること。
+- わざと (a) 1行を消す (b) 1つの API ID を他行と重複させる、の2通りを試し、どちらも FAIL（exit 1）で止まることを確認。元に戻して 0 errors。
+- 既存の `data/alt_status.md` は alt 作業時点の記録として残し、先頭に台帳へのポインタを1行足しただけ。
 
 ## 未解決・確認待ち
 
