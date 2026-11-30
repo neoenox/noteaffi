@@ -35,6 +35,9 @@ bash tools/tests/rakuten_link_test.sh > /tmp/rakuten_test.log 2>&1 \
 note "本文の機械チェック（既存公開記事）"
 python3 tools/validate_content.py || ng "validate_content (tmp/bodies_after)"
 
+note "実装マップの到達性"
+python3 tools/check_map.py || ng "check_map（実装マップと実ファイルのズレ）"
+
 note "本文チェック自体の回帰テスト"
 bash tools/tests/validate_content_test.sh > /tmp/validate_test.log 2>&1 \
   && echo "ok" || { ng "validate_content_test"; tail -20 /tmp/validate_test.log; }

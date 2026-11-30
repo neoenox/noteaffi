@@ -17,7 +17,9 @@
 | 公開前の**本文チェック** | `python3 tools/validate_content.py FILE...` | alt・直リンク・（PR）・見出しレベル。合格しない限り公開しない |
 | 新規記事の本文チェック（厳しめ） | `python3 tools/validate_content.py --strict FILE` | （PR）をリンクの外に置く規約まで検査する |
 | すべての機械チェック | `bash tools/check.sh` | 構文・リンク取得テスト・本文チェック・本文チェック自体のテスト |
+| この表と実ファイルのズレ検出 | `tools/check_map.py`（`python3 tools/check_map.py`） | `check.sh` から実行される。未記載のツールを足すと FAIL する |
 | AIレビュー（ChatGPT / Google AI） | `python tools/ai_review_common.py draft/X.md --slug X` | `ytkit.review` と CDP 接続の Chrome が必要。観点の正本は `review/prompt.md` |
+| YouTube Studio の Ask Studio に質問 | `tools/ask_studio_common.py`（`python tools/ask_studio_common.py "質問" --slug S`） | 同上（ブラウザ必須）。返答は `review/ask_studio_S.md` |
 | note への反映 | `POST /api/v1/text_notes/draft_save?id=<数値ID>` → `editor.note.com/notes/<key>/publish/` の「更新する」 | ブラウザの `note.com` オリジンから `fetch(credentials:'include')`。専用スクリプトは無い（下記「未整備」） |
 | 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 様式は `data/webcam_status.md` を踏襲 |
 | 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
