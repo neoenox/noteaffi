@@ -29,17 +29,16 @@ eyecatch / 見出し画像と公開のギャップ（data/*_status.md 基準）
   - 動画撮影の機材を予算別に選ぶ（n98a234cad1f3）
   いずれも 2026-11-30 に未設定が発覚→API で eyecatch 設定済み。データ（summary_status.md）に設定前後と og:image 検証まで recorded。
 
-4) 今も未公開で、gap がまだ残っているもの
-- アーム記事（draft/arm_article.md / データは data/arm_status.md）
-  - 公開・下書きともに未実施
-  - 画像は 5 製品分ローカルにあり、テキストリンクは 5/5 まで完了。画像つきリンクは 5/5 まで完了。
-  - gap: note 下書き作成 → AI レビュー → 公開 が残っている。公開時には eyecatch も別途必要（素材 images/ARM_cover.jpg は存在、2026-11-30 に eyecatch 用にクロップした images/ARM_cover_eyecatch.jpg も recorded）。
+4) 未公開記事の gap（2026-11-30 時点で解消済み）
+- アーム記事（draft/arm_article.md / data/arm_status.md）
+  - 実際にはすでに公開済み：note key naa6b0cd87405（API ID 194026932）、URL https://note.com/moral_toucan8133/n/naa6b0cd87405（公開日 2026-11-29 03:02）。
+  - eyecatch 設定済み（og:image 200 / image/jpeg、assets.st-note.com/...342618593）、hb.afl 30、figure 6。テキストリンクのみで公開（画像つきリンクは未使用）。
+  - 以前の gaps 記載「未公開」は誤り。status ファイル（remote 版）に公開完了・公開後の修正が記録されており、ローカル側に落ちていた節（原稿点検・画像つきリンク取得・eyecatch 設定）は 2026-11-30 に復元済み。
 
-- Webカメラ記事（draft/webcam_article.md / データは data/webcam_status.md）
-  - 公開・下書きともに未実施
-  - テキストリンクは 5/5 完了、（PR）反映済み、me_id も recorded。メーカー公式ページ URL も data/products_webcam.md と原稿へ追記済み。
-  - gap: note 下書き作成 → AI レビュー → 公開 が残っている。公開時には eyecatch も別途設定が必要。
-  - note: この記事の eyecatch は最終的には「既に設定済み（images/342350402）」として扱われているが、それは公開後の話なので、公開前の作業状態としては「未設定」が前提。
+- Webカメラ記事（draft/webcam_article.md / data/webcam_status.md）
+  - 実際にはすでに公開済み：note key ned69433ec6c4、URL https://note.com/moral_toucan8133/n/ned69433ec6c4（公開日 2026-11-29 04:21）。
+  - eyecatch 設定済み（og:image 200）、hb.afl 30、figure 11。情報源セクション追加後も再公開済み。
+  - 以前の gaps 記載「未公開」は誤り。status ファイル（remote 版）に公開完了・AIレビューが記録されており、ローカル側に落ちていた節（原稿点検・情報源追記・アフィリエイトリンク取得）は 2026-11-30 に復元済み。
 
 5) 公開済みで、本文の更新が「保留」になっていたもの（2026-11-30 に解消）
 - 三脚記事（公開中 necdc63b9b2eb）の旧版比較表
@@ -50,10 +49,11 @@ eyecatch / 見出し画像と公開のギャップ（data/*_status.md 基準）
 - LED ライトの重複下書き（API ID 193833396）は `DELETE /api/v1/notes/193833396` で削除済み（200 / result:true）。
 - LED ライトの note 下書き作成直後に 404 になった件（draft_save id 193833396 の話）と、公開できた方（193830051 / nb2f6a40b4642）の記録が混ざっている。これはすでに公開済みとして閉じているが、作業記録としては「下書き作成→保存→公開」の経路がほかの記事よりややこしい。
 
-7) 結論：いま残っている eyecatch / 公開の gap
-- 案件としては「アーム」「Webカメラ」の 2 件が、まだ下書きも作られていない未公開状態で、公開時に eyecatch を改めて設定する必要がある（素材や目視画像は既存）。リンク・原稿・画像の用意はほぼ済んでいる。
-- 公開済み 5 記事（マイク・ライト・三脚・アーム・Webカメラ）とまとめ 2 記事は、eyecatch については 2026-11-30 時点で未設定が残っていない（未設定が見つかった分は設定済みで検証まで recorded）。
+7) 結論：いま残っている eyecatch / 公開の gap（2026-11-30 時点）
+- 未公開の記事は残っていない。アーム・Webカメラも含め、主要記事はすべて公開済みで eyecatch も設定済み（公開ページで 200 / og:image を確認）。
+- 公開済み 7 記事（マイク・ライト・三脚・アーム・Webカメラ・SSD5・まとめ2本）は 2026-11-30 時点で未設定の eyecatch が残っていない。
 - 本文側の gap（三脚の公開中旧版の崩れた比較表）は 2026-11-30 に解消済み。
+- 今後の任意フォロー：アーム記事は画像つきリンク（5/5 取得済み）を未使用のまま公開しているため、それらを使う再公開や、価格の再読み取り・更新は任意。
 
 確認に使ったファイル：
 - data/light_status.md / data/mic_status.md / data/tripod_status.md / data/arm_status.md / data/webcam_status.md / data/summary_status.md
