@@ -1,0 +1,61 @@
+# 実装マップ（正本）
+
+このリポジトリは「note 記事を制作・公開するための作業場」であり、アプリケーションではない。
+コードは `tools/` の補助スクリプト、成果物は `draft/`（原稿）・`data/`（確定データと作業台帳）・`review/`（AIレビュー結果）。
+
+**新しい処理を書く前に、この表の該当行を使う。表に無いものだけ新規に書く。**
+新規に書いたら、この表に1行足すこと（表に無いスクリプトは「誰も使わない実装」として扱う）。
+
+## 何をするときにどれを使うか
+
+| したいこと | 使うもの | 備考 |
+|---|---|---|
+| 楽天アフィリエイトの**テキストリンク**を公式UIから取得 | `bash tools/rakuten_link.sh --kind text --scope S --name N --me ME --item ITEM --expected URL` | 出力は既定で `data/S_text_N.json`。`ut` は表示設定のみ |
+| 同・**画像＋テキストリンク**（HTML断片） | `bash tools/rakuten_link.sh --kind image ...` | 出力は既定で `data/S_image_N.html` |
+| 記事ごとのスコープを分けたい | `--scope` を記事ごとに変える（例 `light`, `armlink`, `tripimg`） | 並行実行時のセッション衝突を避けるためのもの。記事の識別子ではない |
+| 既存の `tools/get_*_scoped.sh` | **使わない**（互換ラッパー） | `rakuten_link.sh` を呼ぶだけ。ADR 0001 の削除予定に従い、移行後に削除する |
+| 公開前の**本文チェック** | `python3 tools/validate_content.py FILE...` | alt・直リンク・（PR）・見出しレベル。合格しない限り公開しない |
+| 新規記事の本文チェック（厳しめ） | `python3 tools/validate_content.py --strict FILE` | （PR）をリンクの外に置く規約まで検査する |
+| すべての機械チェック | `bash tools/check.sh` | 構文・リンク取得テスト・本文チェック・本文チェック自体のテスト |
+| AIレビュー（ChatGPT / Google AI） | `python tools/ai_review_common.py draft/X.md --slug X` | `ytkit.review` と CDP 接続の Chrome が必要。観点の正本は `review/prompt.md` |
+| note への反映 | `POST /api/v1/text_notes/draft_save?id=<数値ID>` → `editor.note.com/notes/<key>/publish/` の「更新する」 | ブラウザの `note.com` オリジンから `fetch(credentials:'include')`。専用スクリプトは無い（下記「未整備」） |
+| 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 様式は `data/webcam_status.md` を踏襲 |
+| 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
+| 作業の進捗・決定・残件 | `docs/PROGRESS.md` / `docs/ADR/` / `docs/TASK_POOL.md` | この3つが運用の正本 |
+
+## 標準の形（新規記事1本ぶんの流れ）
+
+1. `data/products_<topic>.md` に確定データを書く（価格＋確認日、shopId、itemId、me_id。**推測で埋めない**）。
+2. 商品ごとに `tools/rakuten_link.sh` でテキストリンク（必要なら画像リンクも）を取得する。
+3. `draft/<topic>_article.md` を書き、`{{LINK_XXX}}` を取得したURLに置換する。
+4. `python3 tools/validate_content.py --strict <本文HTML>` を通す。
+5. `python tools/ai_review_common.py` でレビューし、指摘を反映する。
+6. note に反映し、`data/<topic>_status.md` に「何を・いつ・どのIDで」記録する。
+
+## 触ってはいけないもの
+
+- **公開済み記事の本文**（`tmp/bodies_after/*.html` は公開本文の控え）。表記統一のためだけの再公開はしない。再公開が必要な変更は人が判断する。
+- `review/prompt.md` のレビュー観点（AIレビューの外部契約。変更はレビュー結果の比較可能性を壊す）。
+- `data/alt_map.json` のキー（記事キー→画像altの対応。作り直すと過去の対応が切れる）。
+- `data/products_*.md` の確定値（価格・型番）。更新は「新しい確認日を足す」形で行い、上書きしない。
+
+## 既知の未統一（記録のみ・触らない）
+
+| 項目 | 現状 | 決定 |
+|---|---|---|
+| （PR）の置き場所 | 6本はリンク直前に独立テキスト、7本はリンクのラベル内 | 新規は「ラベル外・直前」を標準（`--strict`）。既存7本は再公開リスクを避けて現状維持 |
+| 価格の確認日 | 11/26〜11/30 の5種類。2本は「時点」表記なし | 記事ごとに取得時点が違うため許容。新規は「YYYY年M月D日時点の楽天市場」で統一 |
+| 「情報源」セクション | 11本あり、2本なし（モニター・キャプチャー） | 新規は必須。既存2本は次回改修時に足す |
+| データファイル名 | `light_link_X.json` / `webcam_link_X.json` / `link_16MR70.json` が混在 | `rakuten_link.sh` の既定は `<scope>_<kind>_<NAME>`。既存ファイルはリネームしない（参照が切れる） |
+| 使い捨てスクリプト | `tools/tmp_*.js` が53本、`tools/_*.txt` が多数 | 削除は人が判断（TASK_POOL の確認待ち） |
+
+## ホットスポット（直近60日・17コミット）
+
+1. `data/*_status.md`（記事ごとの作業台帳。同じ見出し構造を10本が重複）
+2. `draft/*_article.md`（原稿。記事ごとに1本なので重複ではない）
+3. `review/review_*_*.md`（AIレビュー結果。生成物なので触らない）
+4. `tools/get_*_scoped.sh`（7本のコピペ。**ADR 0001 で統合済み**）
+
+事故が起きた場所：リンク取得スクリプトの分岐差（arm だけ open 再試行・商品URL一致判定あり）と、
+`get_imagelink_scoped.sh` が `rakuten` スコープで `mic_*` を書いていた命名の食い違い。
+どちらも「7本が別々に育った」ことによる。

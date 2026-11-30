@@ -1,0 +1,52 @@
+# 進捗（エントロピー統治）
+
+対象リポジトリ: noteaffi（note 記事制作・公開の作業場）
+作業ブランチ: `entropy/governance`（main から分岐。マージは人の判断）
+
+## 第1ラウンド（2026-11-30）
+
+### 現状把握
+
+- 直近60日は17コミット。ホットスポットは `data/*_status.md`、`draft/*_article.md`、`review/review_*`。
+- 重複実装の最大は楽天リンク取得スクリプト7本（同一処理のコピーが別々に育っていた）。
+- 規約の逸脱は「（PR）の置き場所2流儀」「価格確認日の5種類」「情報源セクション欠落2本」「data の命名3流儀」。
+- 機械チェックは存在しなかった（テスト・lint・CI いずれも無し）。
+
+### バッチ1: リンク取得の統合（コミット `e6875d2`）
+
+- `tools/rakuten_link.sh` を新設。kind（text/image）だけを分岐にし、scope/session/出力先は引数。
+- 既存7本は薄いラッパー化（引数4つ・出力パスは従来どおり）。
+- 回帰テスト `tools/tests/rakuten_link_test.sh`（bsk スタブ）を追加。
+- 検証: `bash tools/tests/rakuten_link_test.sh` → ALL PASS。`bash -n` 全スクリプト合格。
+- 削除テスト: ラッパーを消しても呼び出し元（`data/*_status.md` の記述）が壊れるだけなので、複雑さは
+  `rakuten_link.sh` に集約され、ラッパーは移行後に削除できる（ADR 0001 に削除条件を記載）。
+
+### バッチ2: 本文の機械チェック（コミット `6a1b80e`）
+
+- `tools/validate_content.py`（既定5検査 + `--strict`）と `tools/check.sh`（全チェックの入口）を追加。
+- 回帰テスト `tools/tests/validate_content_test.sh`（違反フィクスチャ8種）。
+- 検証: `bash tools/check.sh` → ALL PASS（既存13本文 0 errors）。
+- 故意の違反（alt 削除・（PR）削除・見出しレベル飛ばし）を実本文のコピーに書き、validator が 3件の
+  エラーで exit 1 になることを確認。
+
+## 発見したバグ（実装比較で判明。いずれもツール側）
+
+| # | 症状 | 影響範囲 | 再現 | 修正 |
+|---|---|---|---|---|
+| B1 | `get_imagelink_scoped.sh` が scope `rakuten` で `data/mic_imagelink_*.html` を書く（ログも `scoped_*.log`） | mic 記事の画像リンク取得 | スクリプト内の `SCOPE` / `OUTFILE` / `LOG` を参照 | 既定命名を `<scope>_<kind>_<NAME>` に統一。ラッパーは従来パスを維持 |
+| B2 | light / tripod 系は open を1回しか試さず、Vue のマウント待ちで失敗しやすい（arm 系のみ3回再試行） | light・tripod 記事のリンク取得 | 同条件で light と arm を実行し、失敗率の差を見る | 全系統で3回再試行＋`cooperate sync --settle` |
+| B3 | light / tripod 系は生成結果に「対象商品URLが含まれるか」を確認せず、別商品のリンクを掴み得る（match 判定なし） | 誤リンクのリスク（公開前に気づけない） | `match` 条件の有無を7本で比較 | 描画判定を4条件（URL一致・ラベル・textarea長・商品URL一致）に統一 |
+| B4 | 3本が `ROOT=E:/noteaffi` 固定。別パスに clone すると `data/` が別の場所に書かれる | すべてのリンク取得 | リポジトリを別パスに置いて実行 | スクリプト位置から解決（`NOTEAFFI_ROOT` で上書き可） |
+
+## 未解決・確認待ち
+
+- `tools/tmp_*.js` 53本の扱い（削除は人の判断）。
+- 既存7記事の（PR）をラベル外に統一するか（再公開が必要）。
+- 実機の楽天UIでのリンク取得は本環境では検証できない（`bsk` とログイン済みブラウザが無い）。ラッパーの引数・出力・分岐だけをテストで固定した。
+- `tools/ai_review_common.py` は `ytkit.review` 不在で実行不可。今回は `review/prompt.md` の観点を手動適用した（`review/review_manual_mobile_monitor.md`）。
+
+## 次のラウンド候補
+
+1. `data/articles.md`（記事キー・数値ID・公開URL・担当スコープの1枚表）を作り、`data/*_status.md` から重複を消す（TASK_POOL #2）。
+2. `review/prompt.md` と `validate_content.py` の検査項目を相互リンク（TASK_POOL #6）。
+3. 新規記事1本をこの標準手順で通し、エージェント実測（下記）の結果を反映する。

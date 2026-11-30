@@ -2,6 +2,11 @@
 
 楽天アフィリエイト向けの note 記事を制作するプロジェクト。
 
+## 実装の正本
+
+何をするときにどのツールを使うかは [docs/IMPLEMENTATION_MAP.md](docs/IMPLEMENTATION_MAP.md) にまとめてある。
+エージェント・人の作業入口は [AGENTS.md](AGENTS.md)。機械チェックは `bash tools/check.sh` で一括実行する。
+
 ## AI レビュー
 
 `review/prompt.md` の校閲プロンプトで、記事を ChatGPT と Google AI に送る。既定では両方に並列送信する。
