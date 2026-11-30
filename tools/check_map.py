@@ -14,15 +14,15 @@
 import re
 from pathlib import Path
 
+import article_registry
+
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / 'docs' / 'IMPLEMENTATION_MAP.md'
 AGENTS = ROOT / 'AGENTS.md'
 LEDGER = ROOT / 'docs' / 'legacy-tools.txt'
-ARTICLES = ROOT / 'data' / 'articles.md'
 BODIES = ROOT / 'data' / 'bodies'
 TOOL_GLOBS = ('tools/*.sh', 'tools/*.py', 'tools/*.js', 'tools/*.ps1', 'tools/tests/*.sh')
 PATH_RE = re.compile(r'`(tools/[^`\s]*)`')  # 緩く拾って実在確認する（ワイルドカードや … も落ちる）
-ROW_RE = re.compile(r'^\| (.+?) \| `(n[0-9a-f]{12})` \| (\d+) \|', re.M)
 
 
 def doc_texts() -> dict[Path, str]:
@@ -43,16 +43,16 @@ def tool_files() -> list[Path]:
 
 
 def check_articles() -> list[str]:
-    if not ARTICLES.exists():
+    if not article_registry.ARTICLES.exists():
         return ['記事台帳がない: data/articles.md']
-    rows = ROW_RE.findall(ARTICLES.read_text(encoding='utf-8'))
+    rows = article_registry.rows()
     if not rows:
         return ['data/articles.md に記事の行が1つもない']
 
     errors: list[str] = []
     keys: dict[str, str] = {}
     ids: dict[str, str] = {}
-    for title, key, api_id in rows:
+    for title, key, api_id, _url in rows:
         if len(api_id) != 9:
             errors.append(f'API ID が9桁でない: {key} / {api_id}')
         if key in keys:

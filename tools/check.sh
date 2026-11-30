@@ -44,6 +44,9 @@ run "validate_content_test" bash tools/tests/validate_content_test.sh
 note "実装マップと記事台帳のズレ"
 run "check_map" python3 tools/check_map.py
 
+note "公開ページと控えの突き合わせツールの回帰テスト（ネットワーク不要）"
+run "check_live_bodies_test" bash tools/tests/check_live_bodies_test.sh
+
 note "結果"
 if [ "$FAIL" -eq 0 ]; then
   echo "check: ALL PASS"

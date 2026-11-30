@@ -22,6 +22,8 @@
 | note への反映 | `POST /api/v1/text_notes/draft_save?id=<数値ID>` → `editor.note.com/notes/<key>/publish/` の「更新する」 | ブラウザの `note.com` オリジンから `fetch(credentials:'include')`。専用スクリプトは無い。**note はログイン済み**（モラリスト／2026-11-30 確認）なので、ログイン状態を人に聞かない（[AGENTS.md](../AGENTS.md) の「実行環境」） |
 | リンク抽出のJS（`rakuten_link.sh` が内部で使う） | `tools/getlink.js` | 直接実行しない。抽出条件を変えるときだけ触る |
 | 記事キー・API ID・公開URLを調べる | **`data/articles.md`**（13記事の台帳） | キーと数値IDは別物。取り違えると別記事を上書きする |
+| 公開ページの本文が控え（`data/bodies`）と一致しているか確認 | `python3 tools/check_live_bodies.py` | 台帳のURLを取得し、本文テキストと楽天アフィリエイトURLの並びを控えと比較する。ネットワーク必須なので `tools/check.sh` には入れない（回帰テストだけを常時実行） |
+| 台帳を読むコードを書きたい | `tools/article_registry.py`（`import article_registry`） | 台帳の書式を知っているのはこのファイルだけ。直接正規表現を書かない |
 | 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 様式は `data/webcam_status.md` を踏襲。キーとIDは `data/articles.md` を見る |
 | 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
 | 作業の進捗・決定・残件 | `docs/PROGRESS.md` / `docs/ADR/` / `docs/TASK_POOL.md` | この3つが運用の正本 |
@@ -48,7 +50,17 @@
 3. `draft/<topic>_article.md` を書き、`{{LINK_XXX}}` を取得したURLに置換する。
 4. `python3 tools/validate_content.py --strict <本文HTML>` を通す。
 5. `python tools/ai_review_common.py` でレビューし、指摘を反映する。
-6. note に反映し、`data/<topic>_status.md` に「何を・いつ・どのIDで」記録する。
+6. note に反映し、`python3 tools/check_live_bodies.py` で控えと一致することを確認する（控えを更新する）。
+7. `data/<topic>_status.md` に「何を・いつ・どのIDで」記録する。
+
+## 反映したあとの突き合わせ
+
+`data/bodies/*.html` は「公開本文の控え」。`tools/check.sh` はこの控えだけを見るので、控えが実物と
+ずれると、以降の機械チェックは存在しない文章を検査し続ける（今回直した「情報源の欠落」「価格の日付ずれ」は
+この経路で再発する）。
+
+note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全記事「一致」を確認してから作業を終える。
+ずれていたら、公開側を直すか控えを更新する。どちらも人が判断する（勝手に再公開しない）。
 
 ## 触ってはいけないもの
 
