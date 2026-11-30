@@ -1,15 +1,17 @@
-# 2026-11-30 公開記事の追記（反映待ち）
+# 2026-11-30 公開記事の追記（反映済み）
 
-本文の変更版を `data/drafts/2026-11-30/` に置いた。**まだ note に反映していない**（この環境にはログイン済みブラウザが無く、`draft_save` を叩けない）。
-`data/bodies/` は公開済み本文の控えなので、反映が終わるまで触らない。
+13本すべて note へ反映済み（2026-11-30 19:31〜19:35）。`data/bodies/` は反映後の公開本文に差し替えた。
+このディレクトリは同日の変更内容の記録として残す（再適用は不要）。
 
-## 反映手順（1記事ずつ）
+## 実際に使った反映手順（再現用）
 
-1. `POST https://note.com/api/v1/text_notes/draft_save?id=<API ID>&is_temp_saved=false` に、下の表のファイルの中身を `body` として送る（キーとIDを取り違えない。IDは表のとおり）。
-2. `https://editor.note.com/notes/<キー>/publish/` を開き「更新する」。
-3. 公開を確認したら、そのファイルを `data/bodies/<キー>.html` に上書きコピーする（控えと公開を一致させる）。
-4. 全13本を反映したら `bash tools/check.sh`。
+1. `POST https://note.com/api/v1/text_notes/draft_save?id=<API ID>&is_temp_saved=false` に `{"body": ..., "name": <既存タイトル>}` を送る。ヘッダーは `Content-Type: application/json` と **`X-Requested-With: XMLHttpRequest`**（これが無いと 422「処理を完遂できません」）、Cookie は note.com のログインセッション。
+2. `https://editor.note.com/notes/<キー>/publish/` を開き「更新する」を押す。内部で `PUT /api/v1/text_notes/<API ID>` が走り、200 で公開本文が置き換わる。
+3. ハッシュタグとアイキャッチはノート側の設定なので、本文だけの更新では変わらない（モニター記事の #モバイルモニター が残ることを確認済み）。
 
+**注意：`name` を省くと下書きのタイトルが空文字で上書きされ、公開時に「タイトルを入力してください」で 422 になる。** 必ず既存タイトルを一緒に送る。
+
+## 記事ごとの変更
 ## 記事ごとの変更
 
 | 記事 | note キー | API ID | 変更 |
