@@ -2,9 +2,10 @@
 """docs/ と tools/ の整合チェック。実装マップ・旧スクリプト台帳・記事台帳を実ファイルと突き合わせる。
 
   1. docs/ と AGENTS.md が参照する `tools/...` が実在する（古い記述・ワイルドカードを検出）
-  2. `tools/` 直下の .sh / .py / .js / .ps1 が、実装マップか docs/legacy-tools.txt に載っている
-     （＝「誰も知らない新しい実装」を検出。`_` 始まりは過去の調査メモとして対象外）
-  2b. `tools/` 直下に `tmp_` 始まりを置いていない（使い捨ての置き場は `tmp/`。ここに置くと履歴に残る）
+  2. `tools/` 配下（サブディレクトリも含む）の .sh / .py / .js / .ps1 が、実装マップか
+     docs/legacy-tools.txt に載っている（＝「誰も知らない新しい実装」を検出）。
+     `_` 始まりも対象外にしない。例外はコードでない調査メモ・画像・ログ（`_*.txt` など）だけ
+  2b. `tools/` 配下に `tmp_` 始まりを置いていない（使い捨ての置き場は `tmp/`。ここに置くと履歴に残る）
   3. AGENTS.md から実装マップへリンクしている
   4. docs/legacy-tools.txt の行が実在する（消したのに残っていれば FAIL）
   5. data/articles.md のキーと API ID が形式どおりで重複せず、data/bodies の公開本文を網羅する
@@ -28,7 +29,7 @@ MEASURE = ROOT / 'data' / 'measurement_ids.md'
 FUNNEL = ROOT / 'data' / 'funnel.md'
 KEY_RE = re.compile(r'`(n[0-9a-f]{12})`')
 IDENT_RE = re.compile(r'[A-Za-z0-9]+')  # 楽天の計測IDは半角英数字
-TOOL_GLOBS = ('tools/*.sh', 'tools/*.py', 'tools/*.js', 'tools/*.ps1', 'tools/tests/*.sh')
+TOOL_GLOBS = ('tools/**/*.sh', 'tools/**/*.py', 'tools/**/*.js', 'tools/**/*.ps1')  # `**` は tools/ 直下も含む
 PATH_RE = re.compile(r'`(tools/[^`\s]*)`')  # 緩く拾って実在確認する（ワイルドカードや … も落ちる）
 
 
@@ -46,7 +47,9 @@ def ledger_entries() -> list[str]:
 
 def tool_files() -> list[Path]:
     files = [p for g in TOOL_GLOBS for p in ROOT.glob(g) if p.is_file()]
-    return sorted(p for p in set(files) if not p.name.startswith(('_', 'tmp_')))
+    # tmp_ は 2b が専用のメッセージで落とすので、ここでは外して二重に数えない
+    return sorted(p for p in set(files)
+                  if '__pycache__' not in p.parts and not p.name.startswith('tmp_'))
 
 
 def check_articles() -> list[str]:
@@ -143,9 +146,10 @@ def main() -> int:
                 errors.append(f'{path.relative_to(ROOT)}: 存在しないパス: {ref}')
 
     # 2b. 使い捨ての置き場（tools/ に溜めない）
-    for p in sorted(ROOT.glob('tools/tmp_*')):
-        errors.append(f'使い捨てのスクリプトは tmp/ に置く: {p.relative_to(ROOT)}'
-                      '（tmp/ は .gitignore 済み。tools/ 直下の tmp_ 接頭辞は廃止）')
+    for p in sorted(ROOT.glob('tools/**/tmp_*')):
+        if p.is_file():
+            errors.append(f'使い捨てのスクリプトは tmp/ に置く: {p.relative_to(ROOT)}'
+                          '（tmp/ は .gitignore 済み。tools/ 配下の tmp_ 接頭辞は廃止）')
 
     # 2. ツールの網羅（実装マップ or 台帳のどちらかに載っていること）
     ledger = ledger_entries()
@@ -153,8 +157,11 @@ def main() -> int:
     for p in tool_files():
         rel = str(p.relative_to(ROOT))
         if rel not in listed:
-            errors.append(f'実装マップにも台帳にも無いツール: {rel}'
-                          '（使うなら docs/IMPLEMENTATION_MAP.md に、使い捨てなら tmp_ か _ 始まりの名前に）')
+            hint = ('（`_` 始まりでも対象外にしない。使うなら docs/IMPLEMENTATION_MAP.md に載せ、'
+                    '使い捨てなら tmp/ に置く。残してよいのは `_*.txt` などの調査メモ・画像・ログだけ）'
+                    if p.name.startswith('_') else
+                    '（使うなら docs/IMPLEMENTATION_MAP.md に、使い捨てなら tmp/ に置く）')
+            errors.append(f'実装マップにも台帳にも無いツール: {rel}{hint}')
 
     # 3. 入口のリンク
     if 'docs/IMPLEMENTATION_MAP.md' not in docs.get(AGENTS, ''):

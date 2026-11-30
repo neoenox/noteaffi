@@ -88,6 +88,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 - `tools/tests/new_article_test.sh` — 雛形の3ファイルを作り、既存を上書きしない
 - `tools/tests/check_funnel_staleness_test.sh` — 日付を固定し、14日前なら FAIL、判断ログの日付は数えない、週次サマリが空なら終了コード2
 - `tools/tests/check_map_tmp_test.sh` — `tools/` 直下に `tmp_` 接頭辞のファイルを置くと `check_map` が FAIL する
+- `tools/tests/check_map_underscore_test.sh` — `_` 始まりやサブディレクトリに隠したコードも台帳外なら FAIL し、`_*.txt` の調査メモは残せる
 
 ## 価格を再確認する時期
 
@@ -128,7 +129,8 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 [legacy-tools.txt](legacy-tools.txt) にあり、**新しい作業では使わない**。
 
 - 新規ファイルは `legacy-tools.txt` に足さない。使うなら上の表に1行足す（`tools/check_map.py` が未記載を止める）。
-- 使い捨ての調査スクリプトは **`tmp/`** に置く（配下は `.gitignore` 済み）。`tools/` 直下の `tmp_` 接頭辞は廃止し、`tools/check_map.py` が FAIL にする（2026-12-01 に 53本を削除）。tools 直下の `_` 始まりは過去の調査メモで、触らない。
+- 使い捨ての調査スクリプトは **`tmp/`** に置く（配下は `.gitignore` 済み）。`tools/` 直下の `tmp_` 接頭辞は廃止し、`tools/check_map.py` が FAIL にする（2026-12-01 に 53本を削除）。
+- `_` 始まりのコードも同じ扱い。`tools/check_map.py` は `tools/` 配下をサブディレクトリまで再帰的に見て、台帳と突き合わせる（2026-12-01 に片道スクリプト10本を削除）。コードでない調査メモ・画像・ログ（`_*.txt` など）は対象外で、そのまま残してよい。
 - 旧スクリプトを消したら `legacy-tools.txt` の行も消す（残っていると FAIL する）。
 
 ## 既知の未統一（記録のみ・触らない）
@@ -139,7 +141,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 | 価格の確認日 | 11/27〜11/30 の4種類（1本は11/27と11/28が混在）。13本すべてに「時点」表記あり | 記事ごとに取得時点が違うため許容。新規は「YYYY年M月D日時点の楽天市場」で統一 |
 | 「情報源」セクション | 13本すべてあり（2026-11-30 にモニター・キャプチャーへ追加して解消）。ただし「（確認日：…）」が付いているのは9本 | 新規は必須。書式は製品ごとに「製品名：メーカー公式 URL ／ 楽天の商品ページ URL」 |
 | データファイル名 | `light_link_X.json` / `webcam_link_X.json` / `link_16MR70.json` が混在 | `rakuten_link.sh` の既定は `<scope>_<kind>_<NAME>`。既存ファイルはリネームしない（参照が切れる） |
-| 使い捨てスクリプト | `tmp_` 始まりの .js が53本、`_` 始まりの .txt が多数（`tools/` 直下） | 削除は人が判断（TASK_POOL の確認待ち） |
+| 使い捨てスクリプト | コードは0本（`tmp_*.js` 53本と `_` 始まりの .js 10本を 2026-12-01 に削除）。`_*.txt` の調査メモ39本と画像・ログは `tools/` 配下に残置 | コードは `tmp/` に置く（`check_map.py` が `tools/` 配下の未記載コードを FAIL）。メモ・画像・ログは対象外で現状維持 |
 
 ## ホットスポット（直近60日・17コミット）
 

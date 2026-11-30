@@ -34,7 +34,7 @@ bash tools/check.sh          # 構文・リンク取得テスト・本文チェ�
 - **本文は `python3 tools/validate_content.py` を通す**（既定の入力は `data/bodies/*.html`＝公開本文の控え）。 新規記事は `--strict` も通す（（PR）はリンクの外・直前）。
 - 価格・型番・`me_id` を推測で埋めない。確認できた値だけを、確認日つきで `data/products_*.md` に書く。
 - 公開済み記事の本文を、表記統一のためだけに書き換えない（再公開が必要になる）。変えるなら人が判断する。
-- 使い捨ての調査スクリプトは `tmp/` に置く（配下は `.gitignore` 済みなので履歴を汚さない）。`tools/` 直下の `tmp_` 接頭辞は廃止し、`tools/check_map.py` が FAIL にする。tools 直下の `_` 始まりは過去の調査メモ（画像・ログ・メモ）で、触らない。
+- 使い捨ての調査スクリプトは `tmp/` に置く（配下は `.gitignore` 済みなので履歴を汚さない）。`tools/` 直下の `tmp_` 接頭辞は廃止し、`tools/check_map.py` が FAIL にする。`_` 始まりも対象外にはならない（`check_map.py` はサブディレクトリも含めてコードを台帳と突き合わせる）。残してよいのはコードでない調査メモ・画像・ログ（`_*.txt` など）だけ。
 - 新しい `.sh` / `.py` / `.js` / `.ps1` を `tools/` に置くときは実装マップに1行足す（載っていないと `tools/check_map.py` が FAIL する）。
 - 記事を1本作ったら `data/<topic>_status.md` に「何を・いつ・どのIDで」残す。
 - **note へ反映したら `python3 tools/check_live_bodies.py` を通す**（公開ページと `data/bodies` の控えを突き合わせる）。控えが実物とずれると、以後の機械チェックが見当違いの文章を検査し続ける。

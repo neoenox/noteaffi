@@ -50,6 +50,7 @@ run "article_report_fresh_test" bash tools/tests/article_report_fresh_test.sh
 note "実装マップと記事台帳のズレ"
 run "check_map" python3 tools/check_map.py
 run "check_map_tmp_test" bash tools/tests/check_map_tmp_test.sh
+run "check_map_underscore_test" bash tools/tests/check_map_underscore_test.sh
 
 note "価格の鮮度チェックの回帰テスト"
 run "check_price_freshness_test" bash tools/tests/check_price_freshness_test.sh
