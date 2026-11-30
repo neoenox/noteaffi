@@ -1,0 +1,35 @@
+name: link-targets
+
+on:
+  schedule:
+    # 毎月1日 09:00（日本時間）。GitHub の cron は UTC なので1日 00:00 UTC。
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+jobs:
+  link-targets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 本文の控えがあるか
+        run: |
+          if ! compgen -G 'data/bodies/*.html' >/dev/null; then
+            echo 'data/bodies に本文の控えが無い'
+            exit 1
+          fi
+      - name: 商品リンクの生死
+        run: |
+          set +e
+          python3 tools/check_link_targets.py --timeout 15 --jobs 4
+          code=$?
+          set -e
+          case "$code" in
+            0) ;;
+            1) echo '::error::商品リンクが切れている（404 等）'; exit 1 ;;
+            2) echo '::warning::判定不能（取得失敗・403・429）。リンク切れとは限らない。ログを確認する。' ;;
+            *) exit "$code" ;;
+          esac

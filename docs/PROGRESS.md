@@ -287,6 +287,16 @@
   ネットワークは使わず、`tools/check.sh` から実行する。
 - 実装マップの回帰テスト一覧と `check_link_targets.py` の行に追記した。
 
+### バッチ20: 商品リンクの月次チェックと、共有商品の価格食い違い検査
+
+- `.github/workflows/link-targets.yml` を追加。毎月1日 09:00（日本時間）と手動実行（`workflow_dispatch`）で
+  `python3 tools/check_link_targets.py` を回す。404 等は失敗、403・429 や取得失敗（終了コード2）は警告に止める。
+  ランナーにはネットワークがあるため、本環境で検証できなかった80本の生死をここで確認できる。
+- `tools/check_price_consistency.py` を追加。商品の同一性は `pc=` の商品URL、価格は「見出し内で1商品1価格」
+  または「行内で商品名と価格が1つに定まる」箇所だけを拾い、2記事以上で価格が取れた商品の食い違いを FAIL にする。
+  推測が必要な箇所は比較せず、共有・比較・未比較の件数を必ず表示する。
+- 回帰テスト `tools/tests/check_price_consistency_test.sh` を追加し、`check.sh` から実行する。
+
 ## 未解決・確認待ち
 
 - `tmp_` 始まりの .js 53本の扱い（削除は人の判断）。

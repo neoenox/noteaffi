@@ -24,6 +24,7 @@
 | 記事キー・API ID・公開URLを調べる | **`data/articles.md`**（13記事の台帳） | キーと数値IDは別物。取り違えると別記事を上書きする |
 | 公開ページの本文が控え（`data/bodies`）と一致しているか確認 | `python3 tools/check_live_bodies.py` | 台帳のURLを取得し、本文テキストと楽天アフィリエイトURLの並びを控えと比較する。ネットワーク必須なので `tools/check.sh` には入れない（回帰テストだけを常時実行） |
 | 価格の確認日が古くなっていないか検査 | `tools/check_price_freshness.py`（`python3 tools/check_price_freshness.py`） | `data/bodies` の「YYYY年M月D日時点」を拾い、既定14日より古い確認日を FAIL にする。閾値は `--days` で変える。楽天のイベント前後は `--days 3` で絞る |
+| 同じ商品を複数記事で使っているときの価格の食い違いを検出 | `tools/check_price_consistency.py`（`python3 tools/check_price_consistency.py`） | `data/bodies` から、見出し単位または行単位で「商品URLと価格」が1対1に定まる箇所だけを拾う。2記事以上で価格が取れた商品が食い違えば FAIL。構造上あいまいな箇所は推測せず、比較できた数と未比較を必ず出す。**ネットワーク不要**なので `check.sh` から実行 |
 | 記事間のリンクと商品の共用（カニバリ候補）を見る | `tools/link_graph.py`（`python3 tools/link_graph.py`） | 孤立記事・関連リンクの無い記事・同じ商品を2記事以上で使っている組を出す。`--json` で機械読み取り |
 | リンク先の商品ページが生きているか確認 | `tools/check_link_targets.py`（`python3 tools/check_link_targets.py`） | アフィリエイトURLの `pc=` を取得して 404 等を検出する。**ネットワーク必須**なので `check.sh` には入れない。`--list` は取得せず対象だけ出す。取得失敗と 403・429（アクセス制限・レート制限）は「判定不能」に数え、死んだリンクが0件なら終了コード2。分類は `tools/tests/check_link_targets_test.sh` で固定する |
 | 新規記事の作業ファイルを作る | `tools/new_article.py`（`python3 tools/new_article.py <topic> --system <系統>`） | `data/products_<topic>.md`・`draft/<topic>_article.md`・`data/<topic>_status.md` の雛形を作る。既存は上書きしない（`--force`） |
@@ -79,6 +80,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 
 - `tools/tests/check_price_freshness_test.sh` — 古い確認日・確認日なしで FAIL する
 - `tools/tests/check_link_targets_test.sh` — 403・429 を「判定不能」、404・410 を「リンク切れ」に分類する（HTTP は差し替え）
+- `tools/tests/check_price_consistency_test.sh` — 同じ価格なら通り、記事間で食い違えば FAIL する。あいまいな箇所は比較しない
 - `tools/tests/check_map_measure_test.sh` — 計測ID表の書式・重複・台帳との対応漏れで FAIL する
 - `tools/tests/new_article_test.sh` — 雛形の3ファイルを作り、既存を上書きしない
 

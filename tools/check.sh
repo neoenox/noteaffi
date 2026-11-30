@@ -56,6 +56,10 @@ run "check_price_freshness_test" bash tools/tests/check_price_freshness_test.sh
 note "リンク切れ判定の分類の回帰テスト（ネットワーク不要）"
 run "check_link_targets_test" bash tools/tests/check_link_targets_test.sh
 
+note "共有商品の価格の食い違い（ネットワーク不要）"
+run "price_consistency" python3 tools/check_price_consistency.py
+run "check_price_consistency_test" bash tools/tests/check_price_consistency_test.sh
+
 note "計測IDの割り当て表の読み取りの回帰テスト"
 run "check_map_measure_test" bash tools/tests/check_map_measure_test.sh
 
