@@ -72,6 +72,15 @@ E:\noteaffi\data\products_light.md を参照。
 - アカウントの訂正: `note.com/mypage` の表示名「私の名前は」（user_id 16227123）はダッシュボード側の表示で、実際の投稿アカウントは `moral_toucan8133`（user_id 13827659）。下書き・公開記事の user_id は 13827659 で一致しており、誤アカウントではなかった。
 - 元の CDP プロファイルで公開したため、別アカウントへの投稿と重複下書きはなし。誤アカウントの下書きは存在しない。
 
+## 見出し画像の設定（2026-11-30、API経由）
+
+- 公開記事 `nb2f6a40b4642`（API ID `193830051`）の eyecatch が未設定（`null`）だったため、note の非公開API `POST https://note.com/api/v1/image_upload/note_eyecatch` で設定した。
+- 画像は `images/LIGHT_cover.jpg`（1280×670、5製品写真のグリッド、白背景）。製品写真は `images/FL15Bi.jpg` / `VL49.jpg` / `PAVO6CP.jpg` / `L132T.jpg` / `MCPRO.jpg`。
+- リクエスト: ログイン済み note.com ページ内の `fetch`（`credentials:'include'`、`x-requested-with: XMLHttpRequest`）、FormData に `note_id=193830051`、`file`（image/jpeg）、`width=1280`、`height=670`。応答 201。
+- 設定後の eyecatch: `https://assets.st-note.com/production/uploads/images/342622310/rectangle_large_type_2_32a17327486d271455d7548fb76f3540.jpg`
+- 検証（2026-11-30）: `GET /api/v3/notes/nb2f6a40b4642?draft=false` の `eyecatch` が上記URL。公開ページの `og:image` にも反映（HTTP 200、`image/jpeg`）。本文は変更なし（a 20件、楽天リンク20件、img 11件）。
+- `https://editor.note.com/notes/nb2f6a40b4642/edit/` は引き続き 404 のため UI からは編集不可。
+
 ## 重複下書きの記録（2026-11-28 18:25）
 
 - 検証中に同名の下書きを誤って1件多く作成した（API ID `193833396`）。本文は保存済みだが公開していない。
