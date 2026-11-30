@@ -26,7 +26,7 @@
 | 台帳を読むコードを書きたい | `tools/article_registry.py`（`import article_registry`） | 台帳の書式を知っているのはこのファイルだけ。直接正規表現を書かない |
 | 記事の型（結論・比較表・情報源など）と価格確認日を一覧したい | `python3 tools/article_report.py` | 台帳と `data/bodies` から `data/article_type_report.md` を生成する。**生成物は手で編集しない**。記事本文は書き換えない |
 | 楽天リンクと記事の対応表がほしい | 同コマンドが `data/affiliate_links.md` を生成 | 記事別に成果を見るには計測IDが必要で、既存リンクには付いていない、という前提もここに書いてある |
-| どの記事にどの計測IDを付けるか知りたい | `data/measurement_ids.md`（正本。手で管理） | 単位は系統ごと（ADR 0003）。記事を台帳に足したら必ず1行載せる。`tools/check_map.py` が台帳との対応・重複・上限を検査する |
+| どの記事にどの計測IDを付けるか知りたい | `data/measurement_ids.md`（正本。手で管理） | 単位は系統ごと（ADR 0003）。記事を台帳に足したら必ず1行載せる。`tools/check_map.py` が「台帳の全記事がちょうど1回」とIDの重複・書式を検査する |
 | その回帰テスト（集計・対応表・pc= なしの検出） | `bash tools/tests/article_report_test.sh` | フィクスチャだけで動く（ネットワーク不要）。`check.sh` から実行される |
 | 生成物が本文とずれていないか（古くなったら気づく） | `bash tools/tests/article_report_fresh_test.sh` | 本文・台帳から再生成し、`data/` の2ファイルと diff する。差分があれば FAIL。`check.sh` から実行される |
 | 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 様式は `data/webcam_status.md` を踏襲。キーとIDは `data/articles.md` を見る |
