@@ -32,7 +32,7 @@
 - 描画判定は URL 一致・ラベル有り・textarea 500字超・**対象商品URLの一致**の4条件
 - ポーリングは45回（`RAKUTEN_MAX_ATTEMPTS` で変更可）
 - ルートは `NOTEAFFI_ROOT` か、スクリプト位置から解決（`E:/noteaffi` 固定をやめる）
-- 出力既定は `data/<scope>_<kind>_<NAME>.(json|html)`、ログは `tools/_miclink/<scope>_<NAME>.log`
+- 出力既定は `data/<scope>_<kind>_<NAME>.(json|html)`、ログは `tools/_miclink/` 配下に `<scope>_<NAME>.log`
 
 既存の7本は一度は互換ラッパーとして残したが、呼び出し元は `data/*_status.md` の文章だけで、
 コードからの参照は無かった。ラッパーは 20 行×7 の重複を生むだけなので削除した。
