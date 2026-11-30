@@ -41,6 +41,9 @@ run "validate_content" python3 tools/validate_content.py
 note "本文チェック自体の回帰テスト（わざと違反させて止まるか）"
 run "validate_content_test" bash tools/tests/validate_content_test.sh
 
+note "記事の型・価格確認日のレポートとリンク対応表の回帰テスト"
+run "article_report_test" bash tools/tests/article_report_test.sh
+
 note "実装マップと記事台帳のズレ"
 run "check_map" python3 tools/check_map.py
 

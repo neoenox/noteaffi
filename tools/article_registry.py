@@ -16,8 +16,12 @@ ARTICLES = ROOT / 'data' / 'articles.md'
 ROW_RE = re.compile(r'^\| (.+?) \| `(n[0-9a-f]{12})` \| (\d+) \| (\S+) \|', re.M)
 
 
-def rows() -> list[tuple[str, str, str, str]]:
-    """台帳の順に (記事名, noteキー, API ID, 公開URL) を返す。台帳が無ければ空。"""
-    if not ARTICLES.exists():
+def rows(path: str | Path | None = None) -> list[tuple[str, str, str, str]]:
+    """台帳の順に (記事名, noteキー, API ID, 公開URL) を返す。台帳が無ければ空。
+
+    path を渡すと別の台帳を読む（回帰テストのフィクスチャ用）。既定は data/articles.md。
+    """
+    src = Path(path) if path is not None else ARTICLES
+    if not src.exists():
         return []
-    return ROW_RE.findall(ARTICLES.read_text(encoding='utf-8'))
+    return ROW_RE.findall(src.read_text(encoding='utf-8'))
