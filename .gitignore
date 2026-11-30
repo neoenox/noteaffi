@@ -19,3 +19,6 @@
 /_mic_*.json
 /_m14d2.json
 /_*.png
+
+__pycache__/
+*.pyc
