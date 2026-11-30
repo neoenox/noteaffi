@@ -37,6 +37,8 @@
 | 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 様式は `data/webcam_status.md` を踏襲。キーとIDは `data/articles.md` を見る |
 | 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
 | 作業の進捗・決定・残件 | `docs/PROGRESS.md` / `docs/ADR/` / `docs/TASK_POOL.md` | この3つが運用の正本 |
+| 媒体として何を優先するか（方針） | `docs/STRATEGY.md` | 数値は持たない。方針を変えたら更新日も直す |
+| 週次のPV・クリック・成約の記録 | `data/funnel.md` | 毎週月曜に追記する。取れない値は「—」（0と区別する） |
 
 ## 旧コマンドからの移行（`get_*_scoped.sh` は削除済み）
 
