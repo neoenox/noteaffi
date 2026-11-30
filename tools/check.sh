@@ -44,6 +44,9 @@ run "validate_content_test" bash tools/tests/validate_content_test.sh
 note "記事の型・価格確認日のレポートとリンク対応表の回帰テスト"
 run "article_report_test" bash tools/tests/article_report_test.sh
 
+note "生成物が最新か（再生成して差分が出たら失敗）"
+run "article_report_fresh_test" bash tools/tests/article_report_fresh_test.sh
+
 note "実装マップと記事台帳のズレ"
 run "check_map" python3 tools/check_map.py
 

@@ -188,6 +188,17 @@
 - 回帰テスト `tools/tests/article_report_test.sh`（フィクスチャ2本＋不備2種: pc= なし・控えなし）を
   `check.sh` に追加。
 
+### バッチ12: 生成物が古くなったら失敗する
+
+- 穴: 前のバッチで入れた2つのレポートは生成物だが、`data/bodies` を更新して再生成を忘れても誰も気づかない。
+  古いレポートを読んで「今の記事はこうなっている」と判断してしまうのが一番まずい。
+- `tools/tests/article_report_fresh_test.sh` を追加。`--out-dir` で一時ディレクトリに再生成し、
+  `data/article_type_report.md` と `data/affiliate_links.md` と `diff` する。差分があれば FAIL し、
+  最初の12行の差分を出す。生成物を書き換えないので、検査自体に副作用は無い。
+- `check.sh` の「生成物が最新か」セクションで実行する。
+- 実測: 揃っている状態で ALL PASS。`data/bodies/n516ac2ee59e8.html` に `<h2>追加の見出し</h2>` を
+  1行足すと FAIL（exit 1、記事1の文字数 3,908→3,915 の行を指す）。`git checkout` で戻すと ALL PASS。
+
 ## 未解決・確認待ち
 
 - `tmp_` 始まりの .js 53本の扱い（削除は人の判断）。
