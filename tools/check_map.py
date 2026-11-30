@@ -7,6 +7,8 @@
   3. AGENTS.md から実装マップへリンクしている
   4. docs/legacy-tools.txt の行が実在する（消したのに残っていれば FAIL）
   5. data/articles.md のキーと API ID が形式どおりで重複せず、data/bodies の公開本文を網羅する
+  6. data/measurement_ids.md の計測IDが形式どおりで重複せず、台帳の全記事をちょうど1回ずつ載せている
+     （IDを決め忘れた記事と、2つのIDに載った記事を検出する）
 
 使い方: python3 tools/check_map.py
 終了コード: 0 合格 / 1 違反あり
@@ -21,6 +23,10 @@ MAP = ROOT / 'docs' / 'IMPLEMENTATION_MAP.md'
 AGENTS = ROOT / 'AGENTS.md'
 LEDGER = ROOT / 'docs' / 'legacy-tools.txt'
 BODIES = ROOT / 'data' / 'bodies'
+MEASURE = ROOT / 'data' / 'measurement_ids.md'
+KEY_RE = re.compile(r'`(n[0-9a-f]{12})`')
+ID_RE = re.compile(r'[A-Za-z0-9]+')
+MAX_MEASURE_IDS = 20
 TOOL_GLOBS = ('tools/*.sh', 'tools/*.py', 'tools/*.js', 'tools/*.ps1', 'tools/tests/*.sh')
 PATH_RE = re.compile(r'`(tools/[^`\s]*)`')  # 緩く拾って実在確認する（ワイルドカードや … も落ちる）
 
@@ -66,6 +72,41 @@ def check_articles() -> list[str]:
     return errors
 
 
+def check_measurement_ids() -> list[str]:
+    """計測IDの割り当て表（ADR 0003）が台帳と合っているか。3列の表の2列目を計測IDとして読む。"""
+    if not MEASURE.exists():
+        return ['計測IDの割り当て表がない: data/measurement_ids.md']
+
+    errors: list[str] = []
+    used: dict[str, str] = {}
+    seen: dict[str, str] = {}
+    for lineno, line in enumerate(MEASURE.read_text(encoding='utf-8').splitlines(), 1):
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) != 3:
+            continue
+        label, raw_id, keys = cells
+        ident = raw_id.strip('`')
+        if not ID_RE.fullmatch(ident):
+            continue
+        if ident in used:
+            errors.append(f'計測IDの重複: {ident}（{used[ident]} と {label}）')
+        used[ident] = label
+        found = KEY_RE.findall(keys)
+        if not found:
+            errors.append(f'記事が1つも紐づいていない計測ID: {ident}（{label}）')
+        for key in found:
+            if key in seen:
+                errors.append(f'記事が2つの計測IDに載っている: {key}（{seen[key]} と {ident}）')
+            seen[key] = ident
+
+    if len(used) > MAX_MEASURE_IDS:
+        errors.append(f'計測IDが上限を超えている: {len(used)}個（上限 {MAX_MEASURE_IDS}個）')
+    for _title, key, _api_id, _url in article_registry.rows():
+        if key not in seen:
+            errors.append(f'計測IDが決まっていない記事: {key}（data/measurement_ids.md に1行足す）')
+    return errors
+
+
 def main() -> int:
     if not MAP.exists():
         print('実装マップがない: docs/IMPLEMENTATION_MAP.md')
@@ -102,6 +143,9 @@ def main() -> int:
 
     # 5. 記事台帳
     errors.extend(check_articles())
+
+    # 6. 計測IDの割り当て
+    errors.extend(check_measurement_ids())
 
     for e in errors:
         print(f'FAIL {e}')
