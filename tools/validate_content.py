@@ -12,7 +12,7 @@
 既存の公開記事7本はラベル内に（PR）を入れているため、--strict は新規記事にだけ使う（docs/ADR/0002-body-guard.md）。
 
 使い方:
-  python3 tools/validate_content.py                  # tmp/bodies_after/*.html
+  python3 tools/validate_content.py                  # data/bodies/*.html（公開本文の控え）
   python3 tools/validate_content.py --strict FILE... # 新規記事の本文
   python3 tools/validate_content.py DIR              # ディレクトリ内の *.html
 
@@ -104,9 +104,9 @@ def main() -> int:
     args = sys.argv[1:]
     strict = '--strict' in args
     args = [a for a in args if a != '--strict']
-    files = collect(args) if args else sorted(Path('tmp/bodies_after').glob('*.html'))
+    files = collect(args) if args else sorted(Path('data/bodies').glob('*.html'))
     if not files:
-        print('チェック対象がない', file=sys.stderr)
+        print('チェック対象がない（data/bodies/*.html が無い）', file=sys.stderr)
         return 2
 
     total = 0

@@ -60,7 +60,7 @@ def check_registry() -> list[str]:
         seen_keys[key] = title
         seen_ids[aid] = title
 
-    bodies = ROOT / 'tmp' / 'bodies_after'
+    bodies = ROOT / 'data' / 'bodies'
     if bodies.is_dir():
         for html in sorted(bodies.glob('*.html')):
             if html.stem not in seen_keys:

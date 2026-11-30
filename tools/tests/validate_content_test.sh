@@ -56,9 +56,9 @@ echo "3) 既存記事は strict で止まり、default では通る（表記統�
 expect 0 "label_pr.html default" "$WORK/label_pr.html"
 expect 1 "label_pr.html strict"  --strict "$WORK/label_pr.html"
 
-echo "4) 引数なしの既定入力（tmp/bodies_after）は合格する"
+echo "4) 引数なしの既定入力（data/bodies）は合格する"
 ( cd "$REPO" && python3 tools/validate_content.py > "$WORK/all.txt" 2>&1 )
-[ $? -eq 0 ] && pass "tmp/bodies_after 全13本" || { fail "既存本文が違反を出した"; tail -5 "$WORK/all.txt" | sed 's/^/       /'; }
+[ $? -eq 0 ] && pass "data/bodies 全13本" || { fail "既存本文が違反を出した"; tail -5 "$WORK/all.txt" | sed 's/^/       /'; }
 
 echo
 if [ "$FAIL" -eq 0 ]; then echo "validate_content_test: ALL PASS"; exit 0; fi

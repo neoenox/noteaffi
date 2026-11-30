@@ -2,46 +2,52 @@
 # このリポジトリの機械チェックをまとめて実行する唯一の入口。
 # 規約の正本: docs/IMPLEMENTATION_MAP.md / 決定: docs/ADR/
 #
-#   bash tools/check.sh            # 全部
-#   bash tools/check.sh --quick    # 構文チェックのみ
+#   bash tools/check.sh
 #
-# 終了コード: 0 すべて合格 / 1 失敗あり
+# 終了コード: 0 すべて合格 / 1 失敗あり（入力が無い場合も失敗）
 set -u
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$REPO" || exit 1
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 FAIL=0
+LOG="$(mktemp)"
+trap 'rm -f "$LOG"' EXIT
+
 note() { printf '\n== %s ==\n' "$*"; }
-ng() { printf 'FAIL %s\n' "$*"; FAIL=$((FAIL + 1)); }
+run() { # run <説明> <コマンド...>: 失敗したときだけ出力を見せる
+  local label="$1"
+  shift
+  if "$@" >"$LOG" 2>&1; then
+    echo "ok   $label"
+  else
+    printf 'FAIL %s\n' "$label"
+    tail -20 "$LOG" | sed 's/^/     /'
+    FAIL=$((FAIL + 1))
+  fi
+}
 
-note "シェル構文 (bash -n)"
-while IFS= read -r f; do
-  bash -n "$f" 2>/tmp/bashn.err || { ng "$f: $(cat /tmp/bashn.err | head -2)"; }
-done < <(find tools -name '*.sh' -o -name 'rakuten_link.sh' | sort)
-[ "$FAIL" -eq 0 ] && echo "ok"
+note "シェル構文"
+for f in tools/*.sh tools/tests/*.sh; do
+  run "$f" bash -n "$f"
+done
 
-note "Python 構文 (py_compile)"
-python3 -m py_compile tools/*.py 2>/tmp/pyc.err || { ng "$(head -3 /tmp/pyc.err)"; }
-
-if [ "${1:-}" = "--quick" ]; then
-  note "結果"
-  [ "$FAIL" -eq 0 ] && { echo "check: ALL PASS (quick)"; exit 0; }
-  echo "check: $FAIL failure(s)"; exit 1
-fi
+note "Python 構文"
+run "py_compile" python3 -m py_compile tools/*.py
 
 note "リンク取得ツールの回帰テスト"
-bash tools/tests/rakuten_link_test.sh > /tmp/rakuten_test.log 2>&1 \
-  && echo "ok" || { ng "rakuten_link_test"; tail -15 /tmp/rakuten_test.log; }
+run "rakuten_link_test" bash tools/tests/rakuten_link_test.sh
 
-note "本文の機械チェック（既存公開記事）"
-python3 tools/validate_content.py || ng "validate_content (tmp/bodies_after)"
+note "本文の機械チェック（公開本文の控え data/bodies）"
+run "validate_content" python3 tools/validate_content.py
 
-note "実装マップの到達性"
-python3 tools/check_map.py || ng "check_map（実装マップと実ファイルのズレ）"
+note "本文チェック自体の回帰テスト（わざと違反させて止まるか）"
+run "validate_content_test" bash tools/tests/validate_content_test.sh
 
-note "本文チェック自体の回帰テスト"
-bash tools/tests/validate_content_test.sh > /tmp/validate_test.log 2>&1 \
-  && echo "ok" || { ng "validate_content_test"; tail -20 /tmp/validate_test.log; }
+note "実装マップと記事台帳のズレ"
+run "check_map" python3 tools/check_map.py
 
 note "結果"
-if [ "$FAIL" -eq 0 ]; then echo "check: ALL PASS"; exit 0; fi
-echo "check: $FAIL failure(s)"; exit 1
+if [ "$FAIL" -eq 0 ]; then
+  echo "check: ALL PASS"
+  exit 0
+fi
+echo "check: $FAIL failure(s)"
+exit 1
