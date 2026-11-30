@@ -29,4 +29,13 @@ if python3 tools/check_price_freshness.py --today 2026-11-30 --days 14 "$TMP/bod
   exit 1
 fi
 
+# 4. 閉じ括弧つきの範囲表記（27日／28日）時点）も、2日目まで読む
+rm -f "$TMP/bodies/b.html"
+cat > "$TMP/bodies/a.html" <<'EOF'
+<p>価格 1,000円（2026年11月27日／28日）時点</p>
+EOF
+out=$(python3 tools/check_price_freshness.py --today 2026-11-30 --days 14 "$TMP/bodies")
+printf '%s\n' "$out" | grep -q '最新確認日 2026-11-28' \
+  || { echo "FAIL: 閉じ括弧つきの範囲表記を読めていない"; printf '%s\n' "$out"; exit 1; }
+
 echo "check_price_freshness_test: OK"

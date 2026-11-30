@@ -10,10 +10,10 @@
   python3 tools/check_link_targets.py                 # 取得して確認
   python3 tools/check_link_targets.py --timeout 10 --jobs 4
 
-終了コード: 0 すべて生存 / 1 死んでいるリンクあり（4xx・5xx） / 2 入力なし、または取得できず判定不能
+終了コード: 0 すべて生存 / 1 死んでいるリンクあり（4xx・5xx） / 2 入力なし、または判定不能
 
-ネットワークが遮断されていると全件が「取得できず」になる。これはリンク切れではないので、
-死んだリンクが0件なら終了コード2で「判定不能」として止める。
+ネットワークが遮断されていると全件が「取得できず」になる。403・429 もアクセス制限・レート制限であって
+リンク切れとは限らない。これらは「判定不能」に数え、死んだリンクが0件なら終了コード2で止める。
 """
 import argparse
 import re
@@ -76,17 +76,22 @@ def main() -> int:
             if status in (200, 301, 302):
                 continue
             where = ', '.join(sorted(found[url]))
+            if status in (403, 429):
+                unknown += 1
+                reason = 'アクセス制限' if status == 403 else 'レート制限'
+                print(f'不明 {status} {url}  <- {where}  ({reason}。リンク切れとは限らない)')
+                continue
             if status == 0:
                 unknown += 1
                 print(f'不明 {url}  <- {where}  ({err})')
                 continue
             dead += 1
             print(f'FAIL {status} {url}  <- {where}')
-    print(f'\nlink_targets: {len(found)} URLs, {dead} dead, {unknown} 取得できず')
+    print(f'\nlink_targets: {len(found)} URLs, {dead} dead, {unknown} 判定不能')
     if dead:
         return 1
     if unknown:
-        print('判定不能: ネットワークが遮断されている可能性（リンク切れとは限らない）', file=sys.stderr)
+        print('判定不能: 取得失敗または 403・429 がある（リンク切れとは限らない）', file=sys.stderr)
         return 2
     return 0
 

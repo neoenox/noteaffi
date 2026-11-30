@@ -3,6 +3,7 @@
 
 data/bodies/*.html の「YYYY年M月D日時点」を拾い、閾値（既定14日）より古い
 確認日があれば FAIL にする。再公開の判断材料として使う（このツールは本文を書き換えない）。
+「2026年11月27日／28日）時点」のような閉じ括弧つきの範囲表記も読む。
 
 使い方:
   python3 tools/check_price_freshness.py              # data/bodies/*.html, 14日
@@ -18,7 +19,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-DATE_RE = re.compile(r'(\d{4})年(\d{1,2})月(\d{1,2})日(?:\s*[／/]\s*(\d{1,2})日)?時点')
+DATE_RE = re.compile(r'(\d{4})年(\d{1,2})月(\d{1,2})日(?:\s*[／/]\s*(\d{1,2})日)?[）)]?時点')
 
 DEFAULT_DAYS = 14
 
