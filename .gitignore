@@ -5,3 +5,17 @@
 # 検証用スクリーンショット（note 編集画面・公開ページの目視確認用）
 # 確認結果は data/*_status.md に文章で記録するため、画像は履歴に残さない。
 /review/shots/
+
+# スクレイプ・検証時の一時ファイル（リポジトリ直下、_ 始まり）
+# 楽天・note から取得した生HTML/JSONと作業用スクショ。確定データは data/ に転記済み。
+/_raw*.html
+/_item_*.html
+/_past.html
+/_tmp_*
+/_c_*.json
+/_res_*.json
+/_x_*.json
+/_light*.json
+/_mic_*.json
+/_m14d2.json
+/_*.png
