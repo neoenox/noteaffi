@@ -26,7 +26,6 @@
 | 価格の確認日が古くなっていないか検査 | `tools/check_price_freshness.py`（`python3 tools/check_price_freshness.py`） | `data/bodies` の「YYYY年M月D日時点」を拾い、既定14日より古い確認日を FAIL にする。閾値は `--days` で変える。楽天のイベント前後は `--days 3` で絞る |
 | 記事間のリンクと商品の共用（カニバリ候補）を見る | `tools/link_graph.py`（`python3 tools/link_graph.py`） | 孤立記事・関連リンクの無い記事・同じ商品を2記事以上で使っている組を出す。`--json` で機械読み取り |
 | リンク先の商品ページが生きているか確認 | `tools/check_link_targets.py`（`python3 tools/check_link_targets.py`） | アフィリエイトURLの `pc=` を取得して 404 等を検出する。**ネットワーク必須**なので `check.sh` には入れない。`--list` は取得せず対象だけ出す。全件が「取得できず」なら終了コード2（リンク切れではなく、遮断の可能性） |
-| 楽天の注文明細 CSV を計測ID・系統別に集計 | `tools/rakuten_sales.py`（`python3 tools/rakuten_sales.py sales.csv`） | 列名は画面で違うので `--id-col` 等で指定する。割り当て表に無いIDを報告する |
 | 新規記事の作業ファイルを作る | `tools/new_article.py`（`python3 tools/new_article.py <topic> --system <系統>`） | `data/products_<topic>.md`・`draft/<topic>_article.md`・`data/<topic>_status.md` の雛形を作る。既存は上書きしない（`--force`） |
 | 台帳を読むコードを書きたい | `tools/article_registry.py`（`import article_registry`） | 台帳の書式を知っているのはこのファイルだけ。直接正規表現を書かない |
 | 記事の型（結論・比較表・情報源など）と価格確認日を一覧したい | `python3 tools/article_report.py` | 台帳と `data/bodies` から `data/article_type_report.md` を生成する。**生成物は手で編集しない**。記事本文は書き換えない |
@@ -80,14 +79,14 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 
 - `tools/tests/check_price_freshness_test.sh` — 古い確認日・確認日なしで FAIL する
 - `tools/tests/check_map_measure_test.sh` — 計測ID表の書式・重複・台帳との対応漏れで FAIL する
-- `tools/tests/rakuten_sales_test.sh` — 注文明細CSVを系統別に集計し、表に無いIDを報告する
 - `tools/tests/new_article_test.sh` — 雛形の3ファイルを作り、既存を上書きしない
 
 ## 価格を再確認する時期
 
 `python3 tools/check_price_freshness.py` は、本文の「YYYY年M月D日時点」が既定14日より古ければ FAIL にする。
 ただし**`check.sh` には入れていない**。価格の更新は再公開を伴う人の判断なので、他人の無関係な作業まで赤くしないため。
-公開前と、週に1回を目安に単体で流す。
+公開前に単体で流すほか、`.github/workflows/price-freshness.yml` が毎週月曜 09:00（日本時間）に自動で流す。
+週1回の確認を忘れないための仕組みで、赤くなった記事の再公開は従来どおり人が判断する。
 
 - 楽天の大型イベント（スーパーセール・お買い物マラソン等）の前後は `--days 3` で絞る。
   日程は年ごとに変わるので、この文書に日付を書かず、対象記事の系統（`data/measurement_ids.md`）ごとに確認する。

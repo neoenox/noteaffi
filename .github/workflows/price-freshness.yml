@@ -1,0 +1,19 @@
+name: price-freshness
+
+on:
+  schedule:
+    # 毎週月曜 09:00（日本時間）。GitHub の cron は UTC なので月曜 00:00 UTC。
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 価格の確認日（14日より古いもの）
+        run: python3 tools/check_price_freshness.py

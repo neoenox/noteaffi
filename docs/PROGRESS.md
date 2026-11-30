@@ -248,8 +248,9 @@
   （価格の更新は再公開を伴う人の判断なので、無関係な作業まで赤くしない）。イベント前後は `--days 3`。
 - `tools/check_link_targets.py`: アフィリエイトURLの `pc=` を取得して 404 等を出す。実測 `--list` で
   ユニーク80本を確認（取得はネットワーク必須なので未実行）。
-- `tools/rakuten_sales.py`（回帰テスト `tools/tests/rakuten_sales_test.sh`）: 注文明細CSVを計測ID別・系統別に
+- rakuten_sales.py（回帰テスト rakuten_sales_test.sh）: 注文明細CSVを計測ID別・系統別に
   集計し、割り当て表に無いIDを報告する。CSVの列名は画面で違うので引数で指定する。
+  （列名を実データで確認できていなかったため、バッチ17で削除）
 - `tools/link_graph.py`: 孤立記事・関連リンクの無い記事・同じ商品を共有する記事群を出す。
   実測: 内部リンク30本、孤立1本（`nb5a972d0a92c`）、行き止まり0、商品の共用6本（最大3記事）。
 - `tools/new_article.py`（回帰テスト `tools/tests/new_article_test.sh`）: products・draft・status の3ファイルを
@@ -262,6 +263,15 @@
 - `.github/workflows/check.yml`: push と PR で `bash tools/check.sh` を回す。
   公開ページとの突き合わせ（`check_live_bodies.py`）は note のログインが要るのでCIには入れない。
 
+### バッチ17: 推測の列名に依存する売上集計を削り、価格の鮮度をCIで週次に回す
+
+- rakuten_sales.py と回帰テスト rakuten_sales_test.sh を削除した。楽天の注文明細CSVの
+  列名（既定値 `計測ID`・`成果報酬`・`注文日`）を実データで確認できておらず、画面が違えば黙って空集計になる。
+  実データが取れるまで作らない。`tools/check.sh`・実装マップ・回帰テスト一覧からも消した。
+- `.github/workflows/price-freshness.yml`: 毎週月曜 09:00（日本時間。GitHub の cron は UTC なので月曜 00:00 UTC）に
+  `python3 tools/check_price_freshness.py` を回す。手動実行（`workflow_dispatch`）もできる。
+  赤くなった記事の再公開は従来どおり人が判断する（`check.sh` には入れない方針は変えない）。
+
 ## 未解決・確認待ち
 
 - `tmp_` 始まりの .js 53本の扱い（削除は人の判断）。
@@ -270,6 +280,9 @@
   note 側はクラウドブラウザでログイン済み（2026-11-30 に13記事を反映）。「ログインしているか」を毎回人に
   確認していたので、[AGENTS.md](../AGENTS.md) の「実行環境（ブラウザ・ログイン）」に記録した。
 - `tools/ai_review_common.py` は `ytkit.review` 不在で実行不可。今回は `review/prompt.md` の観点を手動適用した（`review/review_manual_mobile_monitor.md`）。
+- バッチ16のツールの再レビューで見つけた未修正点: `check_price_freshness.py` の日付正規表現は
+  「2026年11月27日／28日）時点」のような閉じ括弧つきの形を拾わない（同じ記事に通常形があれば影響なし）。
+  `check_link_targets.py` は 403・429 もリンク切れとして数えるため、楽天側の遮断で誤検知しうる。
 
 ## 次のラウンド候補
 
