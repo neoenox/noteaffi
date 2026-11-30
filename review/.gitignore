@@ -1,0 +1,26 @@
+# review/: レビュー・検証の集積
+#
+# 基本方針
+# - review/ は「再生成できない決着・所有資産・最終レビュー結果」を残す場所にする。
+# - 生の途中出力、プロンプト+記事本文のダンプ、決着メモがない生回答は残さない。
+#
+# 残すもの（例）
+# - 所有手順・マニュアル: HOWTO.md, prompt.md, prompt_mic_final.md
+# - 記事ごとの決着メモ（トリアージ）: light_triage.md, mic_final2_triage.md
+# - 最終レビュー結果: review_chatgpt_light.md, review_google_light.md,
+#   review_chatgpt_mic_final2.md, review_google_mic_final2.md
+# - 最終版レビューの生回答のうち、保管すべきもの（例: review_chatgpt_mic_final.md）
+#
+# 残さないもの（追加で出たら無視対象にする）
+# - 初回/途中 mic レビューの生出力（決着は mic_final2_triage.md + final が代表する）
+# - プロンプト＋記事本文の生ダンプ（chatgpt_raw.txt など）
+# - 決着メモがない生の記事っぽいレビュー出力（review_google_tripod.md など）
+#
+# 画像（review/shots/）は検証痕跡として扱う。フォルダ自体は .gitignore 側の別ルールで除外されている前提。
+
+/review/chatgpt_raw.txt
+/review/review_chatgpt_mic.md
+/review/review_google_mic.md
+/review/review_chatgpt_mic2.md
+/review/review_google_mic2.md
+/review/review_google_tripod.md

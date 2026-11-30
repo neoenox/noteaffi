@@ -1,0 +1,75 @@
+# スマホ動画向けSSD 候補5件 確定メモ（data）
+
+記事: `draft/environment_smartphone_video_considerations.md`
+価格確認: 2026-11-30（楽天市場の商品ページを直接表示して読み取り）
+アフィリエイト: 楽天アフィリエイトのリンク作成で取得済み（me_id は店舗ごとに異なる）
+
+## 候補5件
+
+### 1. Samsung T7 Shield 1TB（MU-PE1T0S-IT）
+- ショップ: コジマ楽天市場店
+- 商品URL: https://item.rakuten.co.jp/r-kojima/4560441098029
+- me_id: 1270903
+- アフィリエイトリンク:
+  https://hb.afl.rakuten.co.jp/ichiba/56f113aa.5b6cf53b.56f113ab.04bde605/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-kojima%2F4560441098029%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9
+- 価格: 56,886円（2026-11-30 表示）
+- 仕様: USB 3.2 Gen2、読出 最大1,050MB/s、書込 最大1,000MB/s、3年保証
+
+### 2. SanDisk Extreme Portable SSD 1TB（SDSSDE61-1T00-G25）
+- ショップ: SPD楽天市場店
+- 商品URL: https://item.rakuten.co.jp/spd-shop/sassd1tb-e61/
+- me_id: 1320091
+- アフィリエイトリンク:
+  https://hb.afl.rakuten.co.jp/ichiba/5a25a469.b8c77907.5a25a46a.d9724bff/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fspd-shop%2Fsassd1tb-e61%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9
+- 価格: 31,880円（2026-11-30 表示）
+- 仕様: USB 3.2 Gen2、読出 最大1,050MB/s、書込 最大1,000MB/s、5年保証（SPD表記）
+- 変更履歴: 風見鶏 16,999円の掲載は商品ページが表示されなくなった（掲載終了）ため SPD楽天市場店へ差し替え
+
+### 3. Samsung T9 1TB（MU-PG1T0B-IT）
+- ショップ: 楽天ビック（ビックカメラ×楽天）
+- 商品URL: https://item.rakuten.co.jp/biccamera/4560441098548
+- me_id: 1269553
+- アフィリエイトリンク:
+  https://hb.afl.rakuten.co.jp/ichiba/56f0289d.f9b018d4.56f0289e.4ee25694/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4560441098548%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9
+- 価格: 46,444円（2026-11-30 表示）
+- 仕様: USB 3.2 Gen2×2（20Gbps）、読出 最大2,000MB/s、書込 最大1,950MB/s、5年保証、3m落下耐性
+
+### 4. KIOXIA EXCERIA PLUS G2 1TB（LXD20K001TG8）
+- ショップ: 風見鶏
+- 商品URL: https://item.rakuten.co.jp/kazamidori/4582563859623
+- me_id: 1216289
+- アフィリエイトリンク:
+  https://hb.afl.rakuten.co.jp/ichiba/5a259b4c.2e9b26f4.5a259b4d.8463a2eb/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkazamidori%2F4582563859623%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9
+- 価格: 29,999円（2026-11-30 表示）
+- 仕様: USB 3.2 Gen2、読出 最大1,050MB/s、書込 最大1,000MB/s、3年保証
+
+### 5. BUFFALO SSD-PUT1.0U3BC/D 1TB
+- ショップ: e-zoa 楽天市場 SHOP
+- 商品URL: https://item.rakuten.co.jp/e-zoa/itm0015811890
+- me_id: 1233405
+- アフィリエイトリンク:
+  https://hb.afl.rakuten.co.jp/ichiba/5a259d34.07c46efa.5a259d35.fe73623c/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fe-zoa%2Fitm0015811890%2F&link_type=text&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJ0ZXh0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9
+- 価格: 39,800円（2026-11-30 表示）
+- 仕様: USB 3.2 Gen1、スティック型・ケーブルレス、TV録画対応
+
+## 作業メモ
+- 価格は日々動く。T7 Shield は同じ日の中でも 51,090円 → 56,886円 と表示が変わった。公開直前に再読み取りする。
+- SanDisk は同じ型番でも販売店で 16,999円〜39,800円と開きがあり、最安の風見鶏は掲載終了。SPD楽天市場店 31,880円を採用。
+- アフィリエイトリンクは `link_type=text`（テキストリンク）。画像つきが必要な場合は同ページで `picttext` を選び直す。
+
+## 残っている項
+- なし（見出し画像・記事内画像5枚・ハッシュタグ・公開まで完了）
+
+## note 側の状態（2026-11-30 公開済み）
+- 公開URL: https://note.com/moral_toucan8133/n/n516ac2ee59e8
+- note 内部ID: 194197758 / 公開日時: 2026-11-30 12:51
+- 状態: published（eyecatch 設定済み）
+- 見出し画像: https://assets.st-note.com/production/uploads/images/342686102/rectangle_large_type_2_35b32c20b04beed96a6d5a2755a22e95.jpg
+  - 元画像 `images/eyecatch_ssd5.jpg`（1392x752）→ `images/eyecatch_ssd5_1280x670.jpg` に中央クロップして `POST /api/v1/image_upload/note_eyecatch`（note_id=194197758, width=1280, height=670）で設定。
+- 本文: 3,977文字 / 見出し h2=6・h3=5 / リンク10（うち楽天アフィリエイト5本）
+- 楽天リンクは「商品名リンク」形式（例: `Samsung T7 Shield 1TB`）。生URL・me_id は本文に一切出していない（`me_id` 0件、地の文の `hb.afl` 0件で確認）。
+- 冒頭に（PR）表記を追加（既存記事と同じ書式）。
+- 価格は公開直前に5商品を再読み取りし、全て変更なし：56,886 / 31,880 / 46,444 / 29,999 / 39,800 円（2026-11-30）。
+- 本文の「公開時に読み直す」等の作業メモは公開向け文言に修正して更新済み。
+- 記事内画像: 5枚を各製品セクションの「楽天： 商品名」直後に挿入（`images/ssd5/{t7shield,sandisk,t9,kioxia,buffalo}.jpg`、楽天商品ページの og:image を取得）。note アセットへはブラウザ内でファイルをペーストしてアップロード（`assets.st-note.com/img/...`）。公開ページで5枚の表示を確認。
+- ハッシュタグ: #スマホ動画 / #スマホ動画撮影 / #外付けSSD を設定（公開ページ下部に表示を確認）。API v3 では `hashtags` が空で `hashtag_notes` キーのみ返るため、判定は公開ページの表示で行うこと。
