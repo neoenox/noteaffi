@@ -27,14 +27,14 @@
 | 同じ商品を複数記事で使っているときの価格の食い違いを検出 | `tools/check_price_consistency.py`（`python3 tools/check_price_consistency.py`） | `data/bodies` から、見出し単位または行単位で「商品URLと価格」が1対1に定まる箇所だけを拾う。2記事以上で価格が取れた商品が食い違えば FAIL。構造上あいまいな箇所は推測せず、比較できた数と未比較を必ず出す。**ネットワーク不要**なので `check.sh` から実行 |
 | 記事間のリンクと商品の共用（カニバリ候補）を見る | `tools/link_graph.py`（`python3 tools/link_graph.py`） | 孤立記事・関連リンクの無い記事・同じ商品を2記事以上で使っている組を出す。`--json` で機械読み取り |
 | リンク先の商品ページが生きているか確認 | `tools/check_link_targets.py`（`python3 tools/check_link_targets.py`） | アフィリエイトURLの `pc=` を取得して 404 等を検出する。**ネットワーク必須**なので `check.sh` には入れない。`--list` は取得せず対象だけ出す。取得失敗と 403・429（アクセス制限・レート制限）は「判定不能」に数え、死んだリンクが0件なら終了コード2。分類は `tools/tests/check_link_targets_test.sh` で固定する |
-| 新規記事の作業ファイルを作る | `tools/new_article.py`（`python3 tools/new_article.py <topic> --system <系統>`） | `data/products_<topic>.md`・`draft/<topic>_article.md`・`data/<topic>_status.md` の雛形を作る。既存は上書きしない（`--force`） |
+| 新規記事の作業ファイルを作る | `tools/new_article.py`（`python3 tools/new_article.py <topic> --system <系統>`） | `data/products_<topic>.md`・`draft/<topic>_article.md`・`data/<topic>_status.md` の雛形を作る。既存は上書きしない（`--force`）。作業記録の見出しは下の「作業台帳の見出し」で固定 |
 | 台帳を読むコードを書きたい | `tools/article_registry.py`（`import article_registry`） | 台帳の書式を知っているのはこのファイルだけ。直接正規表現を書かない |
 | 記事の型（結論・比較表・情報源など）と価格確認日を一覧したい | `python3 tools/article_report.py` | 台帳と `data/bodies` から `data/article_type_report.md` を生成する。**生成物は手で編集しない**。記事本文は書き換えない |
 | 楽天リンクと記事の対応表がほしい | 同コマンドが `data/affiliate_links.md` を生成 | 記事別に成果を見るには計測IDが必要で、既存リンクには付いていない、という前提もここに書いてある |
 | どの記事にどの計測IDを付けるか知りたい | `data/measurement_ids.md`（正本。手で管理） | 単位は系統ごと（ADR 0003）。記事を台帳に足したら必ず1行載せる。`tools/check_map.py` が「台帳の全記事がちょうど1回」とIDの重複・書式を検査する |
 | その回帰テスト（集計・対応表・pc= なしの検出） | `bash tools/tests/article_report_test.sh` | フィクスチャだけで動く（ネットワーク不要）。`check.sh` から実行される |
 | 生成物が本文とずれていないか（古くなったら気づく） | `bash tools/tests/article_report_fresh_test.sh` | 本文・台帳から再生成し、`data/` の2ファイルと diff する。差分があれば FAIL。`check.sh` から実行される |
-| 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 様式は `data/webcam_status.md` を踏襲。キーとIDは `data/articles.md` を見る |
+| 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 見出しの正本は `tools/new_article.py` の `STATUS_HEADINGS`（確定データと出典／除外した未確認項目／リンク・画像の状況／公開と検証／更新履歴）。既存10本は作成時の様式のままで、書き換えない。キーとIDは `data/articles.md` を見る |
 | 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
 | 作業の進捗・決定・残件 | `docs/PROGRESS.md` / `docs/ADR/` / `docs/TASK_POOL.md` | この3つが運用の正本 |
 | 媒体として何を優先するか（方針） | `docs/STRATEGY.md` | 数値は持たない。方針を変えたら更新日も直す |
@@ -140,6 +140,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 | （PR）の置き場所 | 6本はリンク直前に独立テキスト、7本はリンクのラベル内 | 新規は「ラベル外・直前」を標準（`--strict`）。既存7本は再公開リスクを避けて現状維持 |
 | 価格の確認日 | 11/27〜11/30 の4種類（1本は11/27と11/28が混在）。13本すべてに「時点」表記あり | 記事ごとに取得時点が違うため許容。新規は「YYYY年M月D日時点の楽天市場」で統一 |
 | 「情報源」セクション | 13本すべてあり（2026-11-30 にモニター・キャプチャーへ追加して解消）。ただし「（確認日：…）」が付いているのは9本 | 新規は必須。書式は製品ごとに「製品名：メーカー公式 URL ／ 楽天の商品ページ URL」 |
+| 作業台帳の見出し | 既存10本は同じ節を手で複製していて、節名も揺れている（「確定済みの価格・商品」「確定データ」「使用した出典」など） | 2026-12-01 に固定の見出しを決めた。新規のみ「確定データと出典／除外した未確認項目／リンク・画像の状況／公開と検証／更新履歴」に揃える（正本は `tools/new_article.py`、回帰テストは `tools/tests/new_article_test.sh`）。既存10本は書き換えない |
 | データファイル名 | `light_link_X.json` / `webcam_link_X.json` / `link_16MR70.json` が混在 | `rakuten_link.sh` の既定は `<scope>_<kind>_<NAME>`。既存ファイルはリネームしない（参照が切れる） |
 | 使い捨てスクリプト | コードは0本（`tmp_*.js` 53本と `_` 始まりの .js 10本を 2026-12-01 に削除）。`_*.txt` の調査メモ39本と画像・ログは `tools/` 配下に残置 | コードは `tmp/` に置く（`check_map.py` が `tools/` 配下の未記載コードを FAIL）。メモ・画像・ログは対象外で現状維持 |
 

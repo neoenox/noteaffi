@@ -36,5 +36,5 @@ bash tools/check.sh          # 構文・リンク取得テスト・本文チェ�
 - 公開済み記事の本文を、表記統一のためだけに書き換えない（再公開が必要になる）。変えるなら人が判断する。
 - 使い捨ての調査スクリプトは `tmp/` に置く（配下は `.gitignore` 済みなので履歴を汚さない）。`tools/` 直下の `tmp_` 接頭辞は廃止し、`tools/check_map.py` が FAIL にする。`_` 始まりも対象外にはならない（`check_map.py` はサブディレクトリも含めてコードを台帳と突き合わせる）。残してよいのはコードでない調査メモ・画像・ログ（`_*.txt` など）だけ。
 - 新しい `.sh` / `.py` / `.js` / `.ps1` を `tools/` に置くときは実装マップに1行足す（載っていないと `tools/check_map.py` が FAIL する）。
-- 記事を1本作ったら `data/<topic>_status.md` に「何を・いつ・どのIDで」残す。
+- 記事を1本作ったら `data/<topic>_status.md` に「何を・いつ・どのIDで」残す。見出しは `tools/new_article.py` が作る雛形（`STATUS_HEADINGS`）に合わせる。既存10本の見出しは書き換えない。
 - **note へ反映したら `python3 tools/check_live_bodies.py` を通す**（公開ページと `data/bodies` の控えを突き合わせる）。控えが実物とずれると、以後の機械チェックが見当違いの文章を検査し続ける。

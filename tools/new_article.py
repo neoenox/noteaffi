@@ -4,7 +4,7 @@
 作るもの（既にあれば触らない）:
   data/products_<topic>.md   確定データの置き場（空欄。推測で埋めない）
   draft/<topic>_article.md   本文の下書きの骨格（8項目の見出し）
-  data/<topic>_status.md     作業記録（計測IDを最初に書く）
+  data/<topic>_status.md     作業記録（固定の見出し。計測IDを最初に書く）
 
 使い方:
   python3 tools/new_article.py camera --system cam
@@ -25,6 +25,33 @@ ROOT = Path(os.environ.get('NOTEAFFI_ROOT') or Path(__file__).resolve().parents[
 MEASURE = ROOT / 'data' / 'measurement_ids.md'
 
 HEADINGS = ['想定読者', '結論', '比較表', '商品ごとの詳細', 'よくある質問', 'まとめ', '情報源', '関連リンク']
+
+# 作業記録（data/<topic>_status.md）の見出し。既存10本は作成時の様式のまま書き換えず、
+# 新規だけこの型に揃える（TASK_POOL #3）。並びは既存10本で共通していた順（確定データ→除外項目→
+# リンク/画像→公開→履歴）。
+STATUS_HEADINGS = [
+    ('確定データと出典', '確認日（YYYY年M月D日時点の楽天市場）と出典URL、採用しなかった判断を書く。'
+                          '価格・shopId・itemId・me_id の正本は確定データのファイル'),
+    ('除外した未確認項目', '確認できず記事に含めなかった項目を理由つきで残す（推測で埋めない）'),
+    ('リンク・画像の状況', 'テキストリンク・画像つきリンク・製品画像を、取得済みなら保存先のファイル名つきで書く'),
+    ('公開と検証', '公開キー・公開URL・公開ページの検証結果（HTTP、（PR）件数、figure 数など）を書く'),
+    ('更新履歴', '作業した日ごとに1行追記する（1行1件。日付は JST）'),
+]
+
+
+def status_body(topic: str, ident: str, system: str) -> str:
+    head = (
+        f'# {topic} の作業記録\n\n'
+        '- 記事名: \n'
+        f'- 計測ID: `{ident}`（{system or "系統未確認"}）\n'
+        f'- 原稿: `draft/{topic}_article.md`\n'
+        f'- 確定データ: `data/products_{topic}.md`\n'
+        '- 状態: 未着手\n'
+        '- 公開キー: \n'
+        '- 公開URL: \n'
+        '- 備考: \n'
+    )
+    return head + ''.join(f'\n## {h}\n\n{t}\n' for h, t in STATUS_HEADINGS)
 
 
 def known_ids(path: Path | None = None) -> tuple[dict[str, str], dict[str, str]]:
@@ -78,11 +105,7 @@ def main() -> int:
             f'計測ID: `{ident}`（{system or "系統未確認"}）\n\n'
             + '\n'.join(f'## {h}\n' for h in HEADINGS)
         ),
-        ROOT / 'data' / f'{ns.topic}_status.md': (
-            f'# {ns.topic} の作業記録\n\n'
-            f'- 計測ID: `{ident}`（{system or "系統未確認"}）\n'
-            '- リンク作成日: \n- 公開日: \n- 価格確認日: \n- 備考: \n'
-        ),
+        ROOT / 'data' / f'{ns.topic}_status.md': status_body(ns.topic, ident, system),
     }
 
     existing = [p for p in files if p.exists()]
