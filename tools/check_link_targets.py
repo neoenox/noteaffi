@@ -10,7 +10,10 @@
   python3 tools/check_link_targets.py                 # 取得して確認
   python3 tools/check_link_targets.py --timeout 10 --jobs 4
 
-終了コード: 0 すべて生存 / 1 死んでいるリンクあり / 2 入力なし
+終了コード: 0 すべて生存 / 1 死んでいるリンクあり（4xx・5xx） / 2 入力なし、または取得できず判定不能
+
+ネットワークが遮断されていると全件が「取得できず」になる。これはリンク切れではないので、
+死んだリンクが0件なら終了コード2で「判定不能」として止める。
 """
 import argparse
 import re
@@ -67,16 +70,25 @@ def main() -> int:
         print(f'\n{len(found)} unique URLs')
         return 0
 
-    dead = 0
+    dead = unknown = 0
     with ThreadPoolExecutor(max_workers=ns.jobs) as ex:
         for url, status, err in ex.map(lambda u: probe(u, ns.timeout), found):
             if status in (200, 301, 302):
                 continue
-            dead += 1
             where = ', '.join(sorted(found[url]))
-            print(f'FAIL {status or "ERR"} {url}  <- {where}' + (f'  ({err})' if err else ''))
-    print(f'\nlink_targets: {len(found)} URLs, {dead} dead')
-    return 1 if dead else 0
+            if status == 0:
+                unknown += 1
+                print(f'不明 {url}  <- {where}  ({err})')
+                continue
+            dead += 1
+            print(f'FAIL {status} {url}  <- {where}')
+    print(f'\nlink_targets: {len(found)} URLs, {dead} dead, {unknown} 取得できず')
+    if dead:
+        return 1
+    if unknown:
+        print('判定不能: ネットワークが遮断されている可能性（リンク切れとは限らない）', file=sys.stderr)
+        return 2
+    return 0
 
 
 if __name__ == '__main__':

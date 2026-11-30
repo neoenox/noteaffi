@@ -25,7 +25,7 @@
 | 公開ページの本文が控え（`data/bodies`）と一致しているか確認 | `python3 tools/check_live_bodies.py` | 台帳のURLを取得し、本文テキストと楽天アフィリエイトURLの並びを控えと比較する。ネットワーク必須なので `tools/check.sh` には入れない（回帰テストだけを常時実行） |
 | 価格の確認日が古くなっていないか検査 | `tools/check_price_freshness.py`（`python3 tools/check_price_freshness.py`） | `data/bodies` の「YYYY年M月D日時点」を拾い、既定14日より古い確認日を FAIL にする。閾値は `--days` で変える。楽天のイベント前後は `--days 3` で絞る |
 | 記事間のリンクと商品の共用（カニバリ候補）を見る | `tools/link_graph.py`（`python3 tools/link_graph.py`） | 孤立記事・関連リンクの無い記事・同じ商品を2記事以上で使っている組を出す。`--json` で機械読み取り |
-| リンク先の商品ページが生きているか確認 | `tools/check_link_targets.py`（`python3 tools/check_link_targets.py`） | アフィリエイトURLの `pc=` を取得して 404 等を検出する。**ネットワーク必須**なので `check.sh` には入れない。`--list` は取得せず対象だけ出す |
+| リンク先の商品ページが生きているか確認 | `tools/check_link_targets.py`（`python3 tools/check_link_targets.py`） | アフィリエイトURLの `pc=` を取得して 404 等を検出する。**ネットワーク必須**なので `check.sh` には入れない。`--list` は取得せず対象だけ出す。全件が「取得できず」なら終了コード2（リンク切れではなく、遮断の可能性） |
 | 楽天の注文明細 CSV を計測ID・系統別に集計 | `tools/rakuten_sales.py`（`python3 tools/rakuten_sales.py sales.csv`） | 列名は画面で違うので `--id-col` 等で指定する。割り当て表に無いIDを報告する |
 | 新規記事の作業ファイルを作る | `tools/new_article.py`（`python3 tools/new_article.py <topic> --system <系統>`） | `data/products_<topic>.md`・`draft/<topic>_article.md`・`data/<topic>_status.md` の雛形を作る。既存は上書きしない（`--force`） |
 | 台帳を読むコードを書きたい | `tools/article_registry.py`（`import article_registry`） | 台帳の書式を知っているのはこのファイルだけ。直接正規表現を書かない |
