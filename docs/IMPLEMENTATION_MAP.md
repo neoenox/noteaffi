@@ -51,12 +51,13 @@
 ## 標準の形（新規記事1本ぶんの流れ）
 
 1. `data/products_<topic>.md` に確定データを書く（価格＋確認日、shopId、itemId、me_id。**推測で埋めない**）。
-2. 商品ごとに `tools/rakuten_link.sh` でテキストリンク（必要なら画像リンクも）を取得する。
-3. `draft/<topic>_article.md` を書き、`{{LINK_XXX}}` を取得したURLに置換する。
-4. `python3 tools/validate_content.py --strict <本文HTML>` を通す。
-5. `python tools/ai_review_common.py` でレビューし、指摘を反映する。
-6. note に反映し、`python3 tools/check_live_bodies.py` で控えと一致することを確認する（控えを更新する）。
-7. `data/<topic>_status.md` に「何を・いつ・どのIDで」記録する。
+2. `data/measurement_ids.md` で記事の系統を確認し、計測IDを1つ決める。新しい系統なら `data/measurement_ids.md` に系統行を足してから進む。リンク作成時にそのIDを必ず選ぶ（短縮URLでは選べない）。
+3. 商品ごとに `tools/rakuten_link.sh` でテキストリンク（必要なら画像リンクも）を取得する。取得したURLにその計測IDが入っているか確認する。
+4. `draft/<topic>_article.md` を書き、`{{LINK_XXX}}` を取得したURLに置換する。
+5. `python3 tools/validate_content.py --strict <本文HTML>` を通す。
+6. `python tools/ai_review_common.py` でレビューし、指摘を反映する。
+7. note に反映し、`python3 tools/check_live_bodies.py` で控えと一致することを確認する（控えを更新する）。
+8. `data/<topic>_status.md` に「何を・いつ・どの計測IDで」記録する。
 
 ## 反映したあとの突き合わせ
 
