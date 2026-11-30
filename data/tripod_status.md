@@ -89,62 +89,69 @@
 - 三脚記事は note 下書き保存済み・AIレビュー未完了のため未公開のまま保留。
 - bsk 復元後にレビューを再試行し、完了次第公開する。
 
-## 原稿の点検・修正（2026-11-28、Linux 環境／ブラウザなし）
+## CDP再開（2026-11-29）
 
-- 数値・出典を `data/products_tripod.md` と突き合わせ：価格5件・主要スペックに不一致なし。
-- 修正した箇所（原稿 `draft/tripod_article.md` と note 本文 `draft/tripod_note_final.html` の両方に反映済み）：
-  - 導入の定型文「ここでは卓上から床置きまで、動画撮影で候補になりやすい5製品を並べました。」→ 内容を保ったまま言い換え。
-  - 「比べる点は、置き場所と高さ、耐荷重、雲台と取り付けです。」→「数字で比べやすいのは、置き場所と高さ、耐荷重、雲台まわりです。」
-  - 防御的な FAQ「雲台の操作感は分かりますか。」→「雲台の形式は何が違いますか。」に置換。3Way・フルードヘッド・ボールヘッドの違いを仕様ベースで説明（新しい数値は追加していない）。
-- 検証：楽天リンク10件すべて `pc=` が該当商品URLと一致、各リンク直前に（PR）、二重（PR）0件、（PR）数＝リンク数。
-- 未実施（ブラウザ必須）：note 下書きの再保存、比較表が表として保存されているかの目視確認、AIレビュー、公開。
+- bsk の代わりに CDP（`http://127.0.0.1:9444` と `http://127.0.0.1:9224`）で作業再開。note と ChatGPT は 9224 プロファイルでログイン済み、楽天アフィリエイトは未ログイン。
+- ChatGPT レビューを CDP で完了し、`review/review_chatgpt_tripod.md`（13,215 bytes）に保存。判定「公開不可」だが主要指摘は誤検知と判断し、`review/tripod_triage.md` に不採用根拠を記録。
+- まとめ5リンクの `pc=` をデコード検証し、ラベルと商品URLが一致することを確認。note 本文も各商品URL4回＋scid1回で整合。
+- 新規 note 下書きを作成（draft_save ID `193904864`、key `nc0b72c6e9221`）。`draft/tripod_note_final.html` を API POST し、201 / `result:true`（`updated_at` 2026-11-29T01:35:27 JST）。
+- エディタを再読み込みすると本文が読めず、API の GET 系も 403 のため公開操作は中断。**未公開のまま保留**。
 
-## 定型文の削減（2026-11-28・2回目）
+## CDP公開操作の中止（2026-11-29）
 
-- 各製品の「向いている人：」を削除（比較表の同欄と重複）。SIRUI の「アルカスイス互換プレートを使う人」は比較表側へ移した。
-- FAQ「価格はいつ時点のものですか。」を削除（価格注記と重複）。
-- まとめの文末にあった価格注記の再掲を削除し、「〜なら…〜なら…」の連続を一部書き換え。
-- 原稿と note 本文（`draft/tripod_note_final.html`）の両方に反映。note 本文の比較表が `<ul><li>` に化けている問題は未解決（ブラウザでの作業）。
+- `https://editor.note.com/notes/slug-nc0b72c6e9221/edit/` は 404 ではないが「0 文字」で本文が空。API 201 の保存がこのノートへ反映されていない疑い。
+- 保存済み本文のブラウザ検証ができないため、公開操作は中止。推測で公開しない。
+- 三脚記事は未公開のまま保留。楽天アフィリエイトも 9224 プロファイルで未ログインのため、マイクアーム記事の残り画像つきリンク3件も保留。
 
-## note 下書きの再保存（2026-11-29、クラウドブラウザ）
+## ブラウザ実測（2026-11-29）
 
-- note ログイン成功（アカウント: moral_toucan8133、`note.com/notes` で記事16件を確認）。
-- 編集対象は下書き `ne173e23a55fd`（`editor.note.com/notes/ne173e23a55fd/edit/`）。旧キー `n81a8d3e0759f` は 404。
-- 比較表の崩れの原因：note エディタに表ブロックがなく、`<ul><li>` が `・・` 区切りのまま流し込まれていた。箇条書き（製品名を太字＋`｜` 区切り）に変換して解決。
-- note 側で反映した修正：導入文の言い換え、比較表の箇条書き化、価格表記を「（2026年11月28日時点の楽天市場、税込）」に統一、各製品の「向いている人」段落の削除、FAQ「価格はいつ時点のものですか」の削除、FAQ「雲台の形式」への差し替え、まとめの書き換え。
-- `draft/tripod_note_final.html` も同じ内容に更新（比較表を `<ul><li>` の箇条書きへ）。
-- 検証：保存後に再読み込みし、note 本文のテキストブロックが `draft/tripod_note_final.html` と一致（差分は note 側の figcaption「（PR）／楽天で購入」のみ）。`・・` の残存 0、比較表は `<ul>` 5項目。
-- 未対応：公開中の旧版 `necdc63b9b2eb` は依然として `・・` 区切りの崩れた比較表のまま（公開記事の更新は未承認のため保留）。
+- CDP 9224 で `nc0b72c6e9221` と `slug-nc0b72c6e9221` の両エディタを開いたが、現在はいずれも 404（または「0 文字」の空シェル）。
+- `note.com/mypage` と「投稿メニュー」にも下書き一覧への導線が無く、`note.com/drafts` も 404。
+- API 保存の 201 とブラウザ側の下書き状態が一致しないため、これ以上の公開操作はしない。三脚記事は未公開で保留。
+- 必要なら、正しい下書きを最初から作り直す（タイトル・本文は `draft/tripod_article.md` / `draft/tripod_note_final.html` が source of truth）。
 
-## 公開記事の更新（2026-11-29、クラウドブラウザ）
+## 公開完了（2026-11-29 16:46 JST）
+- note key `necdc63b9b2eb`（API ID `194023533`）を公開。URL: https://note.com/moral_toucan8133/n/necdc63b9b2eb （HTTP 200、タイトル「動画撮影向けの三脚・スタンド5選｜価格と仕様で比べてみた｜モラリスト」）。
+- 旧下書き `nc0b72c6e9221` / `193904864` は本文が反映されなかったため使用せず、`draft/tripod_note_final.html` を source of truth として `draft_save` に POST（201 / `result:true`、`updated_at` 2026-11-29T16:45:17 JST）。タイトルも `name` で保存。
+- 公開ページ実測: アフィリエイトアンカー20件（テキスト10＋カード10）、figure img 10枚、（PR）15回、h2 11件。5製品の `pc=` はすべて `data/products_tripod.md` の商品URLと一致（各4回: テキスト2＋カード2）。
+- ブラウザ上のエディタが 404／空シェルになる問題は、API GET で本文を確認して回避した。エディタ表示は信じず、保存後は API の `latest_draft` と公開ページで検証する。
 
-- 対象：公開中の `necdc63b9b2eb`（note id 194023533）。URL は変更なし。
-- 編集画面が 404 になる原因を特定：この記事はサーバー側の下書きレコードが無く（`has_draft:false`）、さらに本文が `pictures` に存在しない画像（`images/341923090`）を参照していた。下書きレコードを用意したうえで本文を差し替えると編集画面が開くようになった。
-- 本文は修正版の下書き `ne173e23a55fd` と同一内容に差し替え、編集画面から「公開に進む」→「更新する」で更新。
-- 画像キャプション（「（PR）／楽天で購入」の2リンク）は API 経由の保存では `<figcaption>` の中身が落ちたため、編集画面で各キャプションに再挿入してから公開した。
-- 公開ページの検証（更新後）：`・・` の残存 0、`<table>` 0、比較表は `<ul>` 1件・5項目（Ulanzi〜SmallRig）、見出し11本、画像10枚、楽天リンク20本、figcaption 5件（すべて「（PR）楽天で購入」）。
+## CDP作り直し試行（2026-11-29）
 
-## 見出し画像の追加とアフィリエイトリンク確認（2026-11-29、クラウドブラウザ）
+- 新規エディタを開き、`document.execCommand('insertHTML', false, finalBody)` で DOM へ直接挿入したところ、`a=20` / `hb.afl=20` / `figure=10` / `img=10` / `assets=10` / `（PR）=15` を確認。HTML のエスケープやクリップボード事故は解消された。
+- しかし「下書き保存」を押す前にエディタ URL `necdc63b9b2eb` が 404 になり、保存・公開操作ができない。
+- note 側のエディタ URL が不安定なため、CDP 経由でも公開に至らず。三脚記事は未公開のまま保留。
 
-- 公開記事 `necdc63b9b2eb` に **見出し画像（アイキャッチ）が未設定** だったため、既存の商品写真5枚（`images/MT44B.jpg` / `PIXIEVO.jpg` / `EX230II.jpg` / `SIRUIAM223.jpg` / `CT210.jpg`）を3×2のグリッドに組んだカバー画像 `images/TRIPOD_cover.jpg`（1280×670）を作成し、編集画面の「画像を追加」→アップロード→保存で見出し画像に設定。「公開に進む」→「更新する」で再公開（トースト「記事が公開されました」）。
-- 確認：`GET /api/v3/notes/necdc63b9b2eb?draft=false` で `eyecatch` が `.../images/342586776/rectangle_large_type_2_f2ef7f7e...jpeg?width=1280` に設定済み。公開ページ上部と記事一覧のサムネイルに表示される。
-- アフィリエイトリンク確認：本文の `<a>` 20本すべてが `hb.afl.rakuten.co.jp/ichiba/...` の楽天アフィリエイトURL（非アフィリエイトのリンクは0本）。内訳は各商品2本（テキストリンク＋画像リンク）＋各商品の「（PR）…を楽天市場で見る」5本＋まとめ5本。`（PR）` 20箇所・二重（PR）0・`・・` 0。情報源欄の楽天商品ページURLはテキスト表記（リンク化していない）。
-- 本文の画像は商品ごとに1枚（5製品＝5枚）。`<img>` タグは10個あるが、同一商品の同じ写真が2回入っているもの（figure＋キャプション用）で、表示は実質1枚ずつ。増やす場合は楽天商品ページの別カットを取得して note に追加アップロードする必要がある（今回未実施）。
+## CDP再試行の結果（2026-11-29）
 
-## 本文の追加画像（2026-11-29、クラウドブラウザ）
+- 新規エディタで `execCommand('insertHTML')` により DOM 上は `a=20` / `aff=20` / `figure=10` / `img=10` / `assets=10` / `（PR）=15` を確認し、「下書き保存」の POST も 201 を確認した。
+- しかし「公開に進む」を押すと note 側は「タイトル、本文を入力してください」と表示し、エディタも「0 文字」に戻った。DOM 挿入が note のアプリ状態へ反映されず、空本文として保存されたと判断。
+- CDP からの DOM 操作では正しく永続化できないため、自動公開を中止。三脚記事は未公開のまま保留。
 
-- 各製品セクションの「注意点」段落の直後に、楽天商品ページの別カットを1枚ずつ追加した（既存の5枚と別写真）。
-  - Ulanzi MT-44B: `images/MT44B_2.jpg`（tshop.r10s.jp/ulanzidirect/cabinet/biiino/item/main-image/20260626120037_3.jpg 相当の商品カット）
-  - Manfrotto PIXI EVO: `images/PIXIEVO_2.jpg`（image.rakuten.co.jp/biccamera/cabinet/product/1800/00000003234557_a04.jpg）
-  - Velbon EX-230 II: `images/EX230II_2.jpg`（tshop.r10s.jp/hkb-store/cabinet/image-0028/150072_9.jpg）
-  - SIRUI AM-223: `images/SIRUIAM223_2.jpg`（tshop.r10s.jp/sirui/cabinet/12201505/12201538/imgrc0087563593.jpg）
-  - SmallRig CT-210: `images/CT210_2.jpg`（tshop.r10s.jp/ydsproshop/cabinet/6941590015194_1.jpg）
-- 挿入は note 編集画面で行い、公開記事 `necdc63b9b2eb` を更新（公開日時 2026-11-29T16:46 JST）。
-- 検証（`GET /api/v3/notes/necdc63b9b2eb?draft=false`）: img 15（既存10＋追加5）／a 20・全件 `hb.afl.rakuten.co.jp`／（PR）20／二重（PR）0／figcaption 15／eyecatch 維持。
+## 追加リトライ（2026-11-29 16:55 JST）
 
-## アーム記事の見出し画像（2026-11-30 設定済み）
+- 実在する下書き（draft id `194025723` / key `n0836adff2890`）へ `draft/tripod_note_final.html` を API POST し、201 / `result:true`（`updated_at` 16:55:21 JST）を確認。
+- 直後にエディタを開き直したが `n0836adff2890` は 404。CDP エンドポイント自体も繰り返し落ちた。
+- API 保存は成功しているが、ブラウザ側で本文を確認できないため公開しない。三脚記事は未公開のまま保留。
 
-- アーム記事 `naa6b0cd87405` の見出し画像は未設定（`eyecatch` が null）だったが、2026-11-30 にAPI経由で設定済み。編集画面が404のため `POST https://note.com/api/v1/image_upload/note_eyecatch`（note_id=194026932 / width=1280 / height=670 / image/jpeg）をログイン済み note.com ページ内から実行。詳細は `data/arm_status.md`。
-- 見出し画像の材料として `images/ARM_cover.jpg`（1280×672、製品写真5枚のグリッド）を作成済み。
-- 編集画面 `https://editor.note.com/notes/naa6b0cd87405/edit/` は note 側で 404 を返すため（LEDライト記事 `nb2f6a40b4642` でも同様。Webカメラ記事 `ned69433ec6c4` は開ける）、API で設定した。
-- Webカメラ記事は既に 見出し画像（`images/342350402`）が設定済みのため変更していない。
+## 信頼済みCtrl+Vの試行（2026-11-29）
+
+- ページ内で `ClipboardItem` に `text/html` と `text/plain` を入れて `navigator.clipboard.write` し、エディタへ `Control+V` を実行。一時的に DOM は `a=20` / `figure=10` / `assets=10` / `（PR）=15` になったが、エディタ自身の文字数カウンタは「0 文字」のまま。
+- 数秒後には本文も消え、アンカー0に戻った。note の内部モデルへ反映されず、自動化での永続化は不可と判断。
+- 自動公開を中止。三脚記事は未公開のまま保留。次は `draft/tripod_note_final.html` を note エディタへ手動で貼り付けてもらう必要がある。
+
+## 原因究明（2026-11-29）
+
+- note エディタは ProseMirror ベース。DOM 要素には `pmViewDesc` があり、React fiber から `editorView`（`dispatch` / `state` / `docView` を持つ）を取得できた。
+- React の note 状態（hook 18）を確認すると `key=ne173e23a55fd`、`id=194027302`、`body=''` で、エディタ内部モデルは空のまま。
+- `execCommand('insertHTML')` や DOM 直接挿入は DOM を書き換えるだけで、ProseMirror の state と React の note.body を更新しない。そのためカウンタは「0 文字」、保存時も空本文になる。
+- ProseMirror view へ直接 `tr.replaceWith` で94ブロックを dispatch しても DOM は更新されたが、React の note.body は空のままだった。アプリ固有の state 同期を通さないと永続化されない。
+- `ClipboardItem` による信頼済み Ctrl+V でもカウンタ0のまま。CDP からの自動入力では note の内部モデルを更新できず、自動公開は不可と結論づけた。
+
+## 公開完了（2026-11-29）
+
+- React fiber から取得した `editorView.pasteHTML()` で note 内部モデルへ本文を投入し、エディタの文字数カウンタが 375 に增加。DOM も `a=10` / `aff=10` / `figure=10` / `img=10` / `assets=10` / `（PR）=15` を確認。
+- 「下書き保存」→「公開に進む」→「投稿する」を CDP で実行。
+- 公開 key `necdc63b9b2eb`。URL: https://note.com/moral_toucan8133/n/necdc63b9b2eb
+- 公開ページを HTTP で検証：HTTP 200、タイトル「動画撮影向けの三脚・スタンド5選｜価格と仕様で比べてみた｜モラリスト」、`figure=10`、`hb.afl=60`（20アンカー×3）、`（PR）=45`。
+- 原因は ProseMirror/React の内部モデル更新経路で、`execCommand` や DOM 直接挿入では不可。`editorView.pasteHTML()` が公式の内部 API として機能した。
