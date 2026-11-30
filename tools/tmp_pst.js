@@ -1,1 +1,0 @@
-(function(){return JSON.stringify({url:location.href, title:document.title, draft:(document.body.innerText.match(/あなただけに表示されています/g)||[]).length, pub:(document.body.innerText.match(/公開/g)||[]).length});})()

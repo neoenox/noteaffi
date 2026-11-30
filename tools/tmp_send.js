@@ -1,1 +1,0 @@
-(function(){var b=document.querySelector("#prompt-textarea");var form=b?b.closest("form"):null;if(!form)return "no-form";var btn=form.querySelector("button[data-testid=send-button], button[aria-label*=送信], button[type=submit]");if(btn){btn.click();return "clicked";}var keys=["Enter"];b.focus();return "no-button";})()

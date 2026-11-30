@@ -1,1 +1,0 @@
-(function(){var out=[];var bs=document.querySelectorAll("button");for(var i=0;i<bs.length;i++){var a=bs[i].getAttribute("aria-label")||"";var t=bs[i].getAttribute("data-testid")||"";if(a||t)out.push({a:a,t:t,dis:bs[i].disabled});}return JSON.stringify(out.slice(-12));})()

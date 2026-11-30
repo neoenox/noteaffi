@@ -1,1 +1,0 @@
-(function(){var ins=document.querySelectorAll("input[type=file]");var out=[];for(var i=0;i<ins.length;i++){out.push({i:i,accept:ins[i].getAttribute("accept"),multiple:ins[i].multiple,cls:(ins[i].className||"").slice(0,60)});}return JSON.stringify(out);})()

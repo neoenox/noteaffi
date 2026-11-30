@@ -1,1 +1,0 @@
-(function(){var ed=document.querySelector("[contenteditable=true]");if(!ed)return "no-ed";ed.focus();var sel=getSelection();var rr=document.createRange();rr.selectNodeContents(ed);rr.collapse(false);sel.removeAllRanges();sel.addRange(rr);return "end";})()

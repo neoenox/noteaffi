@@ -87,6 +87,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 - `tools/tests/check_map_measure_test.sh` — 計測ID表の書式・重複・台帳との対応漏れで FAIL する
 - `tools/tests/new_article_test.sh` — 雛形の3ファイルを作り、既存を上書きしない
 - `tools/tests/check_funnel_staleness_test.sh` — 日付を固定し、14日前なら FAIL、判断ログの日付は数えない、週次サマリが空なら終了コード2
+- `tools/tests/check_map_tmp_test.sh` — `tools/` 直下に `tmp_` 接頭辞のファイルを置くと `check_map` が FAIL する
 
 ## 価格を再確認する時期
 
@@ -127,7 +128,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 [legacy-tools.txt](legacy-tools.txt) にあり、**新しい作業では使わない**。
 
 - 新規ファイルは `legacy-tools.txt` に足さない。使うなら上の表に1行足す（`tools/check_map.py` が未記載を止める）。
-- 使い捨ての調査スクリプトは `tmp_` か `_` 始まりの名前にする（検査対象外＝消し忘れても台帳を汚さない）。
+- 使い捨ての調査スクリプトは **`tmp/`** に置く（配下は `.gitignore` 済み）。`tools/` 直下の `tmp_` 接頭辞は廃止し、`tools/check_map.py` が FAIL にする（2026-12-01 に 53本を削除）。tools 直下の `_` 始まりは過去の調査メモで、触らない。
 - 旧スクリプトを消したら `legacy-tools.txt` の行も消す（残っていると FAIL する）。
 
 ## 既知の未統一（記録のみ・触らない）

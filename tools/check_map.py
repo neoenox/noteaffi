@@ -3,7 +3,8 @@
 
   1. docs/ と AGENTS.md が参照する `tools/...` が実在する（古い記述・ワイルドカードを検出）
   2. `tools/` 直下の .sh / .py / .js / .ps1 が、実装マップか docs/legacy-tools.txt に載っている
-     （＝「誰も知らない新しい実装」を検出。`_` 始まり・`tmp_` 始まりは使い捨てとして対象外）
+     （＝「誰も知らない新しい実装」を検出。`_` 始まりは過去の調査メモとして対象外）
+  2b. `tools/` 直下に `tmp_` 始まりを置いていない（使い捨ての置き場は `tmp/`。ここに置くと履歴に残る）
   3. AGENTS.md から実装マップへリンクしている
   4. docs/legacy-tools.txt の行が実在する（消したのに残っていれば FAIL）
   5. data/articles.md のキーと API ID が形式どおりで重複せず、data/bodies の公開本文を網羅する
@@ -140,6 +141,11 @@ def main() -> int:
             referenced.add(ref)
             if not (ROOT / ref).exists():
                 errors.append(f'{path.relative_to(ROOT)}: 存在しないパス: {ref}')
+
+    # 2b. 使い捨ての置き場（tools/ に溜めない）
+    for p in sorted(ROOT.glob('tools/tmp_*')):
+        errors.append(f'使い捨てのスクリプトは tmp/ に置く: {p.relative_to(ROOT)}'
+                      '（tmp/ は .gitignore 済み。tools/ 直下の tmp_ 接頭辞は廃止）')
 
     # 2. ツールの網羅（実装マップ or 台帳のどちらかに載っていること）
     ledger = ledger_entries()

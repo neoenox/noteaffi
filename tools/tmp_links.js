@@ -1,1 +1,0 @@
-(function(){var as=document.querySelectorAll("a[href*=\"note.com/\"]");var out=[];for(var i=0;i<as.length;i++){var h=as[i].getAttribute("href")||"";if(h.indexOf("/n/")>0||h.indexOf("note.com/")>=0)out.push(h);}return JSON.stringify(out.slice(0,10));})()
