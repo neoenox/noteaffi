@@ -20,6 +20,7 @@
 | AIレビュー（ChatGPT / Google AI） | `python tools/ai_review_common.py draft/X.md --slug X` | `ytkit.review` と CDP 接続の Chrome が必要。観点の正本は `review/prompt.md` |
 | YouTube Studio の Ask Studio に質問 | `tools/ask_studio_common.py`（`python tools/ask_studio_common.py "質問" --slug S`） | 同上（ブラウザ必須）。返答は `review/ask_studio_S.md` |
 | note への反映 | `POST /api/v1/text_notes/draft_save?id=<数値ID>` → `editor.note.com/notes/<key>/publish/` の「更新する」 | ブラウザの `note.com` オリジンから `fetch(credentials:'include')`。専用スクリプトは無い（下記「未整備」） |
+| リンク抽出のJS（`rakuten_link.sh` が内部で使う） | `tools/getlink.js` | 直接実行しない。抽出条件を変えるときだけ触る |
 | 記事キー・API ID・公開URLを調べる | **`data/articles.md`**（13記事の台帳） | キーと数値IDは別物。取り違えると別記事を上書きする |
 | 記事の状態・決定の記録 | `data/<topic>_status.md`（作業台帳） | 様式は `data/webcam_status.md` を踏襲。キーとIDは `data/articles.md` を見る |
 | 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
@@ -70,6 +71,16 @@
 | 見出し構成 | 見出しレベルの飛び | 内容の妥当性（順序・重複）は人の判断 |
 | 価格・出典・定型句・読みやすさ | **なし** | AIレビューと人が見る |
 
+## 整理前の旧スクリプト
+
+`tools/` には 2026-11-30 より前の一度きりの調査スクリプトが残っている（PowerShell の `.ps1` など）。
+使うものの一覧は上の表だけ。それ以外の `.sh` / `.py` / `.js` / `.ps1` の在庫は
+[legacy-tools.txt](legacy-tools.txt) にあり、**新しい作業では使わない**。
+
+- 新規ファイルは `legacy-tools.txt` に足さない。使うなら上の表に1行足す（`tools/check_map.py` が未記載を止める）。
+- 使い捨ての調査スクリプトは `tmp_` か `_` 始まりの名前にする（検査対象外＝消し忘れても台帳を汚さない）。
+- 旧スクリプトを消したら `legacy-tools.txt` の行も消す（残っていると FAIL する）。
+
 ## 既知の未統一（記録のみ・触らない）
 
 | 項目 | 現状 | 決定 |
@@ -78,7 +89,7 @@
 | 価格の確認日 | 11/26〜11/30 の5種類。2本は「時点」表記なし | 記事ごとに取得時点が違うため許容。新規は「YYYY年M月D日時点の楽天市場」で統一 |
 | 「情報源」セクション | 11本あり、2本なし（モニター・キャプチャー） | 新規は必須。既存2本は次回改修時に足す |
 | データファイル名 | `light_link_X.json` / `webcam_link_X.json` / `link_16MR70.json` が混在 | `rakuten_link.sh` の既定は `<scope>_<kind>_<NAME>`。既存ファイルはリネームしない（参照が切れる） |
-| 使い捨てスクリプト | `tools/tmp_*.js` が53本、`tools/_*.txt` が多数 | 削除は人が判断（TASK_POOL の確認待ち） |
+| 使い捨てスクリプト | `tmp_` 始まりの .js が53本、`_` 始まりの .txt が多数（`tools/` 直下） | 削除は人が判断（TASK_POOL の確認待ち） |
 
 ## ホットスポット（直近60日・17コミット）
 

@@ -1,0 +1,52 @@
+# tools/ にある整理前の旧スクリプト（2026-11-30 時点の在庫）
+#
+# これは「許可リスト」ではなく「借金の台帳」。ここに載っているものは新しい作業で使わない。
+# - 新規の .js / .ps1 / .sh / .py はここに足さず、docs/IMPLEMENTATION_MAP.md に載せる。
+#   （載っていないと tools/check_map.py が FAIL する）
+# - 削除したらこの行も消す。行が残っていると check_map が FAIL する。
+# - 実装マップに昇格させたものは、ここから消す。
+tools/add_block.ps1
+tools/add_image.ps1
+tools/add_image2.ps1
+tools/add_image3.ps1
+tools/add_inline.ps1
+tools/add_mic2.ps1
+tools/add_mic3.ps1
+tools/add_mic_image.ps1
+tools/ai_review.ps1
+tools/blk.ps1
+tools/build_article.ps1
+tools/check_doc.js
+tools/clear_doc.js
+tools/deai.ps1
+tools/fix_headings.ps1
+tools/fix_mic_article.ps1
+tools/fix_mic_table.js
+tools/fix_table_rows.js
+tools/get_imagelink.ps1
+tools/make_link.ps1
+tools/make_link2.ps1
+tools/make_link3.ps1
+tools/make_mic_link.ps1
+tools/md_to_note_html.ps1
+tools/open_menu.js
+tools/parse_rakuten_search.ps1
+tools/paste_chunk.js
+tools/paste_chunked.ps1
+tools/paste_doc.js
+tools/paste_doc.ps1
+tools/paste_fix.ps1
+tools/paste_new.ps1
+tools/paste_para.ps1
+tools/pick_heading.js
+tools/probe_ed.js
+tools/probe_link.js
+tools/rakuten_item.ps1
+tools/rakuten_search.ps1
+tools/rakuten_verify.ps1
+tools/replace_table.js
+tools/review_run.ps1
+tools/sel_heading.js
+tools/set_image.js
+tools/setup_headings.js
+tools/submit_url.js
