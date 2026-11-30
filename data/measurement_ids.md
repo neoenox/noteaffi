@@ -8,8 +8,8 @@
 
 | 系統 | 計測ID | 記事（noteキー） |
 |---|---|---|
-| マイク・ポップフィルター・オーディオIF | `mic` | `n848f9365bfc8`, `nb5a972d0a92c`, `nbe494b25fd44` |
-| モニターヘッドホン | `moni` | `n9cf3aecd1bd3` |
+| マイク・ポップフィルター・オーディオIF | `mic` | `n848f9365bfc8`, `nb5a972d0a92c`, `n9cf3aecd1bd3` |
+| モニターヘッドホン | `moni` | `nbe494b25fd44` |
 | Webカメラ・キャプチャーボード | `cam` | `ned69433ec6c4`, `naa7760fa42f8` |
 | モバイルモニター | `disp` | `n68dfb8b64bd7` |
 | 三脚・マイクアーム | `support` | `naa6b0cd87405`, `necdc63b9b2eb` |
