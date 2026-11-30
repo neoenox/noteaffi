@@ -8,6 +8,7 @@
   4. docs/legacy-tools.txt の行が実在する（消したのに残っていれば FAIL）
   5. data/articles.md のキーと API ID が形式どおりで重複せず、data/bodies の公開本文を網羅する
   6. data/measurement_ids.md の台帳の全記事がちょうど1回だけ載っている（IDを決め忘れた記事を検出）
+  7. data/funnel.md の記事別表に台帳の全記事が出ている（記事を足したのに週次記録の型へ足し忘れた分を検出）
 
 使い方: python3 tools/check_map.py
 終了コード: 0 合格 / 1 違反あり
@@ -23,6 +24,7 @@ AGENTS = ROOT / 'AGENTS.md'
 LEDGER = ROOT / 'docs' / 'legacy-tools.txt'
 BODIES = ROOT / 'data' / 'bodies'
 MEASURE = ROOT / 'data' / 'measurement_ids.md'
+FUNNEL = ROOT / 'data' / 'funnel.md'
 KEY_RE = re.compile(r'`(n[0-9a-f]{12})`')
 IDENT_RE = re.compile(r'[A-Za-z0-9]+')  # 楽天の計測IDは半角英数字
 TOOL_GLOBS = ('tools/*.sh', 'tools/*.py', 'tools/*.js', 'tools/*.ps1', 'tools/tests/*.sh')
@@ -107,6 +109,22 @@ def check_measurement_ids() -> list[str]:
     return errors
 
 
+def check_funnel() -> list[str]:
+    """週次記録の型（data/funnel.md）が台帳の全記事を含んでいるか。
+
+    過去週の表をコピーして残す運用なので、重複は許す（載っているかだけを見る）。
+    """
+    if not FUNNEL.exists():
+        return ['週次記録の型がない: data/funnel.md']
+
+    ledger = {row[1] for row in article_registry.rows()}
+    listed = set(KEY_RE.findall(FUNNEL.read_text(encoding='utf-8')))
+    errors = [f'台帳に無い記事のキー: {key}（data/funnel.md）' for key in sorted(listed - ledger)]
+    errors += [f'週次記録の型に記事が無い: {key}（data/funnel.md の記事別表に1行足す）'
+               for key in sorted(ledger - listed)]
+    return errors
+
+
 def main() -> int:
     if not MAP.exists():
         print('実装マップがない: docs/IMPLEMENTATION_MAP.md')
@@ -146,6 +164,9 @@ def main() -> int:
 
     # 6. 計測IDの割り当て
     errors.extend(check_measurement_ids())
+
+    # 7. 週次記録の型の網羅
+    errors.extend(check_funnel())
 
     for e in errors:
         print(f'FAIL {e}')
