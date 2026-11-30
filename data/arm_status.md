@@ -100,3 +100,45 @@
 - `~/.local/bin/bsk.exe` が見つからず、`find C:/Users/neoen -maxdepth 4` でも bsk バイナリなし。ブラウザ操作・楽天リンク取得・note 反映・公開が不能。
 - ループを停止。現状（テキスト5/5、画像つき2/5、画像5枚反映済み、未公開）で保留。
 - bsk を再インストール／復元してから残り3件の画像つきリンクを取得し、note 下書き→AIレビュー→公開へ再開する。
+
+## 原稿の点検・修正（2026-11-28、Linux 環境／ブラウザなし）
+
+- 数値・出典を `data/products_arm.md` と突き合わせ：価格5件・主要スペックに不一致なし。
+- 修正した箇所（`draft/arm_article.md`）：
+  - 導入の定型文と「使い心地の感想は扱いません。」を削除し、「仕様は各メーカーの公式ページ、価格は楽天市場の商品ページで確認した値です。」に統一。
+  - 「比べる点は、到達距離と可動範囲、…」→ 言い換え。
+  - 到達距離の記述から「水平940mmの製品から最大水平リーチ32インチ表記の製品まで」を削除。940mm（RODE）のほうが32インチ（約813mm）より長く、範囲の記述が誤りだったため。数値の取り方が混在する旨の説明に変更。
+  - 買う前に確認したいこと：サンワの外形寸法（奥行きD483〜755mm）を到達距離として並べていた箇所を「到達距離の公表値なし・外形寸法が参考」に修正。
+  - FAQ「マイク本体も含まれますか。」→「マイクは付属しますか。」に変更。
+  - まとめに AT8700J の「生産完了」表示を追記（購入判断に影響するため）。
+  - 取得済みテキストリンク5件（`data/arm_link_*.json`）を各製品セクションとまとめに（PR）付きで挿入。全件 `pc=` が商品URLと一致することを確認。
+- 検証：リンク10件／（PR）10件、各リンク直前に（PR）、二重（PR）0件。
+- 未実施（ブラウザ必須）：画像つきリンク3件（COMPASS / MCST001 / WAVEPRO）の取得、note 下書き作成、AIレビュー、公開。
+
+## 定型文の削減（2026-11-28・2回目）
+
+- 各製品の「向いている人：」を削除（比較表の同欄と重複）。製品固有の補足は比較表の列に残した。
+- FAQ「価格はいつ時点のものですか。」を削除（冒頭・比較表下・各製品の価格注記と重複）。
+- まとめの「〜なら…〜なら…〜なら」の連続を書き換え、末尾の価格注記の再掲を削除。
+- 比較表と買う前の「1.1kg以下のマイク用」の重複を整理（COMPASS の注記は製品セクションに残した）。
+
+## 画像つきリンク3件の取得（2026-11-29、Linux／クラウドブラウザ）
+
+- 楽天アフィリエイト（ログイン済み）の「URLを入力してリンクを作成」から、未取得だった3製品の画像つきリンクを取得した。
+  - COMPASS: `data/arm_imagelink_COMPASS.html`
+  - MCST001: `data/arm_imagelink_MCST001.html`
+  - WAVEPRO: `data/arm_imagelink_WAVEPRO.html`
+- 3件とも `pc=` が商品URL（`item.rakuten.co.jp/logicool/g-ba-cmp/` ・ `sanwadirect/100-mcst001/` ・ `biccamera/0840006690764/`）と一致することを確認。推測・流用したリンクはない。
+- これでテキストリンク5/5・画像つきリンク5/5が揃った。原稿へはテキストリンクを挿入済み（画像つきリンクは note 反映時に使う）。
+- 未実施：note 下書き作成（note 未ログインのため）、AIレビュー、公開。
+
+## 見出し画像の設定（2026-11-30、API経由）
+
+- 編集画面 `https://editor.note.com/notes/naa6b0cd87405/edit/` は引き続き 404（`404: This page could not be found`）のため、note の見出し画像アップロードAPIを直接使用した。
+- 使用エンドポイント：`POST https://note.com/api/v1/image_upload/note_eyecatch`（multipart）
+  - `note_id=194026932`（記事の数値ID。key ではない）、`file`（`image/jpeg` を明示）、`width=1280`、`height=670`
+  - 実行は note.com にログイン済みのブラウザページ内 `fetch`（`credentials:'include'`、`x-requested-with: XMLHttpRequest`）。`context.request` からの直接POSTは 422、editor.note.com の `/api` は CloudFront 403 だった。
+- 画像は `images/ARM_cover.jpg`（1280×672）を 1280×670（note 推奨の 1280:670）に中央クロップした `images/ARM_cover_eyecatch.jpg` を使用。
+- 応答 201：`https://assets.st-note.com/production/uploads/images/342618593/rectangle_large_type_2_9495edc73410632876796258280f9a24.jpg`
+- 確認：`GET /api/v3/notes/naa6b0cd87405?draft=false` の `eyecatch` が上記URLに設定済み。公開ページの `og:image` と srcset にも反映、画像URLは 200 / `image/jpeg`。
+- 本文は変更していない（文字数 12,158、img 5、a 10、楽天リンク10本・（PR）付きのまま）。
