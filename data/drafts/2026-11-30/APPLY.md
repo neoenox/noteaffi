@@ -58,7 +58,9 @@
 | 動画撮影の機材を予算別に選ぶ｜1万円以下・1〜2万円・2万円以上の実売例 | 機材を買う前に確認する7つのこと | https://note.com/moral_toucan8133/n/nc18d4864cb0b |
 | 動画撮影の機材を予算別に選ぶ｜1万円以下・1〜2万円・2万円以上の実売例 | 動画制作向けUSBマイク5選 | https://note.com/moral_toucan8133/n/n848f9365bfc8 |
 
-## 価格の更新（キャプチャー記事・2026年11月30日に楽天商品ページで実測）
+## 価格の更新（2026年11月30日に楽天商品ページで実測）
+
+### キャプチャーボード記事（3件変更・2件据え置き）
 
 | 製品 | 変更前（11/26時点） | 変更後（11/30時点） | 楽天商品ページ |
 |---|---|---|---|
@@ -67,6 +69,30 @@
 | AVerMedia GC551G2 | 約15,950円 | 約15,950円（変更なし） | https://item.rakuten.co.jp/ksdenki/4711289500124/ |
 | Elgato Game Capture 4K S | 約22,980円 | 約21,540円 | https://item.rakuten.co.jp/biccamera/0840440406815/ |
 | AVerMedia GC553Pro | 約23,890円 | 約15,980円 | https://item.rakuten.co.jp/biccamera/4711289505129/ |
+
+### モバイルモニター記事（5件とも変更なし・注記の日付だけ11月30日へ）
+
+| 製品 | 記事の価格 | 11/30実測 | 判定 | 楽天商品ページ |
+|---|---|---|---|---|
+| ASUS ProArt Display PA169CDV | 194,800円 | 194,800円 | 一致 | https://item.rakuten.co.jp/biccamera/4711081710585/ |
+| LG gram +view 16MR70 | 44,789円 | 44,789円 | 一致 | https://item.rakuten.co.jp/biccamera/4989027024670/ |
+| ASUS ZenScreen GO MB16AWP | 71,820円 | 71,820円 | 一致 | https://item.rakuten.co.jp/asus-store/a940tre/ |
+| Lenovo ThinkVision M14d | 48,400円 | 48,400円 | 一致 | https://item.rakuten.co.jp/nanos-sr/4571591755687/ |
+| JAPANNEXT JN-MD-IPS156U | 39,980円 | 39,980円 | 一致 | https://item.rakuten.co.jp/japannext/4589511169797/ |
+
+日付表記は記事内の6箇所（比較表の注記・表の凡例「価格（2026年11月26日時点）」・各製品の一文5つ）を 「2026年11月30日時点の楽天市場」へ変更し、まとめの一文も同日に更新した。数値は5製品とも据え置き。
+
+## URL の生存確認（2026-11-30・情報源の20本）
+
+`curl` で全件取得した結果、**20本すべて到達可能**（HTTP 200）。
+
+| 種類 | 本数 | 結果 |
+|---|---|---|
+| メーカー公式ページ | 10 | ASUS×3、LG、Lenovo、JAPANNEXT、AVerMedia×3、Elgato×2 → すべて 200 |
+| 楽天市場の商品ページ | 10 | すべて 200（価格取得を兼ねる） |
+
+- JAPANNEXT の公式ページは素の User-Agent だと bot 判定で 403 を返す。ブラウザ相当のヘッダーを付けると 200 で、`/products/jn-md-ips156u.json` も 200（`"title":"JN-MD-IPS156U"`）を確認した。読者のブラウザでは開ける。
+- LG の公式ページは JS 描画のため `<title>` が取れないが 200 で、本文に型番 16MR70 を含む。
 
 ## 情報源セクションの確認方法
 
