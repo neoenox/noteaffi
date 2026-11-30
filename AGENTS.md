@@ -19,8 +19,8 @@ bash tools/check.sh          # 構文・リンク取得テスト・本文チェ�
 
 ## 守ること
 
-- **楽天アフィリエイトリンクの取得は `tools/rakuten_link.sh` だけを使う。** `tools/get_*_scoped.sh` は互換ラッパーで、新しい呼び出しを書かない。
-- **本文は `python3 tools/validate_content.py` を通す。** 新規記事は `--strict` も通す（（PR）はリンクの外・直前）。
+- **楽天アフィリエイトリンクの取得は `tools/rakuten_link.sh` だけを使う。** 旧 `get_*_scoped.sh` は削除済みで、読み替え表は実装マップにある。
+- **本文は `python3 tools/validate_content.py` を通す**（既定の入力は `data/bodies/*.html`＝公開本文の控え）。 新規記事は `--strict` も通す（（PR）はリンクの外・直前）。
 - 価格・型番・`me_id` を推測で埋めない。確認できた値だけを、確認日つきで `data/products_*.md` に書く。
 - 公開済み記事の本文を、表記統一のためだけに書き換えない（再公開が必要になる）。変えるなら人が判断する。
 - 使い捨ての調査スクリプトを `tools/` に増やさない。一時ファイルは `tmp/` に置く。

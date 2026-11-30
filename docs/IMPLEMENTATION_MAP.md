@@ -13,7 +13,6 @@
 | 楽天アフィリエイトの**テキストリンク**を公式UIから取得 | `bash tools/rakuten_link.sh --kind text --scope S --name N --me ME --item ITEM --expected URL` | 出力は既定で `data/S_text_N.json`。`ut` は表示設定のみ |
 | 同・**画像＋テキストリンク**（HTML断片） | `bash tools/rakuten_link.sh --kind image ...` | 出力は既定で `data/S_image_N.html` |
 | 記事ごとのスコープを分けたい | `--scope` を記事ごとに変える（例 `light`, `armlink`, `tripimg`） | 並行実行時のセッション衝突を避けるためのもの。記事の識別子ではない |
-| 既存の `tools/get_*_scoped.sh` | **使わない**（互換ラッパー） | `rakuten_link.sh` を呼ぶだけ。ADR 0001 の削除予定に従い、移行後に削除する |
 | 公開前の**本文チェック** | `python3 tools/validate_content.py FILE...` | alt・直リンク・（PR）・見出しレベル。合格しない限り公開しない |
 | 新規記事の本文チェック（厳しめ） | `python3 tools/validate_content.py --strict FILE` | （PR）をリンクの外に置く規約まで検査する |
 | すべての機械チェック | `bash tools/check.sh` | 構文・リンク取得テスト・本文チェック・本文チェック自体のテスト |
@@ -26,6 +25,21 @@
 | 商品の確定データ（価格・shopId・itemId） | `data/products_<topic>.md` | 価格には必ず確認日を書く |
 | 作業の進捗・決定・残件 | `docs/PROGRESS.md` / `docs/ADR/` / `docs/TASK_POOL.md` | この3つが運用の正本 |
 
+## 旧コマンドからの移行（`get_*_scoped.sh` は削除済み）
+
+2026-11-30 に7本の旧スクリプトを削除した。古い手順書（`data/*_status.md`）に残っているコマンドは、
+次のように読み替える。動作は同じで、出力先だけが既定で `<scope>_<kind>_<NAME>` になる。
+
+| 旧コマンド | 新しいコマンド |
+|---|---|
+| `get_light_link_scoped.sh NAME ME ITEM URL` | `rakuten_link.sh --kind text --scope light --name NAME --me ME --item ITEM --expected URL` |
+| `get_arm_link_scoped.sh ...` | 同 `--kind text --scope armlink --session ARMLINK_SESSION` |
+| `get_tripod_link_scoped.sh ...` | 同 `--kind text --scope triplink` |
+| `get_light_imagelink_scoped.sh ...` | 同 `--kind image --scope lightimg` |
+| `get_arm_imagelink_scoped.sh ...` | 同 `--kind image --scope armimg --session ARMIMG_SESSION` |
+| `get_tripod_imagelink_scoped.sh ...` | 同 `--kind image --scope tripimg` |
+| `get_imagelink_scoped.sh ...`（mic） | 同 `--kind image --scope rakuten --session jnfl` |
+
 ## 標準の形（新規記事1本ぶんの流れ）
 
 1. `data/products_<topic>.md` に確定データを書く（価格＋確認日、shopId、itemId、me_id。**推測で埋めない**）。
@@ -37,7 +51,7 @@
 
 ## 触ってはいけないもの
 
-- **公開済み記事の本文**（`tmp/bodies_after/*.html` は公開本文の控え）。表記統一のためだけの再公開はしない。再公開が必要な変更は人が判断する。
+- **公開済み記事の本文**（`data/bodies/*.html` は公開本文の控え。チェックの入力なので消さない）。表記統一のためだけの再公開はしない。再公開が必要な変更は人が判断する。
 - `review/prompt.md` のレビュー観点（AIレビューの外部契約。変更はレビュー結果の比較可能性を壊す）。
 - `data/alt_map.json` のキー（記事キー→画像altの対応。作り直すと過去の対応が切れる）。
 - `data/products_*.md` の確定値（価格・型番）。更新は「新しい確認日を足す」形で行い、上書きしない。
@@ -71,7 +85,7 @@
 1. `data/*_status.md`（記事ごとの作業台帳。同じ見出し構造を10本が重複）
 2. `draft/*_article.md`（原稿。記事ごとに1本なので重複ではない）
 3. `review/review_*_*.md`（AIレビュー結果。生成物なので触らない）
-4. `tools/get_*_scoped.sh`（7本のコピペ。**ADR 0001 で統合済み**）
+4. `get_*_scoped.sh` 7本のコピペ（**ADR 0001 で統合し、削除済み**）
 
 事故が起きた場所：リンク取得スクリプトの分岐差（arm だけ open 再試行・商品URL一致判定あり）と、
 `get_imagelink_scoped.sh` が `rakuten` スコープで `mic_*` を書いていた命名の食い違い。

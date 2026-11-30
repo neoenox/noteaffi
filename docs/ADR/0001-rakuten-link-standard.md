@@ -1,14 +1,14 @@
 # ADR 0001: 楽天アフィリエイトリンク取得を1実装に統合する
 
 - 日付: 2026-11-30
-- 状態: 採用（既存7本は互換ラッパーとして残存、削除は移行後）
+- 状態: 採用（2026-11-30 に旧7本を削除して完了）
 
 ## 文脈
 
 記事ごとにスコープを分けたリンク取得スクリプトが7本あった。
 
-- `tools/get_{light,arm,tripod}_link_scoped.sh`（テキストリンク、3本）
-- `tools/get_{light,arm,tripod}_imagelink_scoped.sh` と `tools/get_imagelink_scoped.sh`（画像リンク、4本）
+- `get_{light,arm,tripod}_link_scoped.sh`（テキストリンク、3本・削除済み）
+- `get_{light,arm,tripod}_imagelink_scoped.sh` と `get_imagelink_scoped.sh`（画像リンク、4本・削除済み）
 
 同じ処理のコピーだが、育ち方が違った。
 
@@ -34,8 +34,9 @@
 - ルートは `NOTEAFFI_ROOT` か、スクリプト位置から解決（`E:/noteaffi` 固定をやめる）
 - 出力既定は `data/<scope>_<kind>_<NAME>.(json|html)`、ログは `tools/_miclink/<scope>_<NAME>.log`
 
-既存の7本は引数4つ（NAME ME ITEM EXPECTED）と出力パスを保った薄いラッパーにした。
-既存の呼び出し（`data/*_status.md` の記述）はそのまま動く。
+既存の7本は一度は互換ラッパーとして残したが、呼び出し元は `data/*_status.md` の文章だけで、
+コードからの参照は無かった。ラッパーは 20 行×7 の重複を生むだけなので削除した。
+古いコマンドの読み替え表は `docs/IMPLEMENTATION_MAP.md` にある。
 
 ## 代替案
 
@@ -45,5 +46,5 @@
 ## 影響
 
 - 目に見える変化: 失敗時のログに `OPEN_RETRY` が出る（light/tripod でも再試行する）。出力ファイル名は既定のみ新方式で、ラッパー経由は従来どおり。
-- 削除予定: 7本のラッパーは、`data/*_status.md` の記述を `rakuten_link.sh` に置き換えたあと1バージョンで削除する。
+- 削除: 7本のラッパーは削除済み（`tools/` のシェルは `check.sh` と `rakuten_link.sh` だけ）。
 - 検証: `bash tools/tests/rakuten_link_test.sh`（bsk スタブ）で、テキスト／画像の取得経路、ラッパーの scope・session、失敗時の終了コード1を固定。実機の楽天UIでの確認は別途必要（このリポジトリのCIでは不可）。

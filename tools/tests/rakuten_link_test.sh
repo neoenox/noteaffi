@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# tools/rakuten_link.sh と互換ラッパーの回帰テスト（ブラウザ不要）。
+# tools/rakuten_link.sh の回帰テスト（ブラウザ不要）。
 #
-# bsk をスタブ化して、テキストリンク／画像リンクの取得経路と、
-# ラッパーが正しい --scope / --session / 出力先を渡すことだけを固定する。
+# bsk をスタブ化して、テキストリンク／画像リンクの取得経路、--scope / --session /
+# 出力先の受け渡し、失敗時の終了コードだけを固定する。
 # 実際の楽天UIの描画は対象外（それは実機でのみ確認できる）。
 #
 # 実行: bash tools/tests/rakuten_link_test.sh
@@ -20,11 +20,6 @@ fail() { printf '  FAIL %s\n' "$*"; FAIL=$((FAIL + 1)); }
 mkdir -p "$WORK/root/tools" "$WORK/root/data" "$WORK/root/tools/_miclink" "$WORK/bin"
 cp "$REPO/tools/getlink.js" "$WORK/root/tools/getlink.js"
 cp "$REPO/tools/rakuten_link.sh" "$WORK/root/tools/rakuten_link.sh"
-for w in get_imagelink_scoped.sh get_arm_imagelink_scoped.sh get_light_imagelink_scoped.sh \
-         get_tripod_imagelink_scoped.sh get_arm_link_scoped.sh get_light_link_scoped.sh \
-         get_tripod_link_scoped.sh; do
-  cp "$REPO/tools/$w" "$WORK/root/tools/$w"
-done
 
 cat > "$WORK/bin/bsk" <<'STUB'
 #!/usr/bin/env bash
@@ -73,7 +68,7 @@ run() { bash "$WORK/root/tools/$@"; }
 
 echo "1) 正本: テキストリンク"
 : > "$STUB_CALLS"
-run rakuten_link.sh --kind text --scope light --name VL49 --me 111 --item 222 --expected "$EXPECTED"
+LIGHT_SESSION=s1 run rakuten_link.sh --kind text --scope light --session s1 --name VL49 --me 111 --item 222 --expected "$EXPECTED"
 rc=$?
 [ "$rc" -eq 0 ] && pass "exit 0" || fail "exit $rc (expected 0)"
 OUT="$WORK/root/data/light_text_VL49.json"
@@ -82,6 +77,7 @@ jq -e '.url | test("hb\\.afl\\.rakuten\\.co\\.jp") and test("link_type=text")' "
   && pass "url がアフィリエイト形式" || fail "url 形式が不正: $(cat "$OUT" 2>/dev/null | head -c 120)"
 grep -q -- '--scope light' "$STUB_CALLS" && pass "scope が bsk に渡る" || fail "scope 未指定"
 grep -q 'view_type_text' "$STUB_CALLS" && pass "テキスト表示に切替" || fail "テキスト切替なし"
+grep -q -- '--session s1' "$STUB_CALLS" && pass "--session を引き継ぐ" || fail "session 未指定"
 
 echo "2) 正本: 画像リンク"
 : > "$STUB_CALLS"
@@ -93,32 +89,13 @@ OUT="$WORK/root/data/lightimg_image_VL49.html"
 grep -q '<table' "$OUT" 2>/dev/null && pass "HTML断片を保存" || fail "HTML断片でない"
 grep -q 'view_type_picttext' "$STUB_CALLS" && pass "画像リンク表示に切替" || fail "画像切替なし"
 
-echo "3) 互換ラッパー: get_light_link_scoped.sh"
+echo "3) 失敗経路: open が別URLを返したら 1 で止まる"
 : > "$STUB_CALLS"
-LIGHT_SESSION=s1 run get_light_link_scoped.sh VL49 111 222 "$EXPECTED"
-rc=$?
-[ "$rc" -eq 0 ] && pass "exit 0" || fail "exit $rc (expected 0)"
-OUT="$WORK/root/data/light_link_VL49.json"
-[ -f "$OUT" ] && pass "従来の出力先 data/light_link_VL49.json" || fail "出力先が変わった"
-grep -q -- '--session s1' "$STUB_CALLS" && pass "LIGHT_SESSION を引き継ぐ" || fail "session 未指定"
-
-echo "4) 互換ラッパー: get_imagelink_scoped.sh（mic・固定セッション）"
-: > "$STUB_CALLS"
-run get_imagelink_scoped.sh YETI 111 222 "$EXPECTED"
-rc=$?
-[ "$rc" -eq 0 ] && pass "exit 0" || fail "exit $rc (expected 0)"
-OUT="$WORK/root/data/mic_imagelink_YETI.html"
-[ -f "$OUT" ] && pass "従来の出力先 data/mic_imagelink_YETI.html" || fail "出力先が変わった"
-grep -q -- '--scope rakuten' "$STUB_CALLS" && pass "scope rakuten" || fail "scope が違う"
-grep -q -- '--session jnfl' "$STUB_CALLS" && pass "固定セッション jnfl" || fail "session が違う"
-
-echo "5) 失敗経路: open が別URLを返したら 1 で止まる"
-: > "$STUB_CALLS"
-rm -f "$WORK/root/data/light_link_FAIL.json"
-STUB_OPEN_MISMATCH=1 run get_light_link_scoped.sh FAIL 111 222 "$EXPECTED"
+rm -f "$WORK/root/data/light_text_FAIL.json"
+STUB_OPEN_MISMATCH=1 run rakuten_link.sh --kind text --scope light --name FAIL --me 111 --item 222 --expected "$EXPECTED"
 rc=$?
 [ "$rc" -eq 1 ] && pass "exit 1" || fail "exit $rc (expected 1)"
-[ ! -f "$WORK/root/data/light_link_FAIL.json" ] && pass "出力なし" || fail "失敗時にも出力された"
+[ ! -f "$WORK/root/data/light_text_FAIL.json" ] && pass "出力なし" || fail "失敗時にも出力された"
 
 echo
 if [ "$FAIL" -eq 0 ]; then echo "rakuten_link_test: ALL PASS"; exit 0; fi
