@@ -7,6 +7,7 @@
 #
 # 任意:
 #   --session SES   既存の bsk セッション名（未指定ならスコープ既定のセッション）
+#   --sc2id ID      計測ID（半角英数字）。公式UIで選び、生成物にIDが入らなければ exit 1
 #   --out PATH      出力先（既定 data/<scope>_<kind>_<NAME>.(json|html)）
 #   --log PATH      ログ（既定 tools/_miclink/<scope>_<NAME>.log）
 #   --browser ID    bsk のブラウザID（既定 133d3412、環境変数 RAKUTEN_BROWSER でも可）
@@ -18,12 +19,13 @@
 #   RAKUTEN_POLL_SLEEP    描画待ちの間隔秒（既定 6）
 #   RAKUTEN_OPEN_RETRY_SLEEP  open 再試行の間隔秒（既定 5）
 #
-# 終了コード: 0 成功 / 1 取得失敗 / 2 引数エラー
+# 終了コード: 0 成功 / 1 取得失敗（計測IDが入らなかった場合も 1） / 2 引数エラー
 # 仕様の正本: docs/IMPLEMENTATION_MAP.md
 set -u
 
 KIND=""
 SCOPE=""
+SC2ID=""
 SESSION=""
 NAME=""
 ME=""
@@ -38,7 +40,7 @@ POLL_SLEEP="${RAKUTEN_POLL_SLEEP:-6}"
 OPEN_RETRY_SLEEP="${RAKUTEN_OPEN_RETRY_SLEEP:-5}"
 
 usage() {
-  sed -n '2,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,23p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
   exit 2
 }
 
@@ -47,6 +49,7 @@ while [ $# -gt 0 ]; do
     --kind) KIND="${2:-}"; shift 2 ;;
     --scope) SCOPE="${2:-}"; shift 2 ;;
     --session) SESSION="${2:-}"; shift 2 ;;
+    --sc2id) SC2ID="${2:-}"; shift 2 ;;
     --name) NAME="${2:-}"; shift 2 ;;
     --me) ME="${2:-}"; shift 2 ;;
     --item) ITEM="${2:-}"; shift 2 ;;
@@ -65,6 +68,11 @@ done
 [ -n "$ME" ] || { echo "--me is required" >&2; exit 2; }
 [ -n "$ITEM" ] || { echo "--item is required" >&2; exit 2; }
 [ -n "$EXPECTED" ] || { echo "--expected is required" >&2; exit 2; }
+if [ -n "$SC2ID" ]; then
+  case "$SC2ID" in
+    *[!A-Za-z0-9]*) echo "--sc2id must be alphanumeric (半角英数字): $SC2ID" >&2; exit 2 ;;
+  esac
+fi
 
 if [ "$KIND" = "text" ]; then
   EXT=json
@@ -90,7 +98,7 @@ ev() {
   BSK_AUTO_START=0 bsk evaluate "${BSK_ARGS[@]}" --observation "$o" --json -- "$1" 2>/dev/null
 }
 
-log "START kind=$KIND scope=$SCOPE name=$NAME me=$ME item=$ITEM expected=$EXPECTED"
+log "START kind=$KIND scope=$SCOPE name=$NAME me=$ME item=$ITEM sc2id=${SC2ID:-none} expected=$EXPECTED"
 log "OUT $OUT"
 
 # --- 1. ページを開く（最大3回。Vue のマウントが遅いため cooperate sync で待つ） ---
@@ -140,6 +148,20 @@ if [ "$rendered" -ne 1 ]; then
   exit 1
 fi
 
+# --- 2.5. 計測IDを選ぶ（--sc2id 指定時のみ） ---
+# 計測IDは楽天のリンク作成画面で選ぶもので、取得したURLに後付けして作らない（形式が未検証のため）。
+# 選べたかどうかは生成物で判定する（下の sc2id_ok）。入っていなければ取得失敗にする。
+sc2id_ok() {
+  [ -z "$SC2ID" ] && return 0
+  printf '%s' "$1" | grep -Fq "sc2id=${SC2ID}" && return 0
+  printf '%s' "$1" | grep -Fiq "sc2id%3D${SC2ID}"
+}
+
+if [ -n "$SC2ID" ]; then
+  sel_val="$(ev "$(sed "s/__SC2ID__/$SC2ID/g" "$ROOT/tools/set_sc2id.js")" | jq -r '.value // empty' 2>/dev/null)"
+  log "SC2ID_SET $(printf '%s' "$sel_val" | jq -c '{ok,how,reason}' 2>/dev/null || printf '%s' "$sel_val" | head -c 300)"
+fi
+
 # --- 3. 表示形式を切り替える ---
 if [ "$KIND" = "text" ]; then
   SELECTOR='label[for="view_type_text"]'
@@ -164,7 +186,8 @@ if [ "$KIND" = "text" ]; then
       u="$(printf '%s' "$cand" | jq -r '.url // empty')"
       if printf '%s' "$u" | grep -q 'hb.afl.rakuten.co.jp' &&
          printf '%s' "$u" | grep -q "$WANT" &&
-         printf '%s' "$u" | grep -Fq "$EXPECTED_ENC"; then
+         printf '%s' "$u" | grep -Fq "$EXPECTED_ENC" &&
+         sc2id_ok "$u"; then
         obj="$cand"
         break
       fi
@@ -173,7 +196,7 @@ if [ "$KIND" = "text" ]; then
     sleep 3
   done
   if [ -z "$obj" ]; then
-    log "RESULT LINK_FAIL attempts=$i"
+    log "RESULT LINK_FAIL attempts=$i${SC2ID:+ sc2id=$SC2ID（画面で選べていないか、生成物にIDが入っていない）}"
     exit 1
   fi
   printf '%s' "$obj" | jq '{url, html, error}' > "$OUT"
@@ -197,6 +220,16 @@ for i in $(seq 1 12); do
   fi
   sleep 3
 done
+if [ -n "$html" ] && [ -n "$SC2ID" ]; then
+  hrefs="$(printf '%s' "$html" | grep -o 'href="[^"]*hb\.afl\.rakuten\.co\.jp[^"]*"')"
+  total="$(printf '%s\n' "$hrefs" | grep -c .)"
+  with_id="$(printf '%s\n' "$hrefs" | grep -Eic "sc2id=${SC2ID}|sc2id%3D${SC2ID}")"
+  if [ "$total" -eq 0 ] || [ "$with_id" -ne "$total" ]; then
+    log "RESULT SC2ID_FAIL image id=$SC2ID hrefs=$total with_id=$with_id"
+    exit 1
+  fi
+  log "SC2ID OK image id=$SC2ID hrefs=$total"
+fi
 if [ -n "$html" ]; then
   printf '%s' "$html" > "$OUT"
   log "RESULT OK bytes=$(wc -c < "$OUT")"

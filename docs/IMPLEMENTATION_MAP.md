@@ -10,7 +10,7 @@
 
 | したいこと | 使うもの | 備考 |
 |---|---|---|
-| 楽天アフィリエイトの**テキストリンク**を公式UIから取得 | `bash tools/rakuten_link.sh --kind text --scope S --name N --me ME --item ITEM --expected URL` | 出力は既定で `data/S_text_N.json`。`ut` は表示設定のみ |
+| 楽天アフィリエイトの**テキストリンク**を公式UIから取得 | `bash tools/rakuten_link.sh --kind text --scope S --name N --me ME --item ITEM [--sc2id ID] --expected URL` | 出力は既定で `data/S_text_N.json`。`ut` は表示設定のみ。`--sc2id` は計測IDを公式UIで選び、生成物にIDが入らなければ exit 1（URLへの後付けはしない） |
 | 同・**画像＋テキストリンク**（HTML断片） | `bash tools/rakuten_link.sh --kind image ...` | 出力は既定で `data/S_image_N.html` |
 | 記事ごとのスコープを分けたい | `--scope` を記事ごとに変える（例 `light`, `armlink`, `tripimg`） | 並行実行時のセッション衝突を避けるためのもの。記事の識別子ではない |
 | 公開前の**本文チェック** | `python3 tools/validate_content.py FILE...` | alt・直リンク・（PR）・見出しレベル。合格しない限り公開しない |
@@ -21,6 +21,7 @@
 | YouTube Studio の Ask Studio に質問 | `tools/ask_studio_common.py`（`python tools/ask_studio_common.py "質問" --slug S`） | 同上（ブラウザ必須）。返答は `review/ask_studio_S.md` |
 | note への反映 | `POST /api/v1/text_notes/draft_save?id=<数値ID>` → `editor.note.com/notes/<key>/publish/` の「更新する」 | ブラウザの `note.com` オリジンから `fetch(credentials:'include')`。専用スクリプトは無い。**note はログイン済み**（モラリスト／2026-11-30 確認）なので、ログイン状態を人に聞かない（[AGENTS.md](../AGENTS.md) の「実行環境」） |
 | リンク抽出のJS（`rakuten_link.sh` が内部で使う） | `tools/getlink.js` | 直接実行しない。抽出条件を変えるときだけ触る |
+| 計測IDの選択のJS（`--sc2id` が内部で使う） | `tools/set_sc2id.js` | 直接実行しない。`__SC2ID__` をスクリプトが置換して評価する。選べなかったかは生成物で判定し、IDが入っていなければ exit 1 |
 | 記事キー・API ID・公開URLを調べる | **`data/articles.md`**（13記事の台帳） | キーと数値IDは別物。取り違えると別記事を上書きする |
 | 公開ページの本文が控え（`data/bodies`）と一致しているか確認 | `python3 tools/check_live_bodies.py` | 台帳のURLを取得し、本文テキストと楽天アフィリエイトURLの並びを控えと比較する。ネットワーク必須なので `tools/check.sh` には入れない（回帰テストだけを常時実行） |
 | 価格の確認日が古くなっていないか検査 | `tools/check_price_freshness.py`（`python3 tools/check_price_freshness.py`） | `data/bodies` の「YYYY年M月D日時点」を拾い、既定14日より古い確認日を FAIL にする。閾値は `--days` で変える。楽天のイベント前後は `--days 3` で絞る |
@@ -61,7 +62,7 @@
 1. `python3 tools/new_article.py <topic> --system <系統>` で雛形を作る（products・draft・status の3つ）。
    `data/products_<topic>.md` に確定データを書く（価格＋確認日、shopId、itemId、me_id。**推測で埋めない**）。
 2. `data/measurement_ids.md` で記事の系統を確認し、計測IDを1つ決める。新しい系統なら `data/measurement_ids.md` に系統行を足してから進む。リンク作成時にそのIDを必ず選ぶ（短縮URLでは選べない）。
-3. 商品ごとに `tools/rakuten_link.sh` でテキストリンク（必要なら画像リンクも）を取得する。取得したURLにその計測IDが入っているか確認する。
+3. 商品ごとに `tools/rakuten_link.sh` でテキストリンク（必要なら画像リンクも）を取得する。記事単位IDで分けたいときは `--sc2id <計測ID>` を付け、取得したURLにその計測IDが入っているか（＝スクリプトが exit 0 で終わったか）を確認する。
 4. `draft/<topic>_article.md` を書き、`{{LINK_XXX}}` を取得したURLに置換する。
 5. `python3 tools/validate_content.py --strict <本文HTML>` を通す。
 6. `python tools/ai_review_common.py` でレビューし、指摘を反映する。
