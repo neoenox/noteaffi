@@ -19,7 +19,7 @@
 | この表と実ファイルのズレ検出 | `tools/check_map.py`（`python3 tools/check_map.py`） | `check.sh` から実行される。未記載のツールを足すと FAIL する |
 | AIレビュー（ChatGPT / Google AI） | `python tools/ai_review_common.py draft/X.md --slug X` | `ytkit.review` と CDP 接続の Chrome が必要。観点の正本は `review/prompt.md` |
 | YouTube Studio の Ask Studio に質問 | `tools/ask_studio_common.py`（`python tools/ask_studio_common.py "質問" --slug S`） | 同上（ブラウザ必須）。返答は `review/ask_studio_S.md` |
-| note への反映 | `POST /api/v1/text_notes/draft_save?id=<数値ID>` → `editor.note.com/notes/<key>/publish/` の「更新する」 | ブラウザの `note.com` オリジンから `fetch(credentials:'include')`。専用スクリプトは無い。**note はログイン済み**（モラリスト／2026-11-30 確認）なので、ログイン状態を人に聞かない（[AGENTS.md](../AGENTS.md) の「実行環境」） |
+| note への反映 | `tools/note_publish.sh`（`bash tools/note_publish.sh --key KEY --api-id ID --body FILE`） | validate_content → `POST /api/v1/text_notes/draft_save?id=<数値ID>`（ブラウザの `note.com` オリジンから `fetch(credentials:'include')`、`X-Requested-With: XMLHttpRequest` 付き、`name` を必ず送る）→ `editor.note.com/notes/<key>/publish/` の「更新する」→ check_live_bodies。タイトル未指定時は `data/articles.md` の1列目から引く。ブラウザ (bsk) 必須。**note はログイン済み**（モラリスト／2026-11-30 確認）なので、ログイン状態を人に聞かない（[AGENTS.md](../AGENTS.md) の「実行環境」） |
 | 再公開した本文を**元に戻す**（ロールバック） | [docs/ROLLBACK_REPUBLISH.md](ROLLBACK_REPUBLISH.md) | 戻すのは控え・`draft_save`・公開の3か所。復元元は「直前のコミット」「`data/drafts/2026-11-30`」「note の履歴」の順に使う |
 | リンク抽出のJS（`rakuten_link.sh` が内部で使う） | `tools/getlink.js` | 直接実行しない。抽出条件を変えるときだけ触る |
 | 計測IDの選択のJS（`--sc2id` が内部で使う） | `tools/set_sc2id.js` | 直接実行しない。`__SC2ID__` をスクリプトが置換して評価する。選べなかったかは生成物で判定し、IDが入っていなければ exit 1 |
@@ -92,6 +92,7 @@ note へ反映したら `python3 tools/check_live_bodies.py` を実行し、全�
 - `tools/tests/check_funnel_staleness_test.sh` — 日付を固定し、14日前なら FAIL、判断ログの日付は数えない、週次サマリが空なら終了コード2
 - `tools/tests/check_map_tmp_test.sh` — `tools/` 直下に `tmp_` 接頭辞のファイルを置くと `check_map` が FAIL する
 - `tools/tests/check_map_underscore_test.sh` — `_` 始まりやサブディレクトリに隠したコードも台帳外なら FAIL し、`_*.txt` の調査メモは残せる
+- `tools/tests/note_publish_test.sh` — `note_publish.sh` のスタブ回帰テスト（bsk スタブ、引数・スキップ・失敗経路、ネットワーク不要）
 
 ## 価格を再確認する時期
 

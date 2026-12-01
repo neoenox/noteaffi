@@ -74,6 +74,9 @@ run "new_article_test" bash tools/tests/new_article_test.sh
 note "公開ページと控えの突き合わせツールの回帰テスト（ネットワーク不要）"
 run "check_live_bodies_test" bash tools/tests/check_live_bodies_test.sh
 
+note "note 公開ラッパーの回帰テスト（bsk スタブ・ネットワーク不要）"
+run "note_publish_test" bash tools/tests/note_publish_test.sh
+
 note "結果"
 if [ "$FAIL" -eq 0 ]; then
   echo "check: ALL PASS"
