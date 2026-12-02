@@ -259,6 +259,7 @@ bash tools/rakuten_link.sh --kind image --scope audioif --name ATUMX3  --me 1410
 | 11 | 計測IDの付け替え | `data/measurement_ids.md` の1行を「比較用」節へ移す ＋ `data/funnel.md` §2 に1行 | `python3 tools/check_map.py` が 0 errors |
 | 12 | 作業記録 | その記事の `data/<topic>_status.md`（無ければ見出しは `STATUS_HEADINGS` に合わせて新規） | 「何を・いつ・どの計測IDで」が残る |
 | 13 | 判断ログ | `data/funnel.md` §4 に1行（日付・対象・判断・根拠の数字） | 数字の無い判断を書かない |
+| 14 | X スレッド1本（3の「更新する」の直後） | `docs/X_THREAD_SHEET.md` §3 の型（記入済み例あり） | 1/3・2/3・3/3 の3ポスト。配信の記録は `data/funnel.md` §1 のメモ欄に1行 |
 
 補足:
 
