@@ -10,18 +10,67 @@
 このシートは手順だけを持つ。商品の価格・仕様の正本は各 `data/products_*.md`、記事とURLの正本は
 `data/articles.md`、計測IDの割り当ての正本は `data/measurement_ids.md`。
 
-## 0. 前提（2026-12-01 に解消済み）
+## 0. 前提: 計測IDを作って1本通す（人の作業・15分）
 
 `tools/rakuten_link.sh` に `--sc2id <計測ID>` を足した。計測IDは楽天のリンク作成画面で選ぶもので、
 取得したURLに後付けして作らない（形式が未検証のため）。スクリプトは画面で選んだあと、生成物に
 そのIDが入ったことを確認し、入っていなければ **exit 1 で止まる**（IDなしのリンクを黙って返さない）。
 
-残る人の作業は2つ。
+この節は「IDがゼロの状態から、1商品ぶん取得が通るまで」の15分だけを持つ。
+IDの文字列の正本は `data/measurement_ids.md`（食い違ったら台帳が勝つ）。取得コマンドは §4。
+ブラウザの無い環境では実行できない（ADR 0003 の「未実施」はここ）。
 
-1. **楽天側で計測IDを作る**（`https://affiliate.rakuten.co.jp/user/sites`。半角英数字、上限20個）。
-   ADR 0003 の「未実施」はここで、ブラウザの無いこの環境ではできない。
-2. **実機で1商品ぶん通す**（§4 のコマンドを1本だけ実行し、ログの `SC2ID OK` とURLを目視する）。
-   画面の作りが変わって選択肢が見つからない場合は `RESULT SC2ID_FAIL` で止まる。
+### 0-1. IDを作る（8分）
+
+作る場所: <https://affiliate.rakuten.co.jp/user/sites>（半角英数字、上限20個）。
+**名前は台帳の2列目をそのまま入力する**（表記を変えない。`data/measurement_ids.md`）。
+
+| 順 | 系統 | ID | 何のため |
+|---:|---|---|---|
+| 1 | マイク・ポップフィルター | `mic` | ポップフィルター記事（12/28 以降は残り2本ぶん） |
+| 2 | モニターヘッドホン | `moni` | ヘッドホン記事 |
+| 3 | Webカメラ | `cam` | Webカメラ記事（キャプチャーは 12/28 に記事IDへ移す） |
+| 4 | 三脚・マイクアーム | `support` | 2本 |
+| 5 | LEDライト | `light` | 1本 |
+| 6 | 外付けSSD | `storage` | 1本 |
+| 7 | 買い方・予算（横断） | `howto` | 2本 |
+| 8 | モバイルモニター5選 | `n68dfb8b64bd7` | 記事ID（12/28 から） |
+| 9 | Switch2 キャプチャーボード5選 | `naa7760fa42f8` | 記事ID（12/28 から） |
+| 10 | USBマイク5選 | `n848f9365bfc8` | 記事ID（12/28 から） |
+| 11 | USBオーディオインターフェース5選 | `n9cf3aecd1bd3` | 記事ID（12/28 から） |
+
+- **`disp` は作らない。** 12/28 にモニター記事が記事IDへ移ると空になり、使う場面が無い。
+- 11個で残り9枠。上限が20でないと分かったら `data/measurement_ids.md` の末尾を直す。
+
+### 0-2. 1本通す（5分）
+
+me_id と item_id の両方が確認済みなのは Yeti だけなので、これで通す（§4 の該当行）。
+
+```bash
+bash tools/rakuten_link.sh --kind text --scope miclink --name YETI \
+  --me 1386625 --item 10000174 --sc2id n848f9365bfc8 \
+  --expected https://item.rakuten.co.jp/logicool/bm400bk/
+jq -r .url data/miclink_text_YETI.json   # sc2id=n848f9365bfc8 が入っていること
+```
+
+- 合格: exit 0、ログ（`tools/_miclink/` の `miclink_YETI.log`）に `RESULT OK`、`jq` のURLに `sc2id=n848f9365bfc8`。
+- `SC2ID OK` の行は**画像リンクのときだけ**出る（テキストはURLで見る）。
+
+### 0-3. 記録（2分）
+
+下の表に追記する。作成日と結果はここにだけ書く（台帳は割り当てのまま）。
+
+| 日付 | 作ったID | 実機1本 | 結果・メモ |
+|---|---|---|---|
+| （未実施） | 0 | — | — |
+
+### 0-4. 止まったとき
+
+- **名前が文字数で弾かれる** → IDを短く作り直さない（ADR 0003「noteキーをそのまま」が崩れる）。
+  上限の文字数をここに書いて、台帳をどうするかを決めてから進む。
+- **計測IDの選択肢が無い / `RESULT SC2ID_FAIL`** → 画面の作りが違う。スクリーンショットとログの
+  `RESULT` 行をこの節に貼る（IDなしのリンクを受け取らない側で止まる）。
+- **`RESULT OPEN_FAIL` や `LINK_FAIL` が続く** → 楽天のログイン切れ。ID以前の問題。
 
 ## 1. 順序と日付
 
@@ -125,7 +174,7 @@ bash tools/rakuten_link.sh --kind text \
   --me 1269553 --item <ITEM_ID> --sc2id <計測ID> \
   --expected https://item.rakuten.co.jp/biccamera/4711081710585/
 # → 出力 data/disp_text_PA169CDV.json
-# --sc2id を付けたときの合格は「exit 0」かつログの `SC2ID OK`。
+# --sc2id を付けたときの合格は「exit 0」かつURLに sc2id=（画像はログの `SC2ID OK` も）。
 # 計測IDが生成物に入らなければ exit 1（SC2ID_FAIL）で、出力ファイルは残らない。
 ```
 
