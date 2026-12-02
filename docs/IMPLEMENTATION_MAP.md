@@ -43,6 +43,7 @@
 | 週次記録が止まっていないか確認 | `tools/check_funnel_staleness.py`（`python3 tools/check_funnel_staleness.py`） | 「3. 週次サマリ」の最新行が既定14日以上前なら FAIL（終了コード1）。週次サマリが空なら 2。日本時間の日付で判定し、`--days`・`--today` で変えられる。人の記録が前提なので `check.sh` には入れず、`.github/workflows/price-freshness.yml` が毎週月曜に実行する |
 | 週次のPV・クリック・成約の記録 | `data/funnel.md` | 毎週月曜に追記する。取れない値は「—」（0と区別する）。記事を台帳に足したら記事別表にも1行足す（`tools/check_map.py` が漏れを検査する） |
 | 週次記録を**どの画面から**取るか（月曜の手順） | [docs/FUNNEL_WEEKLY_SHEET.md](FUNNEL_WEEKLY_SHEET.md) | 欄ごとの取得元の画面・記入順・所見を書く前の判断規則・12/28 までの4回。計測ID別のクリックは出ない（ADR 0003） |
+| 公開・更新のたびに出す **X のスレッド**の文面 | [docs/X_THREAD_SHEET.md](X_THREAD_SHEET.md) | 3ポストの型と系統別の固定タグ。記事URLは `data/articles.md` から、本文は触らない。配信したら `data/funnel.md` §1 のメモに1行 |
 
 ## 旧コマンドからの移行（`get_*_scoped.sh` は削除済み）
 
